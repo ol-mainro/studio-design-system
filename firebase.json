@@ -10,6 +10,7 @@
       "CLAUDE.md",
       "temporary-sources/**",
       "**/.*",
+      "**/.*/**",
       "**/node_modules/**"
     ],
     "redirects": [
