@@ -56,6 +56,7 @@
     <a class="sg-theme__btn" href="/conjugarium" data-page-link="conjugarium">Conjugarium</a>
     <a class="sg-theme__btn" href="/surhumains" data-page-link="surhumains">Surhumains</a>
     <a class="sg-theme__btn" href="/observatoire" data-page-link="observatoire">Observatoire</a>
+    <a class="sg-theme__btn" href="/commentsaiton" data-page-link="commentsaiton">Comment sait-on ?</a>
   </div>
 </nav>
 
@@ -580,7 +581,7 @@
 <!-- ══════════ COULURES ══════════ -->
 <section class="sg-sec" id="wave">
   <h2>Séparateurs de section</h2>
-  <p class="sg-note">La signature visuelle : jamais de bord droit entre deux sections de couleurs différentes. La <strong>forme</strong> vient du thème (<code>--divider-shape</code>) — coulures de peinture chez Clap ! Studio, nuages au Conjugarium. Elle est appliquée en <code>mask-image</code>, donc les <strong>couleurs</strong> se posent par instance, en CSS pur : plus aucun JavaScript n'est nécessaire.</p>
+  <p class="sg-note">La signature visuelle : jamais de bord droit entre deux sections de couleurs différentes. La <strong>forme</strong> vient du thème (<code>--divider-shape</code>) — coulures de peinture chez Clap ! Studio, nuages au Conjugarium, flammes chez Surhumains, gouttes chez Comment sait-on ?. Elle est appliquée en <code>mask-image</code>, donc les <strong>couleurs</strong> se posent par instance, en CSS pur : plus aucun JavaScript n'est nécessaire.</p>
   <div class="sg-demo sg-demo--pad0 sg-demo--light">
     <div style="background:var(--surface);height:48px"></div>
     <div class="cl-wave" style="--wave-from:var(--surface); --wave-to:var(--surface-invert)"></div>
@@ -593,7 +594,10 @@
 
 /* La forme est portée par le thème, jamais par le composant */
 :root                        { --divider-shape: var(--shape-drips); }
-[data-theme="conjugarium"]   { --divider-shape: var(--shape-clouds); }</div>
+[data-theme="conjugarium"]   { --divider-shape: var(--shape-clouds); }
+[data-theme="surhumains"]    { --divider-shape: var(--shape-flames); }
+[data-theme="observatoire"]  { --divider-shape: var(--shape-drips); }
+[data-theme="commentsaiton"] { --divider-shape: var(--shape-blobs); }</div>
   <p class="sg-note">La densité du motif est réglable par thème, via <code>--divider-repeat</code> : c'est la largeur d'<em>un</em> motif, en <strong>pixels fixes</strong> (et <code>--divider-repeat-mobile</code> sous 600 px), pour que l'espacement entre les vagues ne dépende pas de la largeur d'écran. Toutes les formes partagent la même convention : un SVG de 1920 unités de large, calé sur son bord bas.</p>
 </section>
 
@@ -727,21 +731,21 @@
 <!-- ══════════ THÈMES ══════════ -->
 <section class="sg-sec" id="themes">
   <h2>Thèmes</h2>
-  <p class="sg-note">Les tokens sont en deux couches. Les <strong>primitives</strong> (<code>--clap-*</code>, <code>--cjg-*</code>, <code>--shm-*</code>, <code>--obs-*</code>) portent les couleurs brutes et ne sont jamais lues par un composant. La couche <strong>sémantique</strong> (<code>--surface</code>, <code>--accent</code>, <code>--accent-ink</code>…) est la seule que lisent les composants — et donc la seule qu'un thème redéfinit. Le sélecteur en haut de page rejoue toute la documentation dans un autre thème : aucune classe ni aucun composant ne change.</p>
+  <p class="sg-note">Les tokens sont en deux couches. Les <strong>primitives</strong> (<code>--clap-*</code>, <code>--cjg-*</code>, <code>--shm-*</code>, <code>--obs-*</code>, <code>--cso-*</code>) portent les couleurs brutes et ne sont jamais lues par un composant. La couche <strong>sémantique</strong> (<code>--surface</code>, <code>--accent</code>, <code>--accent-ink</code>…) est la seule que lisent les composants — et donc la seule qu'un thème redéfinit. Le sélecteur en haut de page rejoue toute la documentation dans un autre thème : aucune classe ni aucun composant ne change.</p>
 
   <div class="sg-demo sg-demo--light" style="overflow-x:auto">
     <table class="sg-table">
-      <thead><tr><th>Token</th><th>Clap ! Studio</th><th>Conjugarium</th><th>Surhumains</th><th>Observatoire</th></tr></thead>
+      <thead><tr><th>Token</th><th>Clap ! Studio</th><th>Conjugarium</th><th>Surhumains</th><th>Observatoire</th><th>Comment sait-on ?</th></tr></thead>
       <tbody>
-        <tr><td><code>--primary</code></td><td><code>#0D1B2E</code> navy</td><td><code>#0E172A</code> nuit</td><td><code>#3333CB</code> bleu électrique</td><td><code>#33236B</code> violet</td></tr>
-        <tr><td><code>--surface</code></td><td><code>#FFFFFF</code></td><td><code>#EFEEFA</code> lavande</td><td><code>#F9F9F9</code></td><td><code>#FAF8FC</code></td></tr>
-        <tr><td><code>--surface-alt</code></td><td><code>#F2F4F7</code></td><td><code>#C9C8FB</code> pervenche</td><td><code>#9EEFDF</code> menthe</td><td><code>#F4B0CF</code> rose</td></tr>
-        <tr><td><code>--surface-invert</code></td><td><code>#0D1B2E</code></td><td><code>#0E172A</code></td><td><code>#2626A8</code></td><td><code>#271A54</code></td></tr>
-        <tr><td><code>--accent</code></td><td><code>#FFD100</code> jaune</td><td><code>#F4B0CF</code> rose</td><td><code>#F98FA5</code> corail</td><td><code>#EA571B</code> orange</td></tr>
-        <tr><td><code>--accent-ink</code></td><td><code>#7A6000</code></td><td><code>#A62A60</code></td><td><code>#B0234A</code></td><td><code>#B53F0E</code></td></tr>
-        <tr><td><code>--on-accent</code></td><td><code>#1A1A1A</code></td><td><code>#0E172A</code></td><td><code>#14144B</code></td><td><code>#FFFFFF</code></td></tr>
-        <tr><td><code>--font-heading</code></td><td>Gaegu</td><td>Simply Olive</td><td>Avenir Heavy</td><td>Avenir Heavy</td></tr>
-        <tr><td><code>--divider-shape</code></td><td>coulures</td><td>nuages</td><td>flammes</td><td>coulures</td></tr>
+        <tr><td><code>--primary</code></td><td><code>#0D1B2E</code> navy</td><td><code>#0E172A</code> nuit</td><td><code>#3333CB</code> bleu électrique</td><td><code>#33236B</code> violet</td><td><code>#1E0E36</code> encre violette</td></tr>
+        <tr><td><code>--surface</code></td><td><code>#FFFFFF</code></td><td><code>#EFEEFA</code> lavande</td><td><code>#F9F9F9</code></td><td><code>#FAF8FC</code></td><td><code>#FAFAFA</code></td></tr>
+        <tr><td><code>--surface-alt</code></td><td><code>#F2F4F7</code></td><td><code>#C9C8FB</code> pervenche</td><td><code>#9EEFDF</code> menthe</td><td><code>#F4B0CF</code> rose</td><td><code>#C9C8FB</code> pervenche</td></tr>
+        <tr><td><code>--surface-invert</code></td><td><code>#0D1B2E</code></td><td><code>#0E172A</code></td><td><code>#2626A8</code></td><td><code>#271A54</code></td><td><code>#C9C8FB</code> pervenche</td></tr>
+        <tr><td><code>--accent</code></td><td><code>#FFD100</code> jaune</td><td><code>#F4B0CF</code> rose</td><td><code>#F98FA5</code> corail</td><td><code>#EA571B</code> orange</td><td><code>#511F91</code> violet</td></tr>
+        <tr><td><code>--accent-ink</code></td><td><code>#7A6000</code></td><td><code>#A62A60</code></td><td><code>#B0234A</code></td><td><code>#B53F0E</code></td><td><code>#511F91</code></td></tr>
+        <tr><td><code>--on-accent</code></td><td><code>#1A1A1A</code></td><td><code>#0E172A</code></td><td><code>#14144B</code></td><td><code>#FFFFFF</code></td><td><code>#FFFFFF</code></td></tr>
+        <tr><td><code>--font-heading</code></td><td>Gaegu</td><td>Simply Olive</td><td>Avenir Heavy</td><td>Avenir Heavy</td><td>Avenir Heavy</td></tr>
+        <tr><td><code>--divider-shape</code></td><td>coulures</td><td>nuages</td><td>flammes</td><td>coulures</td><td>gouttes</td></tr>
       </tbody>
     </table>
   </div>

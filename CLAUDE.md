@@ -35,7 +35,7 @@ d'usage documentés ici.
    et proposer un ajout au design system plutôt qu'un style ad hoc dans le support.
 3. **Jamais de valeur en dur.** Couleurs, rayons, espacements, ombres, tailles, z-index
    passent par les tokens. Les composants ne lisent jamais les primitives (`--clap-*`,
-   `--cjg-*`, `--shm-*`, `--obs-*`).
+   `--cjg-*`, `--shm-*`, `--obs-*`, `--cso-*`).
 4. **Respecter les principes** (§ 1) : un seul bouton d'accent plein par zone, une seule
    bande `.cl-section-invert` par page, une `.cl-wave` à chaque changement de fond (pied de
    page compris), un seul point de rupture mobile (`max-width: 600px`), `--accent-ink` pour
@@ -52,8 +52,8 @@ d'usage documentés ici.
 
 - Toute modification de composant, token, comportement ou thème se répercute dans
   `design.md` **et** dans les styleguides et layouts concernés, dans le même changement.
-- Les quatre styleguides partagent le même corps : une modification structurelle se fait
-  dans les quatre fichiers.
+- Les cinq styleguides partagent le même corps : une modification structurelle se fait
+  dans les cinq fichiers.
 - Un nouveau thème ajoute : son fichier CSS, son styleguide `<thème>.html` avec meta de
   partage statiques, ses routes dans `firebase.json`, sa colonne dans les tableaux de
   `design.md` § 2.

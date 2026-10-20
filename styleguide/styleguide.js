@@ -38,7 +38,7 @@
   var link = document.querySelector('[data-page-link="' + page + '"]');
   if (link) link.classList.add('sg-theme__btn--on');
   if (location.protocol === 'file:') {
-    var files = { clap: 'index.html', conjugarium: 'conjugarium.html', surhumains: 'surhumains.html', observatoire: 'observatoire.html' };
+    var files = { clap: 'index.html', conjugarium: 'conjugarium.html', surhumains: 'surhumains.html', observatoire: 'observatoire.html', commentsaiton: 'commentsaiton.html' };
     document.querySelectorAll('[data-page-link]').forEach(function (a) { a.setAttribute('href', files[a.dataset.pageLink]); });
   }
 })();

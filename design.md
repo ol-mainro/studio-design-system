@@ -12,8 +12,8 @@ document est la référence que l'IA lit avant de produire une page, et à laque
 conforme. Voir aussi `CLAUDE.md`.
 
 Le système est **thémable** : un thème redéfinit des couleurs, des polices et la forme des
-séparateurs sans qu'aucun composant ne change. Quatre thèmes sont livrés — Clap ! Studio
-(par défaut), Conjugarium, Surhumains, L'Observatoire des Mots. Voir § 9.
+séparateurs sans qu'aucun composant ne change. Cinq thèmes sont livrés — Clap ! Studio
+(par défaut), Conjugarium, Surhumains, L'Observatoire des Mots, Comment sait-on ?. Voir § 9.
 
 ## Contenu du dossier
 
@@ -22,15 +22,15 @@ séparateurs sans qu'aucun composant ne change. Quatre thèmes sont livrés — 
 | `design.md` | Ce document : principes, tokens, composants, comportements, layouts, règles d'usage |
 | `CLAUDE.md` | Consignes pour l'IA qui produit un support à partir du système |
 | `tokens.css` | Variables CSS — **source de vérité** des valeurs de design, thème Clap ! Studio par défaut |
-| `themes/*.css` | Un fichier par thème (`conjugarium`, `surhumains`, `observatoire`) — ne redéfinit que les rôles |
+| `themes/*.css` | Un fichier par thème (`conjugarium`, `surhumains`, `observatoire`, `commentsaiton`) — ne redéfinit que les rôles |
 | `components.css` | Composants préfixés `.cl-`, dépend de `tokens.css` |
 | `components.js` | Comportements (audio, vidéo, modale, visionneuse, lightbox, QR, onglets…), zéro dépendance |
 | `layouts/` | Pages complètes prêtes à dupliquer : `podcast.html`, `musee.html`, `video.html` |
 | `index.html` | Styleguide, thème Clap ! Studio — sert `/clap` |
-| `conjugarium.html` · `surhumains.html` · `observatoire.html` | Styleguide de chaque thème, avec ses propres meta de partage |
+| `conjugarium.html` · `surhumains.html` · `observatoire.html` · `commentsaiton.html` | Styleguide de chaque thème, avec ses propres meta de partage |
 | `styleguide/` | Chrome des pages de styleguide (navigation, nuancier) — **hors** design system |
 | `assets/fonts/` | `avenir-heavy.woff2`, `simply-olive.woff2` |
-| `assets/` | `clap-logo.png`, pochettes `conjugarium-cover.jpg` / `surhumains-cover.jpg`, planches SVG de démo |
+| `assets/` | `clap-logo.png`, pochettes `conjugarium-cover.jpg` / `surhumains-cover.jpg` / `commentsaiton-cover.jpg`, planches SVG de démo |
 
 ## Démarrage
 
@@ -74,6 +74,7 @@ les robots qui génèrent les aperçus de lien ne l'exécutent pas.
 | <https://clap-design-system.web.app/conjugarium> | `conjugarium.html` | Conjugarium |
 | <https://clap-design-system.web.app/surhumains> | `surhumains.html` | Surhumains |
 | <https://clap-design-system.web.app/observatoire> | `observatoire.html` | Observatoire des Mots |
+| <https://clap-design-system.web.app/commentsaiton> | `commentsaiton.html` | Comment sait-on ? |
 | <https://clap-design-system.web.app/layouts/podcast> | `layouts/podcast.html` | Surhumains (`?theme=` pour comparer) |
 | <https://clap-design-system.web.app/layouts/musee> | `layouts/musee.html` | Conjugarium |
 | <https://clap-design-system.web.app/layouts/video> | `layouts/video.html` | Conjugarium |
@@ -82,10 +83,10 @@ La racine `/` redirige vers `/clap`. Chaque chemin est servi par un *rewrite* Fi
 vers son fichier ; la variante à barre oblique finale est redirigée en 301 vers la version
 sans barre, sans quoi les chemins relatifs ne résoudraient plus.
 
-Les quatre styleguides partagent le même corps : leur `<head>` diffère (thème, meta de
+Les cinq styleguides partagent le même corps : leur `<head>` diffère (thème, meta de
 partage) et certaines notes sont adaptées au thème. Le chrome commun vit dans
 `styleguide/styleguide.css` et `styleguide/styleguide.js`. **Une modification structurelle
-du corps se répercute dans les quatre fichiers** — il n'y a pas de génération automatique.
+du corps se répercute dans les cinq fichiers** — il n'y a pas de génération automatique.
 
 Sans serveur, ouvrir `index.html` fonctionne aussi : en `file://`, le sélecteur de thème
 pointe vers les fichiers voisins. Les layouts, eux, chargent leurs médias depuis le réseau.
@@ -151,23 +152,23 @@ Les tokens sont en **trois couches** :
 
 ### Couleur principale et surfaces
 
-| Token | Clap ! Studio | Conjugarium | Surhumains | Observatoire | Usage |
-|---|---|---|---|---|---|
-| `--primary` | `#0D1B2E` | `#0E172A` | `#3333CB` | `#33236B` | **Titres, texte, boutons pleins.** Pas un fond. |
-| `--on-primary` | `#FFFFFF` | `#EFEEFA` | `#FFFFFF` | `#FFFFFF` | Posé sur `--primary` |
-| `--surface` | `#FFFFFF` | `#EFEEFA` | `#F9F9F9` | `#FAF8FC` | **Fond principal** |
-| `--surface-raised` | `#F6F7F9` | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | Cartes, playlist, pills, modales |
-| `--surface-sunken` | `#F0F2F5` | `#FFFFFF` | `#EFEFF4` | `#F0ECF5` | Champs de saisie |
-| `--surface-alt` | `#F2F4F7` | `#C9C8FB` | `#9EEFDF` | `#F4B0CF` | Seconde bande claire (`.cl-section-light--alt`) |
-| `--surface-invert` | `#0D1B2E` | `#0E172A` | `#2626A8` | `#271A54` | La bande de rupture, une par page |
+| Token | Clap ! Studio | Conjugarium | Surhumains | Observatoire | Comment sait-on ? | Usage |
+|---|---|---|---|---|---|---|
+| `--primary` | `#0D1B2E` | `#0E172A` | `#3333CB` | `#33236B` | `#1E0E36` | **Titres, texte, boutons pleins.** Pas un fond. |
+| `--on-primary` | `#FFFFFF` | `#EFEEFA` | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | Posé sur `--primary` |
+| `--surface` | `#FFFFFF` | `#EFEEFA` | `#F9F9F9` | `#FAF8FC` | `#FAFAFA` | **Fond principal** |
+| `--surface-raised` | `#F6F7F9` | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | Cartes, playlist, pills, modales |
+| `--surface-sunken` | `#F0F2F5` | `#FFFFFF` | `#EFEFF4` | `#F0ECF5` | `#F1F0FA` | Champs de saisie |
+| `--surface-alt` | `#F2F4F7` | `#C9C8FB` | `#9EEFDF` | `#F4B0CF` | `#C9C8FB` | Seconde bande claire (`.cl-section-light--alt`) |
+| `--surface-invert` | `#0D1B2E` | `#0E172A` | `#2626A8` | `#271A54` | `#C9C8FB` | La bande de rupture, une par page |
 
 ### Accent
 
-| Token | Clap ! Studio | Conjugarium | Surhumains | Observatoire | Usage |
-|---|---|---|---|---|---|
-| `--accent` | `#FFD100` | `#F4B0CF` | `#F98FA5` | `#EA571B` | Aplats : boutons, badges, état actif, lecteur |
-| `--accent-ink` | `#7A6000` | `#A62A60` | `#B0234A` | `#B53F0E` | **Accent en texte, sur fond clair** |
-| `--on-accent` | `#1A1A1A` | `#0E172A` | `#14144B` | `#FFFFFF` | Texte et icônes posés SUR l'accent |
+| Token | Clap ! Studio | Conjugarium | Surhumains | Observatoire | Comment sait-on ? | Usage |
+|---|---|---|---|---|---|---|
+| `--accent` | `#FFD100` | `#F4B0CF` | `#F98FA5` | `#EA571B` | `#511F91` | Aplats : boutons, badges, état actif, lecteur |
+| `--accent-ink` | `#7A6000` | `#A62A60` | `#B0234A` | `#B53F0E` | `#511F91` | **Accent en texte, sur fond clair** |
+| `--on-accent` | `#1A1A1A` | `#0E172A` | `#14144B` | `#FFFFFF` | `#FFFFFF` | Texte et icônes posés SUR l'accent |
 
 Dérivés : `--accent-soft` (fond de rangée active), `--accent-ring` (halo de focus),
 `--accent-glow` (ombre portée), `--accent-faint` (bordure au survol), `--on-accent-muted` /
@@ -214,7 +215,7 @@ modale, dégradé de contrôles vidéo), `--scrim-chip` (pastille sur image), `-
 
 ### Typographie
 
-| Token | Clap ! Studio | Conjugarium | Surhumains / Observatoire | Usage |
+| Token | Clap ! Studio | Conjugarium | Surhumains / Observatoire / Comment sait-on ? | Usage |
 |---|---|---|---|---|
 | `--font-body` | Lexend | Lexend | Lexend | Corps, boutons, champs. **Jamais remplacée** : lisible pour les lecteurs débutants. |
 | `--font-heading` | Gaegu 700 | Simply Olive | Avenir Heavy | Titres des pages publiques (registre enfant) |
@@ -301,7 +302,8 @@ La **forme** vient du thème (`--divider-shape`, appliquée en `mask-image`) ; l
 ```
 
 Formes livrées : `--shape-drips` (coulures, Clap ! et Observatoire), `--shape-clouds`
-(nuages, Conjugarium), `--shape-flames` (flammes, Surhumains). Convention : un SVG de 1920
+(nuages, Conjugarium), `--shape-flames` (flammes, Surhumains), `--shape-blobs` (gouttes,
+Comment sait-on ?). Convention : un SVG de 1920
 unités de large, calé sur son bord bas, sans couleur propre. `--divider-repeat` est la
 largeur d'*un* motif **en px fixes** (`--divider-repeat-mobile` sous 600px) : l'espacement
 ne dépend pas de la largeur d'écran.
@@ -522,8 +524,8 @@ de ressources → contrôles → playlist. La porte d'accès affiche `.cl-card--
 ## 6. Layouts
 
 Trois pages complètes dans `layouts/`, chacune issue d'un prototype réel et réécrite avec
-les seuls composants du système. Elles chargent `../tokens.css`, les trois thèmes,
-`../components.css` et `../components.js` ; `?theme=clap|conjugarium|surhumains|observatoire`
+les seuls composants du système. Elles chargent `../tokens.css`, les quatre thèmes,
+`../components.css` et `../components.js` ; `?theme=clap|conjugarium|surhumains|observatoire|commentsaiton`
 les rejoue dans un autre thème. Les médias sont des URLs distantes (Firebase Storage).
 
 **Pour créer un support : copier le layout le plus proche, remplacer le bloc JSON, les
@@ -612,8 +614,8 @@ dépend de la police.
 ## 9. Thèmes
 
 Un thème ne touche **ni les composants, ni les classes** : il déclare ses rôles nommés et
-ses trois triplets RGB. Les styleguides `/conjugarium`, `/surhumains`, `/observatoire`
-rejouent toute la documentation dans chaque thème.
+ses trois triplets RGB. Les styleguides `/conjugarium`, `/surhumains`, `/observatoire`,
+`/commentsaiton` rejouent toute la documentation dans chaque thème.
 
 ### Conjugarium
 
@@ -635,6 +637,23 @@ fond), bleu profond `#2626A8` pour la bande inversée, rose corail `#F98FA5` en 
 Podcast de grammaire en docu-fiction. Violet foncé `#33236B` pour l'autorité, orange vif
 `#EA571B` pour les interactions (`--on-accent` blanc, `--accent-ink` `#B53F0E`, 5,8:1), rose
 `#F4B0CF` en `--surface-alt`. Coulures, Avenir Heavy.
+
+### Comment sait-on ?
+
+Dérivé de `clapeditions.fr/commentsaiton` : série de podcasts documentaires pour les 8-11
+ans. Deux couleurs : pervenche `#C9C8FB` en `--surface-alt`, violet `#511F91` en accent
+(blanc dessus, 10,7:1 ; assez sombre pour servir aussi de `--accent-ink`, 10,3:1 sur le fond
+et 6,7:1 sur la pervenche). Encre violette `#1E0E36` en `--primary`, fond `#FAFAFA`, Avenir Heavy. Séparateur **gouttes** relevé sur le site
+(`--shape-blobs`, `--divider-repeat` 1472px, `--wave-h` 100px).
+
+**Bande forte claire** : sur le site, le moment fort est une bande pervenche à texte foncé,
+bordée de gouttes pervenche. `--surface-invert` vaut donc `#C9C8FB`, et le thème redéclare,
+sous `[data-theme="commentsaiton"] .cl-section-invert`, les rôles que § 2 bis passe en blanc :
+rampe de texte en encre (paliers 0,78 / 0,68 / 0,55, recalés sur la pervenche), bordures,
+voiles, `--primary`, `--accent-ink`, couleurs d'état. Cartes blanches dans la bande, accent
+violet inchangé. Seuls des rôles sont redéclarés : c'est le patron à suivre pour tout thème
+dont la bande de rupture est claire. `--surface-alt` vaut aussi `#C9C8FB` : ne pas poser
+une bande `--alt` contiguë à la bande forte.
 
 ### Écrire un nouveau thème
 
@@ -663,7 +682,7 @@ Créer `themes/mon-projet.css` :
 
 Puis : un styleguide `mon-projet.html` (copie d'un existant, meta de partage statiques),
 ses routes dans `firebase.json`, un lien dans le sélecteur de thème des styleguides et des
-layouts, une colonne dans les tableaux du § 2.
+layouts (et son `<link>` dans chaque layout), une colonne dans les tableaux du § 2.
 
 Vérifications avant de le déclarer fini :
 
@@ -710,3 +729,7 @@ Vérifications avant de le déclarer fini :
     QR, sprite d'icônes) ;
   - `layouts/podcast.html`, `layouts/musee.html`, `layouts/video.html`, d'après les
     prototypes Surhumains, Germain l'Auxerrois et Karaoké du Conjugarium.
+- **2026-10-20** — Thème Comment sait-on ? (`themes/commentsaiton.css`, styleguide
+  `/commentsaiton`) ; forme `--shape-blobs` relevée sur `clapeditions.fr/commentsaiton` ;
+  premier thème à bande de rupture claire
+  (pervenche, rôles redéclarés dans la zone inversée).

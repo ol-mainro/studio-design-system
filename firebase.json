@@ -39,6 +39,11 @@
         "type": 301
       },
       {
+        "source": "/commentsaiton/",
+        "destination": "/commentsaiton",
+        "type": 301
+      },
+      {
         "source": "/layouts/podcast/",
         "destination": "/layouts/podcast",
         "type": 301
@@ -70,6 +75,10 @@
       {
         "source": "/observatoire",
         "destination": "/observatoire.html"
+      },
+      {
+        "source": "/commentsaiton",
+        "destination": "/commentsaiton.html"
       },
       {
         "source": "/layouts/podcast",
@@ -104,7 +113,7 @@
         ]
       },
       {
-        "source": "/@(clap|conjugarium|surhumains|observatoire)",
+        "source": "/@(clap|conjugarium|surhumains|observatoire|commentsaiton)",
         "headers": [
           {
             "key": "Cache-Control",
