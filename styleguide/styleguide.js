@@ -41,10 +41,16 @@
   window.addEventListener('resize', navHeight);
 
   // Les images chargées en différé au-dessus de la cible décalent la page pendant
-  // le trajet : on recale sur la cible tant que des images arrivent (2,5 s au plus),
-  // sauf si la personne fait défiler elle-même.
+  // le trajet (surtout sans cache) : on recale sur la cible à chaque image chargée,
+  // jusqu'à ce que la personne fasse défiler elle-même (15 s au plus).
   var pin = null;
-  function stopPin() { if (pin) { clearTimeout(pin.timer); document.removeEventListener('load', pin.align, true); pin = null; } }
+  function stopPin() {
+    if (!pin) return;
+    clearTimeout(pin.timer);
+    document.removeEventListener('load', pin.align, true);
+    if (pin.ro) pin.ro.disconnect();
+    pin = null;
+  }
   function goTo(hash) {
     stopPin();
     var target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
@@ -54,8 +60,10 @@
       if (Math.abs(gap) > 2) window.scrollTo({ top: window.scrollY + gap, behavior: 'instant' });
     };
     align();
-    pin = { align: align, timer: setTimeout(stopPin, 2500) };
+    pin = { align: align, timer: setTimeout(stopPin, 15000) };
     document.addEventListener('load', align, true);   // chargement d'une image
+    // toute variation de hauteur de la page (images, polices, iframes) : on recale
+    if (window.ResizeObserver) { pin.ro = new ResizeObserver(align); pin.ro.observe(document.body); }
   }
   ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, stopPin, { passive: true }); });
 

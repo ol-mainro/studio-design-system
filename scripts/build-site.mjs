@@ -71,7 +71,8 @@ for (const tag of tags) {
   redirects.push({ source: `/${tag}/`, destination: p(home), type: 301 });
   for (const r of cfg.rewrites || []) rewrites.push({ ...r, source: p(r.source), destination: p(r.destination) });
 
-  const [subject, date] = git('for-each-ref', `refs/tags/${tag}`, '--format=%(contents:subject)%09%(creatordate:short)').split('\t');
+  const subject = git('for-each-ref', `refs/tags/${tag}`, '--format=%(contents:subject)');
+  const date = git('log', '-1', '--format=%cs', tag);   // date du commit livré, pas de l'étiquette
   versions.push({ tag, home: p(home), subject, date, pkg: pkg.version || '', commit: git('rev-list', '-n', '1', tag).slice(0, 7) });
 
   // Anciennes adresses sans version (liens partagés, lecteurs intégrés chez des tiers) → dernière version.
