@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "api": "https://creative-assets-api.web.app/v1",
+  "defaut": "defaut",
+  "chartes": {
+    "defaut": {
+      "label": "Défaut",
+      "fichier": "tokens.css",
+      "description": "Site du studio : blanc, noir, violet, arches. Tout projet sans charte propre."
+    },
+    "ocean": {
+      "label": "Océan",
+      "fichier": "tokens.css",
+      "description": "Défaut, couleur de collection bleue."
+    },
+    "braise": {
+      "label": "Braise",
+      "fichier": "tokens.css",
+      "description": "Défaut, couleur de collection rouge."
+    },
+    "menthe": {
+      "label": "Menthe",
+      "fichier": "tokens.css",
+      "description": "Défaut, couleur de collection turquoise."
+    },
+    "bonbon": {
+      "label": "Bonbon",
+      "fichier": "tokens.css",
+      "description": "Défaut, couleur de collection rose : fiche « produit » des maquettes 2026-12."
+    },
+    "soleil": {
+      "label": "Soleil",
+      "fichier": "tokens.css",
+      "description": "Défaut, couleur de collection jaune."
+    },
+    "dragee": {
+      "label": "Dragée",
+      "fichier": "themes/dragee.css",
+      "description": "Lavande, rose, nuages, titres en Avenir Heavy.",
+      "alias": "conjugarium"
+    },
+    "lagon": {
+      "label": "Lagon",
+      "fichier": "themes/lagon.css",
+      "description": "Bleu électrique, corail, menthe, flammes.",
+      "alias": "surhumains"
+    },
+    "agrume": {
+      "label": "Agrume",
+      "fichier": "themes/agrume.css",
+      "description": "Violet foncé, orange, rose, coulures.",
+      "alias": "observatoire"
+    },
+    "iris": {
+      "label": "Iris",
+      "fichier": "themes/iris.css",
+      "description": "Encre violette, pervenche, gouttes.",
+      "alias": "commentsaiton"
+    }
+  },
+  "projets": {
+    "Njtp1MkqmCdjHikj70vn": {
+      "charte": "dragee",
+      "titre": "Conjugarium"
+    },
+    "Fs2ckVQsCPv5FkYMgRdr": {
+      "charte": "braise",
+      "titre": "Affabulapolis"
+    }
+  },
+  "contenus": {
+    "surhumains": {
+      "charte": "lagon",
+      "titre": "Surhumains"
+    },
+    "l-incroyable-observatoire-des-mots": {
+      "charte": "agrume",
+      "titre": "L'Incroyable Observatoire des Mots"
+    },
+    "comment-sait-on": {
+      "charte": "iris",
+      "titre": "Comment sait-on ?"
+    }
+  }
+}

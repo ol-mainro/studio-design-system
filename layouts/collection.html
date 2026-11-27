@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<script>
+  // Charte par défaut ; ?theme=defaut|ocean|braise|menthe|bonbon|soleil|dragee|lagon|agrume|iris pour comparer.
+  (function () {
+    var t = (location.search.match(/[?&]theme=([\w-]+)/) || [])[1];
+    if (t === 'defaut' || t === 'clap') document.documentElement.removeAttribute('data-theme');
+    else if (t) document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<title>Bienvenue au Conjugarium — Clap !</title>
+<meta name="description" content="Layout « collection » du design system Clap ! : fiche d’une œuvre à la couleur de sa charte, écoute, pistes, plateformes, autres supports, lecteur ancré." />
+<link rel="canonical" href="https://clap-design-system.web.app/layouts/collection" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Clap ! Studio — Design System" />
+<meta property="og:title" content="Bienvenue au Conjugarium — Clap !" />
+<meta property="og:description" content="Layout « collection » du design system Clap ! : fiche d’une œuvre à la couleur de sa charte, écoute, pistes, plateformes, autres supports, lecteur ancré." />
+<meta property="og:url" content="https://clap-design-system.web.app/layouts/collection" />
+<meta property="og:image" content="https://clap-design-system.web.app/assets/clap-logo-studio.png" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Bienvenue au Conjugarium — Clap !" />
+<meta name="twitter:description" content="Layout « collection » du design system Clap ! : fiche d’une œuvre à la couleur de sa charte, écoute, pistes, plateformes, autres supports, lecteur ancré." />
+<meta name="twitter:image" content="https://clap-design-system.web.app/assets/clap-logo-studio.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Gaegu:wght@700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../tokens.css" />
+<link rel="stylesheet" href="../themes/dragee.css" />
+<link rel="stylesheet" href="../themes/lagon.css" />
+<link rel="stylesheet" href="../themes/agrume.css" />
+<link rel="stylesheet" href="../themes/iris.css" />
+<link rel="stylesheet" href="../components.css" />
+</head>
+<body>
+<script src="../styleguide/nav.js"></script>
+<div class="cl-page">
+
+  <!-- ═══ Entête du site : logo, navigation ; burger + menu plein écran sous 600px ═══ -->
+  <header class="cl-header cl-header--site">
+    <a class="cl-logo" href="./catalogue"><img src="../assets/clap-logo-studio.png" alt="Clap ! — accueil" width="409" height="126" /></a>
+    <nav class="cl-nav" aria-label="Navigation principale"><ul class="cl-nav__list"><li><a class="cl-nav__link" href="./catalogue#collections" aria-current="page">Nos créations audio</a></li><li><a class="cl-nav__link" href="./catalogue#apropos">À propos</a></li><li><a class="cl-nav__link" href="#contact">Contact</a></li></ul></nav>
+    <button type="button" class="cl-burger cl-burger--inline" data-cl-menu-toggle="#menu-site" aria-expanded="false" aria-controls="menu-site" aria-label="Menu"><svg class="cl-ico cl-when-closed" aria-hidden="true"><use href="#cl-i-menu"/></svg><svg class="cl-ico cl-when-open" aria-hidden="true"><use href="#cl-i-close"/></svg></button>
+  </header>
+  <div class="cl-menu cl-invert" id="menu-site" data-theme="defaut" role="dialog" aria-modal="true" aria-label="Menu" inert>
+    <div class="cl-menu__inner">
+      <div class="cl-menu__head"><a class="cl-menu__brand" href="./catalogue">Clap !<small>Créations audio pour les enfants</small></a></div>
+      <nav class="cl-menu__nav" aria-label="Navigation principale"><ul><li><a href="./catalogue#collections">Nos créations audio</a></li><li><a href="./catalogue#apropos">À propos</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+    </div>
+  </div>
+
+  <div class="cl-wave" style="--wave-from: var(--surface); --wave-to: var(--collection)"></div>
+
+  <!-- ═══ Fiche : toute la bande à la couleur de collection. ?theme=bonbon = maquette « produit » ═══ -->
+  <main class="cl-section-collection">
+    <article class="cl-product">
+      <div class="cl-product__col">
+        <img class="cl-product__cover" src="https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2Fd5cb22a2-1e26-4a27-b5db-3a0a2324a0c6.avif?alt=media&amp;token=69bc277f-d6f5-4519-b263-85be421d1638" alt="Pochette de Bienvenue au Conjugarium" width="600" height="600" />
+        <button type="button" class="cl-btn cl-btn--listen" data-cl-play-all><span class="cl-btn__disc"><svg class="cl-ico cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg></span><span class="cl-when-paused">J’écoute le conte intégral</span><span class="cl-when-playing">Pause</span></button>
+        <ul class="cl-playlist cl-playlist--simple cl-invert" aria-label="Pistes">
+          <li class="cl-row" data-cl-track="0"><svg class="cl-ico cl-row__icon cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-row__icon cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg><span class="cl-row__title">1. Prologue</span></li>
+          <li class="cl-row" data-cl-track="1"><svg class="cl-ico cl-row__icon cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-row__icon cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg><span class="cl-row__title">2. Les verbes en ER par Madame Javel</span></li>
+          <li class="cl-row" data-cl-track="2"><svg class="cl-ico cl-row__icon cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-row__icon cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg><span class="cl-row__title">3. Les verbes en DRE par Justin Chandelle</span></li>
+          <li class="cl-row" data-cl-track="3"><svg class="cl-ico cl-row__icon cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-row__icon cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg><span class="cl-row__title">4. Entracte</span></li>
+          <li class="cl-row" data-cl-track="4"><svg class="cl-ico cl-row__icon cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-row__icon cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg><span class="cl-row__title">5. Le verbe Être par Big E</span></li>
+          <li class="cl-row" data-cl-track="5"><svg class="cl-ico cl-row__icon cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-row__icon cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg><span class="cl-row__title">6. Les verbes Valoir, Vouloir, Pouvoir par les sœurs Miroir</span></li>
+          <li class="cl-row" data-cl-track="6"><svg class="cl-ico cl-row__icon cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-row__icon cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg><span class="cl-row__title">7. Le verbe Aller par Raoul</span></li>
+          <li class="cl-row" data-cl-track="7"><svg class="cl-ico cl-row__icon cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-row__icon cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg><span class="cl-row__title">8. Finale</span></li>
+        </ul>
+      </div>
+      <div class="cl-product__col">
+        <header class="cl-product__head">
+          <h1 class="cl-title-pro">Bienvenue au Conjugarium</h1>
+          <p class="cl-product__meta"><strong>Durée&nbsp;:</strong> 34&nbsp;min</p>
+        </header>
+        <div class="cl-product__story cl-readmore" data-cl-readmore>
+          <div class="cl-readmore__body">
+            <p><strong>Vous avez remarqué comme les enfants retiennent facilement les chansons qu’ils aiment&nbsp;?</strong> Et si la conjugaison devenait aussi simple et amusante à mémoriser&nbsp;?</p>
+            <p>C’est exactement ce que propose Bienvenue au Conjugarium, un conte musical qui révolutionne l’apprentissage des conjugaisons.</p>
+            <p>Imaginez un univers décalé, un peu à la manière de Charlie et la chocolaterie, où vous visitez une fabrique extraordinaire&nbsp;: le Conjugarium. Avec Bertille, Nono et Ali, découvrez un monde fascinant où la conjugaison est une affaire de musique&nbsp;!</p>
+            <p>Le résultat&nbsp;? Une méthode irrésistible qui permet de maîtriser ces redoutables conjugaisons, une bonne fois pour toutes&nbsp;!</p>
+            <figure class="cl-testimonial">
+              <blockquote><p>J’utilise le Conjugarium pour ma classe et les élèves en redemandent, un outil qui sort des sentiers battus, et particulièrement efficace&nbsp;!</p></blockquote>
+              <figcaption>@maitresseenchaussettes</figcaption>
+            </figure>
+          </div>
+          <button type="button" class="cl-readmore__toggle" aria-expanded="false">Lire plus</button>
+        </div>
+        <section class="cl-platforms" aria-labelledby="plateformes">
+          <h2 class="cl-platforms__title" id="plateformes">Retrouve les chansons sur toutes les plateformes de streaming&nbsp;!</h2>
+          <ul class="cl-social cl-social--lg"><li><a class="cl-social__link" href="#" aria-label="Spotify"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-spotify"/></svg></a></li><li><a class="cl-social__link" href="#" aria-label="Deezer"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-deezer"/></svg></a></li><li><a class="cl-social__link" href="#" aria-label="Apple Music"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-apple-music"/></svg></a></li><li><a class="cl-social__link" href="#" aria-label="Amazon Music"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-amazon"/></svg></a></li><li><a class="cl-social__link" href="#" aria-label="YouTube"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-youtube"/></svg></a></li></ul>
+        </section>
+      </div>
+    </article>
+
+    <hr class="cl-rule" />
+
+    <!-- ═══ Autres supports : retirer cette section pour une page produit ═══ -->
+    <section class="cl-container cl-container--wide" aria-labelledby="prolonge">
+      <h2 class="cl-section-title" id="prolonge">Prolonge l’aventure…</h2>
+      <ul class="cl-more">
+        <li><a class="cl-more__card" href="#"><img class="cl-more__img" src="https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FpU7OooE68vx23RLyTB20%2F5c31d568-16a5-4b8a-a302-2556b3440f4c_thumb.webp?alt=media&amp;token=79decb07-cb6a-4579-a7d6-b1a188bd61e1" alt="" loading="lazy" /><span class="cl-more__label">Les karaokés endiablés</span></a></li>
+        <li><a class="cl-more__card" href="#"><img class="cl-more__img" src="../assets/planche-bd-1.svg" alt="" loading="lazy" /><span class="cl-more__label">Les extras à imprimer</span></a></li>
+        <li><a class="cl-more__card cl-more__card--outline" href="https://clapeditions.fr" target="_blank" rel="noopener"><span class="cl-more__label">Découvre tous les supports de la collection sur clapeditions.fr</span><svg class="cl-ico cl-more__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a></li>
+      </ul>
+    </section>
+
+    <hr class="cl-rule" />
+  </main>
+
+  <footer class="cl-footer cl-footer--collection" id="contact">
+    <ul class="cl-social">
+      <li><a class="cl-social__link" href="#" aria-label="YouTube"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-youtube"/></svg></a></li>
+      <li><a class="cl-social__link" href="#" aria-label="Facebook"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-facebook"/></svg></a></li>
+      <li><a class="cl-social__link" href="#" aria-label="Instagram"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-instagram"/></svg></a></li>
+    </ul>
+    <a class="cl-footer__link" href="mailto:clapeditions@gmail.com">clapeditions@gmail.com</a>
+    <p class="cl-footer__legal">Voir ce layout dans la charte : <a class="cl-footer__link" href="./collection?theme=defaut">defaut</a> · <a class="cl-footer__link" href="./collection?theme=ocean">ocean</a> · <a class="cl-footer__link" href="./collection?theme=braise">braise</a> · <a class="cl-footer__link" href="./collection?theme=menthe">menthe</a> · <a class="cl-footer__link" href="./collection?theme=bonbon">bonbon</a> · <a class="cl-footer__link" href="./collection?theme=soleil">soleil</a> · <a class="cl-footer__link" href="./collection?theme=dragee">dragee</a> · <a class="cl-footer__link" href="./collection?theme=lagon">lagon</a> · <a class="cl-footer__link" href="./collection?theme=agrume">agrume</a> · <a class="cl-footer__link" href="./collection?theme=iris">iris</a></p>
+  </footer>
+
+<script type="application/json" data-cl-tracks>
+[
+ {
+  "title": "Prologue",
+  "subtitle": "Bienvenue au Conjugarium",
+  "image": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2Fd5cb22a2-1e26-4a27-b5db-3a0a2324a0c6_thumb.webp?alt=media&token=43a4ef53-0371-45d2-94da-ea44fa3cb303",
+  "src": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2F910dcb6f-c475-4114-a32f-73aae596b428.mp3?alt=media&token=b1830899-fb2b-4fd9-bb04-1b33cf0fbc12"
+ },
+ {
+  "title": "Les verbes en ER par Madame Javel",
+  "subtitle": "Bienvenue au Conjugarium",
+  "image": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2Fd5cb22a2-1e26-4a27-b5db-3a0a2324a0c6_thumb.webp?alt=media&token=43a4ef53-0371-45d2-94da-ea44fa3cb303",
+  "src": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2F9f6fb3cc-b3fc-4cba-b450-951929f71fb9.mp3?alt=media&token=e5c8d361-2330-4c8c-9ca1-49fe054a9658"
+ },
+ {
+  "title": "Les verbes en DRE par Justin Chandelle",
+  "subtitle": "Bienvenue au Conjugarium",
+  "image": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2Fd5cb22a2-1e26-4a27-b5db-3a0a2324a0c6_thumb.webp?alt=media&token=43a4ef53-0371-45d2-94da-ea44fa3cb303",
+  "src": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2F190130d5-cc48-457b-8864-70d073668160.mp3?alt=media&token=8e4d5116-0990-465f-9bff-155b31cbacfd"
+ },
+ {
+  "title": "Entracte",
+  "subtitle": "Bienvenue au Conjugarium",
+  "image": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2Fd5cb22a2-1e26-4a27-b5db-3a0a2324a0c6_thumb.webp?alt=media&token=43a4ef53-0371-45d2-94da-ea44fa3cb303",
+  "src": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2F59e235c1-f2f2-4bc2-b7b5-5606e63935e1.mp3?alt=media&token=270b0f3d-0c3e-44cf-a304-ccc421057fad"
+ },
+ {
+  "title": "Le verbe Être par Big E",
+  "subtitle": "Bienvenue au Conjugarium",
+  "image": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2Fd5cb22a2-1e26-4a27-b5db-3a0a2324a0c6_thumb.webp?alt=media&token=43a4ef53-0371-45d2-94da-ea44fa3cb303",
+  "src": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2Ffd08c459-06b4-4374-9c0c-77c416e43b43.mp3?alt=media&token=73aba479-cbd2-419b-8a06-7b6712587a07"
+ },
+ {
+  "title": "Les verbes Valoir, Vouloir, Pouvoir par les sœurs Miroir",
+  "subtitle": "Bienvenue au Conjugarium",
+  "image": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2Fd5cb22a2-1e26-4a27-b5db-3a0a2324a0c6_thumb.webp?alt=media&token=43a4ef53-0371-45d2-94da-ea44fa3cb303",
+  "src": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2F4f7c063d-a79a-41bc-a01c-2bfac5aa74a3.mp3?alt=media&token=7042b2d1-d364-4e36-be65-9271d1afb1b5"
+ },
+ {
+  "title": "Le verbe Aller par Raoul",
+  "subtitle": "Bienvenue au Conjugarium",
+  "image": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2Fd5cb22a2-1e26-4a27-b5db-3a0a2324a0c6_thumb.webp?alt=media&token=43a4ef53-0371-45d2-94da-ea44fa3cb303",
+  "src": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2Fa1de2304-5149-4871-9e7a-7fade29637ff.mp3?alt=media&token=fba1f9a5-8ae5-4a45-90df-e8ccca4746d8"
+ },
+ {
+  "title": "Finale",
+  "subtitle": "Bienvenue au Conjugarium",
+  "image": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2Fd5cb22a2-1e26-4a27-b5db-3a0a2324a0c6_thumb.webp?alt=media&token=43a4ef53-0371-45d2-94da-ea44fa3cb303",
+  "src": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2F0c670e11-3051-46bc-b740-ea8bba5339e2.mp3?alt=media&token=3dfb5e35-d8ea-48e3-9f70-0f97f9fafd29"
+ }
+]
+</script>
+  <div class="cl-player-spacer cl-player-spacer--dock"></div>
+</div>
+
+<!-- ═══ Lecteur ancré : reprend la piste et la position de la page précédente ═══ -->
+<div class="cl-player cl-player--dock cl-invert" data-cl-resume role="region" aria-label="Lecteur audio">
+  <div class="cl-player__inner">
+    <button type="button" class="cl-player__play" data-cl-action="toggle" aria-label="Lecture"><svg class="cl-ico cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg></button>
+    <img class="cl-player__thumb" data-cl-now="image" alt="" width="48" height="48" />
+    <div class="cl-player__meta">
+      <div class="cl-player__titleline"><span class="cl-player__title" data-cl-now="title"></span><span class="cl-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span></div>
+      <span class="cl-player__subtitle" data-cl-now="subtitle"></span>
+      <div class="cl-player__progress">
+        <span class="cl-player__time" data-cl-time="current">0:00</span>
+        <input class="cl-range" type="range" min="0" max="100" step="0.1" value="0" data-cl-seek aria-label="Position dans la piste" />
+        <span class="cl-player__time" data-cl-time="total">--:--</span>
+      </div>
+    </div>
+    <button type="button" class="cl-player__iconbtn" data-cl-action="next" aria-label="Piste suivante"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-next"/></svg></button>
+  </div>
+</div>
+
+<script src="../components.js"></script>
+</body>
+</html>

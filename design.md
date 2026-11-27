@@ -11,9 +11,12 @@ Il est pensé pour être utilisé **par des outils d'IA** autant que par des hum
 document est la référence que l'IA lit avant de produire une page, et à laquelle elle se
 conforme. Voir aussi `CLAUDE.md`.
 
-Le système est **thémable** : un thème redéfinit des couleurs, des polices et la forme des
-séparateurs sans qu'aucun composant ne change. Cinq thèmes sont livrés — Clap ! Studio
-(par défaut), Conjugarium, Surhumains, L'Observatoire des Mots, Comment sait-on ?. Voir § 9.
+Le système est **thémable** : une **charte** (thème) redéfinit des couleurs, des polices et la
+forme des séparateurs sans qu'aucun composant ne change. Les chartes portent des noms
+abstraits : `defaut` (site du studio, et tout projet sans charte propre) et ses variantes
+`ocean`, `braise`, `menthe`, `bonbon`, `soleil` ; `dragee`, `lagon`, `agrume`, `iris`, créées
+pour Conjugarium, Surhumains, L'Observatoire des Mots et Comment sait-on ?. `chartes.json`
+relie chaque projet ou contenu du flux à sa charte. Voir § 9.
 
 ## Contenu du dossier
 
@@ -22,29 +25,30 @@ séparateurs sans qu'aucun composant ne change. Cinq thèmes sont livrés — Cl
 | `design.md` | Ce document : principes, tokens, composants, comportements, layouts, règles d'usage |
 | `CLAUDE.md` | Consignes pour l'IA qui produit un support à partir du système |
 | `tokens.css` | Variables CSS — **source de vérité** des valeurs de design, thème Clap ! Studio par défaut |
-| `themes/*.css` | Un fichier par thème (`conjugarium`, `surhumains`, `observatoire`, `commentsaiton`) — ne redéfinit que les rôles |
+| `themes/*.css` | Une charte par fichier (`dragee`, `lagon`, `agrume`, `iris`) — ne redéfinit que les rôles. Les anciens noms (`conjugarium.css`…) ne sont plus que des alias (`@import`) |
+| `chartes.json` | Correspondance projet / contenu du flux → charte (§ 9) ; s'édite sur `chartes.html` |
 | `components.css` | Composants préfixés `.cl-`, dépend de `tokens.css` |
 | `components.js` | Comportements (audio, vidéo, mini-fenêtre, menu, modale, visionneuse, lightbox, QR, onglets…), zéro dépendance |
-| `layouts/` | Pages complètes prêtes à dupliquer : `podcast.html`, `minisite.html`, `musee.html`, `video.html`, `projet.html`, `embed.html` |
+| `layouts/` | Pages complètes prêtes à dupliquer : `catalogue.html`, `collection.html`, `podcast.html`, `minisite.html`, `musee.html`, `video.html`, `projet.html`, `embed.html` |
 | `package.json` · `styles.css` · `CHANGELOG.md` | Paquet `@clap-studio/design-system` : version, point d'entrée CSS, journal |
 | `scripts/` | Vérification du paquet (`npm test`) — **hors** design system |
 | `embed.js` | À charger sur le site hôte : ajuste la hauteur du lecteur intégré en iframe |
-| `index.html` | Styleguide, thème Clap ! Studio — sert `/clap` |
-| `conjugarium.html` · `surhumains.html` · `observatoire.html` · `commentsaiton.html` | Styleguide de chaque thème, avec ses propres meta de partage |
-| `styleguide/` | Chrome des pages de styleguide (navigation, nuancier) — **hors** design system |
-| `assets/fonts/` | `avenir-heavy.woff2`, `simply-olive.woff2` |
-| `assets/` | `clap-logo.png`, pochettes `conjugarium-cover.jpg` / `surhumains-cover.jpg` / `commentsaiton-cover.jpg`, planches SVG de démo |
+| `index.html` | Styleguide de la charte par défaut — sert `/defaut` |
+| `bonbon.html` · `dragee.html` · `lagon.html` · `agrume.html` · `iris.html` | Styleguide de chaque charte (`/<charte>`), avec ses propres meta de partage |
+| `styleguide/` · `chartes.html` | Chrome des pages de styleguide, outil d'édition de `chartes.json` — **hors** design system |
+| `assets/fonts/` | `avenir-heavy.woff2` |
+| `assets/` | `clap-logo-studio.png` (logo du site, découpé dans les maquettes en attendant un SVG), `clap-logo.png`, pochettes `conjugarium-cover.jpg` / `surhumains-cover.jpg` / `commentsaiton-cover.jpg`, planches SVG de démo |
 
 ## Démarrage
 
 ```html
-<html lang="fr" data-theme="conjugarium">   <!-- omettre data-theme pour Clap ! Studio -->
+<html lang="fr" data-theme="dragee">   <!-- omettre data-theme pour la charte par défaut -->
 <head>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Gaegu:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./tokens.css" />
-  <link rel="stylesheet" href="./themes/conjugarium.css" />   <!-- 1. tokens, 2. thème -->
+  <link rel="stylesheet" href="./themes/dragee.css" />        <!-- 1. tokens, 2. charte -->
   <link rel="stylesheet" href="./components.css" />           <!-- 3. composants -->
 </head>
 <body>
@@ -75,7 +79,7 @@ import '@clap-studio/design-system/styles.css';
 
 // ou à la carte, dans cet ordre : tokens, thèmes, composants
 import '@clap-studio/design-system/tokens.css';
-import '@clap-studio/design-system/themes/conjugarium.css';
+import '@clap-studio/design-system/themes/dragee.css';
 import '@clap-studio/design-system/components.css';
 ```
 
@@ -106,11 +110,15 @@ les robots qui génèrent les aperçus de lien ne l'exécutent pas.
 
 | URL | Fichier | Thème |
 |---|---|---|
-| <https://clap-design-system.web.app/clap> | `index.html` | Clap ! Studio |
-| <https://clap-design-system.web.app/conjugarium> | `conjugarium.html` | Conjugarium |
-| <https://clap-design-system.web.app/surhumains> | `surhumains.html` | Surhumains |
-| <https://clap-design-system.web.app/observatoire> | `observatoire.html` | Observatoire des Mots |
-| <https://clap-design-system.web.app/commentsaiton> | `commentsaiton.html` | Comment sait-on ? |
+| <https://clap-design-system.web.app/defaut> | `index.html` | `defaut` |
+| <https://clap-design-system.web.app/bonbon> | `bonbon.html` | `bonbon` (maquette « produit ») |
+| <https://clap-design-system.web.app/dragee> | `dragee.html` | `dragee` (Conjugarium) |
+| <https://clap-design-system.web.app/lagon> | `lagon.html` | `lagon` (Surhumains) |
+| <https://clap-design-system.web.app/agrume> | `agrume.html` | `agrume` (Observatoire des Mots) |
+| <https://clap-design-system.web.app/iris> | `iris.html` | `iris` (Comment sait-on ?) |
+| <https://clap-design-system.web.app/layouts/catalogue> | `layouts/catalogue.html` | défaut (`?theme=` pour comparer) |
+| <https://clap-design-system.web.app/layouts/collection> | `layouts/collection.html` | défaut ; `?theme=bonbon` = maquette « produit » |
+| <https://clap-design-system.web.app/chartes> | `chartes.html` | outil : correspondance projets → chartes |
 | <https://clap-design-system.web.app/layouts/podcast> | `layouts/podcast.html` | Surhumains (`?theme=` pour comparer) |
 | <https://clap-design-system.web.app/layouts/minisite> | `layouts/minisite.html` | Surhumains |
 | <https://clap-design-system.web.app/layouts/musee> | `layouts/musee.html` | Conjugarium |
@@ -118,14 +126,39 @@ les robots qui génèrent les aperçus de lien ne l'exécutent pas.
 | <https://clap-design-system.web.app/layouts/projet> | `layouts/projet.html` | Surhumains |
 | <https://clap-design-system.web.app/layouts/embed> | `layouts/embed.html` | Surhumains |
 
-La racine `/` redirige vers `/clap`. Chaque chemin est servi par un *rewrite* Firebase
+La racine `/` redirige vers `/defaut`. Les anciennes adresses (`/clap`, `/conjugarium`,
+`/surhumains`, `/observatoire`, `/commentsaiton`) redirigent en 301 vers leur charte. Chaque chemin est servi par un *rewrite* Firebase
 vers son fichier ; la variante à barre oblique finale est redirigée en 301 vers la version
 sans barre, sans quoi les chemins relatifs ne résoudraient plus.
 
-Les cinq styleguides partagent le même corps : leur `<head>` diffère (thème, meta de
+Les six styleguides partagent le même corps : leur `<head>` diffère (thème, meta de
 partage) et certaines notes sont adaptées au thème. Le chrome commun vit dans
 `styleguide/styleguide.css` et `styleguide/styleguide.js`. **Une modification structurelle
-du corps se répercute dans les cinq fichiers** — il n'y a pas de génération automatique.
+du corps se répercute dans les six fichiers** — il n'y a pas de génération automatique.
+
+**Barre de navigation (entête du design system).** Source unique : `styleguide/nav.js`
+(+ `nav.css`, chargée par le script). Une ligne juste après `<body>` la pose sur les
+styleguides (`./styleguide/nav.js`), les layouts (`../styleguide/nav.js`, sauf
+`embed.html`, servi en iframe) et `/chartes`. Sur un styleguide (`<html data-page>`) : liens
+vers les sections de la page, sélecteur de chartes vers `/<charte>`. Sur un layout : nom
+du layout, liens vers les sections du styleguide de la charte affichée, sélecteur qui
+rejoue le layout en `?theme=<charte>`. L'ancre est gardée au changement de charte. Pour
+ajouter une section ou une charte au menu : la liste `SECTIONS` ou `CHARTES` de `nav.js`,
+rien d'autre.
+
+**Ancres.** Chaque section (`#site-du-studio`, `#bande-inversee`, `#separateurs-de-section`… ;
+les ancres courtes historiques `#site`, `#invert`, `#wave` restent valables) et chaque sous-partie
+(`h3.sg-h3` : `#galerie`, `#selecteur`, `#page-publique`, `#page-protegee`,
+`#fiche-de-collection`…) a un `id` stable, tiré de son titre, écrit en dur dans le HTML :
+`/lagon#page-protegee` ouvre directement la partie. **L'adresse suit la lecture** : en
+défilant, l'ancre devient la section ou sous-partie sous la barre (sans entrée d'historique),
+et le sélecteur de charte la garde : changer de charte rouvre la page au même endroit.
+Un nouveau `h3.sg-h3` reçoit son `id` (titre en minuscules, sans accents, mots reliés par
+des tirets) et son lien `a.sg-anchor`, dans les six fichiers.
+
+**En local** : `npm run dev` (`scripts/serve.mjs`, sans dépendance) sert le dépôt sur
+<http://127.0.0.1:5000> avec les redirections et réécritures de `firebase.json` (URL propres
+`/defaut`, `/chartes`, `/layouts/collection`…) et sans cache.
 
 Sans serveur, ouvrir `index.html` fonctionne aussi : en `file://`, le sélecteur de thème
 pointe vers les fichiers voisins. Les layouts, eux, chargent leurs médias depuis le réseau.
@@ -149,7 +182,13 @@ flottant, deux blocs courts et volontairement tranchés. En **texte** sur fond c
 pâle. `--primary` est une couleur de **contenu** (titres, texte, boutons pleins), pas un
 fond. La surface sombre n'apparaît que sur **une** bande par page, `.cl-section-invert`,
 pour le moment fort : la playlist, le parcours. Deux bandes sombres et la rupture ne rompt
-plus rien.
+plus rien. **Seule exception : l'accueil du site du studio** (`layouts/catalogue.html`),
+qui alterne deux bandes noires (collections, équipe) séparées par une bande violette.
+
+**La couleur de collection n'est pas l'accent.** `--collection` colore une collection : sa
+tuile au catalogue, le fond de sa fiche (`.cl-section-collection`). L'accent reste réservé à
+ce qui s'actionne (écoute, lecture, liens). Dans la charte par défaut les deux valent le
+même violet ; les variantes ne changent que `--collection`.
 
 **Une zone inversée ne duplique aucun composant.** `.cl-section-invert` (ou `.cl-invert`)
 redéclare la rampe de texte, les bordures et les voiles pour tout son sous-arbre : les
@@ -201,33 +240,44 @@ Les tokens sont en **trois couches** :
    translucide (Observatoire, Comment sait-on ?), la dérivation depuis l'encre étant
    illisible.
 
-`data-theme="clap"` réactive la charte du studio sur un sous-arbre d'une page qui porte un
-autre thème (menu plein écran, grille d'accueil).
+Le **socle** (`tokens.css` § 2, sur `:root` et tout `[data-theme]`) porte les valeurs
+communes ; la **charte par défaut** (§ 2 bis) ne s'applique qu'à une page sans `data-theme`
+et aux sous-arbres `data-theme="defaut"` (alias `"clap"`) ou d'une de ses variantes. Une
+charte posée sur un sous-arbre (tuile, menu) repart donc du socle, jamais de la charte de la
+page.
 
-Réglages qu'un thème peut surcharger : `--heading-scale` (1 ; Conjugarium 1.3, appliqué aux
-petits titres en police de titre), `--divider-repeat-card` (largeur d'un motif de vague sur
-tuile et carte : 260px ; Surhumains 520, Comment sait-on ? 530, Conjugarium 300),
+Rôles ajoutés pour le site du studio (valeur du socle entre parenthèses) : `--collection`
+(`--accent`), `--on-collection` (`--on-accent`), `--on-collection-muted`,
+`--on-collection-track`, `--tile-ink` texte des tuiles (`--on-collection` ; blanc dans la
+charte par défaut, comme les maquettes), `--tile-cap` haut blanc des tuiles,
+`--title-transform` casse des titres de section (`none` ; capitales dans la charte par
+défaut), `--accent-on-invert` accent en texte dans une zone inversée, `--on-primary-invert`.
+
+Réglages qu'un thème peut surcharger : `--heading-scale` (1, appliqué aux
+petits titres en police de titre), `--divider-ratio` (largeur d'un motif de
+séparateur divisée par sa hauteur : 9.6 ; défaut 2.05, dragee 7.11, lagon 13.71, iris 14.72),
 `--on-surface-alt` (texte sur la seconde bande claire, `--primary`).
 
 ### Couleur principale et surfaces
 
-| Token | Clap ! Studio | Conjugarium | Surhumains | Observatoire | Comment sait-on ? | Usage |
+| Token | defaut | dragee (Conjugarium) | lagon (Surhumains) | agrume (Observatoire) | iris (Comment sait-on ?) | Usage |
 |---|---|---|---|---|---|---|
-| `--primary` | `#0D1B2E` | `#0E172A` | `#3333CB` | `#33236B` | `#1E0E36` | **Titres, texte, boutons pleins.** Pas un fond. |
+| `--primary` | `#1A1A1B` | `#0E172A` | `#3333CB` | `#33236B` | `#1E0E36` | **Titres, texte, boutons pleins.** Pas un fond. |
 | `--on-primary` | `#FFFFFF` | `#EFEEFA` | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | Posé sur `--primary` |
 | `--surface` | `#FFFFFF` | `#EFEEFA` | `#F9F9F9` | `#FAF8FC` | `#FAFAFA` | **Fond principal** |
-| `--surface-raised` | `#F6F7F9` | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | Cartes, playlist, pills, modales |
-| `--surface-sunken` | `#F0F2F5` | `#FFFFFF` | `#EFEFF4` | `#F0ECF5` | `#F1F0FA` | Champs de saisie |
-| `--surface-alt` | `#F2F4F7` | `#C9C8FB` | `#9EEFDF` | `#F4B0CF` | `#C9C8FB` | Seconde bande claire (`.cl-section-light--alt`) |
-| `--surface-invert` | `#0D1B2E` | `#0E172A` | `#2626A8` | `#271A54` | `#C9C8FB` | La bande de rupture, une par page |
+| `--surface-raised` | `#F5F5F7` | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | Cartes, playlist, pills, modales |
+| `--surface-sunken` | `#EFEFF2` | `#FFFFFF` | `#EFEFF4` | `#F0ECF5` | `#F1F0FA` | Champs de saisie |
+| `--surface-alt` | `#A08FF9` | `#C9C8FB` | `#9EEFDF` | `#F4B0CF` | `#C9C8FB` | Seconde bande claire (`.cl-section-light--alt`) |
+| `--surface-invert` | `#1A1A1B` | `#0E172A` | `#2626A8` | `#271A54` | `#C9C8FB` | La bande de rupture, une par page |
 
 ### Accent
 
-| Token | Clap ! Studio | Conjugarium | Surhumains | Observatoire | Comment sait-on ? | Usage |
+| Token | defaut | dragee | lagon | agrume | iris | Usage |
 |---|---|---|---|---|---|---|
-| `--accent` | `#FFD100` | `#F4B0CF` | `#F98FA5` | `#EA571B` | `#511F91` | Aplats : boutons, badges, état actif, lecteur |
-| `--accent-ink` | `#7A6000` | `#A62A60` | `#B0234A` | `#B53F0E` | `#511F91` | **Accent en texte, sur fond clair** |
-| `--on-accent` | `#1A1A1A` | `#0E172A` | `#14144B` | `#FFFFFF` | `#FFFFFF` | Texte et icônes posés SUR l'accent |
+| `--accent` | `#A08FF9` | `#F4B0CF` | `#F98FA5` | `#EA571B` | `#511F91` | Aplats : boutons, badges, état actif, lecteur |
+| `--accent-ink` | `#2309AA` | `#A62A60` | `#B0234A` | `#B53F0E` | `#511F91` | **Accent en texte, sur fond clair** |
+| `--on-accent` | `#1A1A1B` | `#0E172A` | `#14144B` | `#FFFFFF` | `#FFFFFF` | Texte et icônes posés SUR l'accent |
+| `--collection` | `#A08FF9` | = accent | = accent | = accent | = accent | Tuile, fond de fiche |
 
 Dérivés : `--accent-soft` (fond de rangée active, suit aussi l'accent du thème en zone inversée), `--accent-ring` (halo de focus),
 `--accent-glow` (ombre portée), `--accent-faint` (bordure au survol), `--on-accent-muted` /
@@ -274,16 +324,12 @@ modale, dégradé de contrôles vidéo), `--scrim-chip` (pastille sur image), `-
 
 ### Typographie
 
-| Token | Clap ! Studio | Conjugarium | Surhumains / Observatoire / Comment sait-on ? | Usage |
+| Token | defaut | dragee | lagon / agrume / iris | Usage |
 |---|---|---|---|---|
 | `--font-body` | Lexend | Lexend | Lexend | Corps, boutons, champs. **Jamais remplacée** : lisible pour les lecteurs débutants. |
-| `--font-heading` | Gaegu 700 | Simply Olive | Avenir Heavy | Titres des pages publiques (registre enfant) |
-| `--font-display` | Avenir Heavy | Simply Olive | Avenir Heavy | Titres pro, titres de carte, bannières |
-| `--heading-weight` | 800 | 400 | 800 | Graisse des titres en `--font-display` |
-
-Simply Olive n'a qu'une graisse : le Conjugarium pose `--heading-weight: 400` pour éviter
-un faux gras, et remonte les tailles de titre. **La version démo de Simply Olive n'a pas de
-chiffres** : les surtitres et numéros restent donc en `--font-body`.
+| `--font-heading` | Lexend 600 | Avenir Heavy | Avenir Heavy | Titres des pages publiques (registre enfant) |
+| `--font-display` | Lexend 600 | Avenir Heavy | Avenir Heavy | Titres pro, titres de carte, bannières |
+| `--heading-weight` | 600 | 800 | 800 | Graisse des titres en `--font-display` |
 
 Tailles : `--fs-2xs` .68 · `--fs-xs` .72 · `--fs-sm` .8 · `--fs-ui` .875 · `--fs-base` .95 ·
 `--fs-md` 1 · `--fs-lg` 1.2 · `--fs-xl` 1.4 rem · `--fs-title-board` 2 (1.6 sous 600px) ·
@@ -325,7 +371,9 @@ compact est en pill.
 
 `--content-max` 820px (colonne principale) · `--wide-max` 1100px (grilles de chapitres,
 pages vidéo) · `--prose-max` 620px (texte long) · `--card-max` 520px · `--player-max` 760px ·
-`--player-h` 132px, 116 sous 600px (spacer) · `--player-btn` 72/64px · `--player-track`
+`--player-h` 132px, 116 sous 600px (spacer) · `--dock-h` 76px (lecteur ancré) · `--logo-h` /
+`--logo-h-mobile` (logo de l'entête) · `--tile-max` 20rem (tuile, portrait, carte en colonne
+sous 600px) · `--player-btn` 72/64px · `--player-track`
 14px · `--player-thumb` 34px · `--wave-h` / `--wave-h-mobile` (75/50px, montés par les
 thèmes à nuages et à flammes).
 
@@ -347,8 +395,11 @@ de rupture (`.cl-section-dark` : alias déprécié) · `.cl-section-light` secti
 
 ### Entête, barre supérieure, pied de page
 
-`.cl-header` logo centré + tagline sur deux lignes, le second membre en
-`.cl-tagline__accent`. `.cl-topbar` (> `.cl-topbar__inner` > `.cl-topbar__brand` + actions)
+**`.cl-header.cl-header--site` est l'entête de toutes les pages** (layouts compris, sauf
+`embed.html`) : voir « Site du studio » ci-dessous et la section « Entête » des styleguides
+(`#entete`). Le menu associé porte l'id `#menu-site`. Historique, à ne plus employer :
+`.cl-header` seul (logo rond + tagline, `.cl-tagline__accent`) et la barre d'application
+`.cl-topbar`. `.cl-topbar` (> `.cl-topbar__inner` > `.cl-topbar__brand` + actions)
 barre collante pour les pages d'application : retour, marque. `.cl-footer` bloc d'accent :
 `.cl-footer__tagline`, `.cl-footer__link`, `.cl-footer__legal`.
 
@@ -362,12 +413,15 @@ La **forme** vient du thème (`--divider-shape`, appliquée en `mask-image`) ; l
 <div class="cl-wave" style="--wave-from: var(--surface); --wave-to: var(--surface-invert)"></div>
 ```
 
-Formes livrées : `--shape-drips` (coulures, Clap ! et Observatoire), `--shape-clouds`
-(nuages, Conjugarium), `--shape-flames` (flammes, Surhumains), `--shape-blobs` (gouttes,
-Comment sait-on ?). Convention : un SVG de 1920
-unités de large, calé sur son bord bas, sans couleur propre. `--divider-repeat` est la
-largeur d'*un* motif **en px fixes** (`--divider-repeat-mobile` sous 600px) : l'espacement
-ne dépend pas de la largeur d'écran. Le masque déborde d'1px pour éviter tout filet ;
+Formes livrées : `--shape-arches` (arches alternées haute / basse, charte par défaut ; un
+motif = deux arches, SVG de 200 unités), `--shape-drips` (coulures, agrume),
+`--shape-clouds` (nuages, dragee), `--shape-flames` (flammes, lagon), `--shape-blobs`
+(gouttes, iris). Convention : un SVG de 1920 unités de large (sauf les arches), calé sur
+son bord bas, sans couleur propre. **La forme n'est jamais étirée** : la largeur d'*un*
+motif vaut la hauteur réelle du séparateur × `--divider-ratio` (propre à chaque forme). Un
+séparateur plus bas (mobile `--wave-h-mobile`, tuile 34px, carte 44px) garde donc les mêmes
+proportions, à plus petite échelle ; l'espacement ne dépend pas de la largeur d'écran.
+`.cl-wave` ne se tasse pas dans une colonne flex (`flex-shrink: 0`). Le masque déborde d'1px pour éviter tout filet ;
 `.cl-wave--overlap` fait en plus chevaucher la section précédente (bloc de hauteur
 fractionnaire).
 
@@ -569,6 +623,51 @@ Dans une `.cl-modal__dialog--wide.cl-viewer` : `.cl-viewer__split` = `.cl-viewer
   (`__thumb`, `__body` = `__kind` / `__title` / `__hook` sur 2 lignes, `__go`) ;
   `.cl-ccard--soon` + `__soon`.
 
+### Site du studio — accueil et fiches de collection
+
+D'après les maquettes 2026-12. Voir `layouts/catalogue.html` et `layouts/collection.html`.
+
+- **Entête** `.cl-header--site` : `a.cl-logo` (> `img`), `nav.cl-nav` > `ul.cl-nav__list` >
+  `a.cl-nav__link` (`aria-current="page"`), séparés par des points. Sous 600px la navigation
+  disparaît au profit de `button.cl-burger.cl-burger--inline` (icône seule, dans l'entête),
+  qui ouvre une `.cl-menu` contenant `nav.cl-menu__nav`.
+- **Tuile en arche** `a.cl-tile.cl-tile--arch[data-theme]` dans `.cl-tile-grid--catalog`
+  (3 colonnes, 1 sous 600px) : `.cl-tile__art` > `.cl-tile__img`, `.cl-tile__body` >
+  `.cl-tile__meta` (matière), `.cl-tile__topic` (accroche), `.cl-tile__arrow`. Haut blanc
+  (`--tile-cap`) en arche, bas en `--collection`, texte en `--tile-ink` (blanc dans la charte
+  par défaut, en gras et ≥ 19px : seuil « grand texte » ; les tuiles jaune, turquoise et rose
+  restent sous AA, choix assumé des maquettes). Titre de l'œuvre en `.cl-sr-only` : la
+  pochette le porte déjà.
+- **Équipe** `ul.cl-team` > `li.cl-portrait` : `.cl-portrait__img` (noir et blanc, cadre
+  d'accent, inclinaison alternée), `.cl-portrait__name`, `.cl-portrait__bio`.
+- **Bande de collection** `.cl-section-collection` : fond `--collection`, texte
+  `--on-collection`. `hr.cl-rule` : filet dans une même bande. `.cl-footer--collection` :
+  pied de page dans la continuité de la fiche (même couleur, sans vague).
+- **Fiche** `article.cl-product` > deux `.cl-product__col`. Gauche : `.cl-product__cover`,
+  `.cl-btn--listen`, `.cl-playlist--simple`. Droite : `.cl-product__head` (titre
+  `.cl-title-pro`, `.cl-product__meta`), `.cl-product__story`, `.cl-platforms`. Sous 600px les
+  colonnes se fondent (`display: contents`) : pochette, écoute, titre, récit, pistes,
+  plateformes.
+- **Bouton d'écoute** `.cl-btn--listen` : pastille `--primary` pleine largeur, disque
+  d'accent `.cl-btn__disc` (icônes lecture / pause), libellés `.cl-when-paused` /
+  `.cl-when-playing`. Pas un bouton d'accent plein : il cohabite avec un `.cl-btn`.
+- **Playlist simple** `.cl-playlist--simple.cl-invert` : rangées `.cl-row` = `.cl-row__icon`
+  (triangle d'accent, lecture / pause) + `.cl-row__title` numéroté (« 1. Prologue »).
+  Pleine largeur sous 600px.
+- **Récit replié** `.cl-readmore[data-cl-readmore]` > `.cl-readmore__body` +
+  `button.cl-readmore__toggle` (« Lire plus », `aria-expanded`) : replié sous 600px
+  seulement. `figure.cl-testimonial` (blockquote + figcaption) : témoignage court.
+- **Plateformes** `.cl-platforms` (encadré, `.cl-platforms__title`) > `ul.cl-social`
+  (`.cl-social--lg`) > `a.cl-social__link[aria-label]` : pastilles rondes `--primary`,
+  icônes de marques du sprite. `.cl-social` sert aussi au pied de page.
+- **Autres supports** `ul.cl-more` > `a.cl-more__card` (fond blanc, `.cl-more__img`,
+  `.cl-more__label`) ou `.cl-more__card--outline` (contour, `.cl-more__arrow`).
+- **Lecteur ancré** `.cl-player.cl-player--dock.cl-invert` : barre noire pleine largeur collée
+  en bas, progression sur le bord haut (trait de 6px, zone tactile de 32px), `.cl-player__play`
+  à gauche, `img.cl-player__thumb[data-cl-now="image"]`, titre et
+  `.cl-player__subtitle[data-cl-now="subtitle"]`, `.cl-player__iconbtn` « suivante » à
+  droite. `.cl-player-spacer--dock` en fin de page. Avec `data-cl-resume` : reprise (§ 4).
+
 ### Lecteur intégrable
 
 `.cl-embed.cl-invert` : `__head` (`__cover`, `__info`, `__title`), `.cl-player--inline`,
@@ -597,7 +696,19 @@ pas au chargement.
 | `ClapVideoMini` | `[data-cl-vmini]` autour d'un `ClapVideo`, `[data-cl-vmini-close]` | automatique : flotte quand le lecteur sort de l'écran pendant la lecture |
 | `ClapQR` | — (charger QRious : `cdnjs…/qrious/4.0.2/qrious.min.js`) | `render(el, url)`, `downloadCard({url, title, subtitle, brand})`, `downloadRaw(url)`, `print(o)`, `share(o)`, `copy(url)` — couleurs lues dans les tokens |
 | `ClapToast` | `.cl-toast` (créé au besoin) | `show(message, ms)` |
+| `ClapReadMore` | `[data-cl-readmore]` > `.cl-readmore__toggle` (`data-label-open/closed` facultatifs) | `toggle(el, open?)` |
+| `ClapCharte` | `chartes.json` | `load(url)` → promesse de la correspondance ; `resolve(contenu \| projet \| slug, map)` → nom de charte ; `apply(el, nom)` pose `data-theme` (le retire pour `defaut` sur `<html>`) |
 | `ClapLightbox` | `.cl-board-gallery`, `.cl-board-list`, `[data-cl-gallery]`, `[data-cl-lightbox]`, `data-src` / `data-title` / `data-caption` / `data-credit` | `open(el \| {src, title…})`, `close()`, `next()`, `prev()` |
+
+**`ClapAudio`, compléments.** Une piste peut porter `subtitle` et `image`, affichés par
+`[data-cl-now="subtitle"]` et `img[data-cl-now="image"]`. **Reprise de position** : avec
+`data-cl-resume` sur un élément de la page (ou `init({ resume: true })`), la piste en cours,
+son titre, sa vignette et sa position sont mémorisés (`localStorage`, clé `cl-audio-resume`)
+dès qu'une lecture a eu lieu ; la page suivante qui porte aussi `data-cl-resume` les
+recharge, **en pause** : un clic relance (pas de lecture continue d'une page à l'autre, ce
+qui demanderait une application monopage). Une piste reprise qui n'est pas dans la liste de
+la page s'y ajoute hors playlist : « suivante » et « tout écouter » ouvrent alors la première
+piste de la page. La fin de la dernière piste efface la reprise.
 
 Utilitaires : `Clap.util.formatTime(s)`, `Clap.util.richText(texte)` (paragraphes,
 `**gras**`, `*italique*`, échappé), `Clap.util.readJSON(sélecteur)`.
@@ -618,7 +729,7 @@ Clavier global : **Espace** lecture / pause audio (hors champ, bouton et lecteur
 
 ```html
 <div class="cl-page">
-  <header class="cl-header">…</header>
+  <header class="cl-header cl-header--site">…</header>   <!-- + .cl-menu#menu-site -->
   <div class="cl-wave" style="--wave-from: var(--surface); --wave-to: var(--surface-invert)"></div>
   <main class="cl-section-invert">
     <div class="cl-container">
@@ -658,13 +769,33 @@ de ressources → contrôles → playlist. La porte d'accès affiche `.cl-card--
 
 ## 6. Layouts
 
-Six pages complètes dans `layouts/`, chacune issue d'un prototype réel et réécrite avec
-les seuls composants du système. Elles chargent `../tokens.css`, les quatre thèmes,
-`../components.css` et `../components.js` ; `?theme=clap|conjugarium|surhumains|observatoire|commentsaiton`
-les rejoue dans un autre thème. Les médias sont des URLs distantes (Firebase Storage).
+Huit pages complètes dans `layouts/`, chacune issue d'un prototype ou d'une maquette réels et
+réécrite avec les seuls composants du système. Elles chargent `../tokens.css`, les quatre
+chartes de `themes/`, `../components.css` et `../components.js` ; `?theme=<charte>` (nom
+abstrait ou ancien alias ; `defaut` retire l'attribut) les rejoue dans une autre charte. Les médias sont des URLs distantes (Firebase Storage).
 
 **Pour créer un support : copier le layout le plus proche, remplacer le bloc JSON, les
 textes et les meta de partage, puis retirer ce qui ne sert pas.**
+
+### `catalogue.html` — accueil du site du studio (charte par défaut)
+
+D'après la maquette « liste de collections ». Entête du site (logo, navigation, burger sous
+600px) → vague → bande noire « Nos collections » (`.cl-tile-grid--catalog`, une tuile en
+arche par collection, chacune dans la charte que lui donne `chartes.json`) → vague → « À
+propos » sur `.cl-section-light--alt` → vague → seconde bande noire, l'équipe (exception § 1)
+→ vague → pied de page (réseaux, e-mail). Lecteur ancré avec reprise. Les portraits sont des
+emplacements à remplacer.
+
+### `collection.html` — fiche de collection (charte par défaut)
+
+D'après les maquettes « collection » et « produit » (`?theme=bonbon`). Entête du site → vague
+→ `.cl-section-collection` (`.cl-product`, filet, « Prolonge l'aventure » `.cl-more`, filet) →
+`.cl-footer--collection`. Lecteur ancré avec reprise. **Page produit** : retirer la section
+« Prolonge l'aventure ». Données : pistes du contenu `conjugarium-le-conte` du flux.
+
+```json
+[{ "title": "Prologue", "subtitle": "Bienvenue au Conjugarium", "image": "https://…webp", "src": "https://…mp3" }]
+```
 
 ### `podcast.html` — lecteur de podcast (thème Surhumains)
 
@@ -755,7 +886,9 @@ Sprite SVG injecté par `components.js` (trait 2px, style Lucide), utilisable pa
 `play` `pause` `prev` `next` `volume` `mute` `book` `download` `close` `chevron-left`
 `chevron-right` `arrow-left` `arrow-right` `image` `expand` `list` `quote` `menu` `home`
 `sparkles` `check` `qr`
-`share` `copy` `printer` `music` `headphones`. Pour en ajouter une, l'ajouter à `Icons` dans
+`share` `copy` `printer` `music` `headphones` ; marques (glyphe seul, à poser dans une
+pastille `.cl-social__link`) : `youtube` `facebook` `instagram` `spotify` `deezer`
+`apple-music` `amazon`. Pour en ajouter une, l'ajouter à `Icons` dans
 `components.js` (viewBox 24). Pas de glyphes Unicode (▶ ❚❚ ♫) comme icônes : leur rendu
 dépend de la police.
 
@@ -782,40 +915,80 @@ dépend de la police.
 
 ---
 
-## 9. Thèmes
+## 9. Chartes (thèmes)
 
-Un thème ne touche **ni les composants, ni les classes** : il déclare ses rôles nommés et
-ses trois triplets RGB. Les styleguides `/conjugarium`, `/surhumains`, `/observatoire`,
-`/commentsaiton` rejouent toute la documentation dans chaque thème.
+Une charte ne touche **ni les composants, ni les classes** : elle déclare ses rôles nommés
+et ses trois triplets RGB. Les chartes portent des **noms abstraits** : un projet en choisit
+une, plusieurs projets peuvent partager la même. Les styleguides `/defaut`, `/bonbon`,
+`/dragee`, `/lagon`, `/agrume`, `/iris` rejouent toute la documentation dans chaque charte (les
+anciennes URL redirigent).
 
-### Conjugarium
+| Charte | Fichier | Alias historique | Créée pour |
+|---|---|---|---|
+| `defaut` | `tokens.css` § 2 bis | `clap` | le site du studio ; tout projet sans charte propre |
+| `ocean` `braise` `menthe` `bonbon` `soleil` | `tokens.css` § 2 bis | — | variantes de `defaut` : seule `--collection` change (bleu, rouge, turquoise, rose, jaune) ; `bonbon` = maquette « produit » |
+| `dragee` | `themes/dragee.css` | `conjugarium` | Conjugarium |
+| `lagon` | `themes/lagon.css` | `surhumains` | Surhumains |
+| `agrume` | `themes/agrume.css` | `observatoire` | L'Observatoire des Mots |
+| `iris` | `themes/iris.css` | `commentsaiton` | Comment sait-on ? |
+
+Les alias restent valables partout (`data-theme`, `?theme=`, `themes/<ancien>.css`).
+
+### Charte par défaut
+
+D'après les maquettes 2026-12 du site du studio. Fond blanc, noir `#1A1A1B` pour le contenu
+et les bandes de rupture, violet `#A08FF9` pour l'accent, la seconde bande claire et la
+couleur de collection ; `--accent-ink` `#2309AA` (12,4:1 sur blanc, 4,6:1 sur le violet) ;
+texte sur violet en noir (6,5:1). Lexend partout, titres de section en capitales
+(`--title-transform`). Séparateur **arches** (`--divider-ratio` 2.05, `--wave-h` 110px).
+Logo `assets/clap-logo-studio.png`. Le texte blanc des tuiles (2,7:1 sur le violet) suit les
+maquettes : grand texte gras.
+
+### Correspondance projets → chartes — `chartes.json`
+
+```json
+{ "defaut": "defaut",
+  "chartes":  { "lagon": { "label": "Lagon", "fichier": "themes/lagon.css", "alias": "surhumains" } },
+  "projets":  { "<id de projet du flux>": { "charte": "dragee", "titre": "Conjugarium" } },
+  "contenus": { "<slug de contenu>": { "charte": "lagon", "titre": "Surhumains" } } }
+```
+
+Clés : les `id` de `/v1/projects` et les `slug` de `/v1/contents` de l'API du flux
+(`api`). Résolution (`ClapCharte.resolve`) : le contenu par son slug, puis le premier de ses
+`projects` qui a une charte, puis `defaut`. Un contenu sans projet (Surhumains,
+L'Observatoire, Comment sait-on ?) se règle donc par son slug. **Édition** : page
+`/chartes` (`chartes.html`), qui liste projets et contenus de l'API, propose les chartes et
+télécharge le fichier à déposer à la racine puis livrer (nouvelle version). `npm test`
+vérifie que chaque charte citée existe.
+
+### Conjugarium — charte `dragee`
 
 Dérivé de `clapeditions.fr/bienvenueauconjugarium-audio`. Respiration lavande
-(`#EFEEFA`), registre du conte illustré : **nuages**, Simply Olive pour les titres (tailles
-montées d'un cran, `--heading-weight: 400`), rose pochette `#F4B0CF` en accent,
+(`#EFEEFA`), registre du conte illustré : **nuages**, titres en Avenir Heavy (Simply Olive, police de
+démonstration non licenciée, a été retirée en 0.2.0), rose pochette `#F4B0CF` en accent,
 `--accent-ink` `#A62A60`, pervenche `#C9C8FB` en `--surface-alt`, `--wave-h` 90px.
 
-### Surhumains
+### Surhumains — charte `lagon`
 
 Dérivé de `clapeditions.fr/surhumains`. Registre documentaire : titres et corps sans
 écriture manuscrite (Avenir Heavy), bleu électrique `#3333CB` en `--primary` (8,1:1 sur le
 fond), bleu profond `#2626A8` pour la bande inversée, rose corail `#F98FA5` en accent
 (`--accent-ink` `#B0234A`, 6,3:1), menthe `#9EEFDF` en `--surface-alt`. Séparateur
-**flammes** relevé sur le site (`--divider-repeat` 1440px, `--wave-h` 105px).
+**flammes** relevé sur le site (`--divider-ratio` 13.71, `--wave-h` 105px).
 
-### L'Observatoire des Mots
+### L'Observatoire des Mots — charte `agrume`
 
 Podcast de grammaire en docu-fiction. Violet foncé `#33236B` pour l'autorité, orange vif
 `#EA571B` pour les interactions (`--on-accent` blanc, `--accent-ink` `#B53F0E`, 5,8:1), rose
 `#F4B0CF` en `--surface-alt`. Coulures, Avenir Heavy.
 
-### Comment sait-on ?
+### Comment sait-on ? — charte `iris`
 
 Dérivé de `clapeditions.fr/commentsaiton` : série de podcasts documentaires pour les 8-11
 ans. Deux couleurs : pervenche `#C9C8FB` en `--surface-alt`, violet `#511F91` en accent
 (blanc dessus, 10,7:1 ; assez sombre pour servir aussi de `--accent-ink`, 10,3:1 sur le fond
 et 6,7:1 sur la pervenche). Encre violette `#1E0E36` en `--primary`, fond `#FAFAFA`, Avenir Heavy. Séparateur **gouttes** relevé sur le site
-(`--shape-blobs`, `--divider-repeat` 1472px, `--wave-h` 100px).
+(`--shape-blobs`, `--divider-ratio` 14.72, `--wave-h` 100px).
 
 **Bande forte claire** : sur le site, le moment fort est une bande pervenche à texte foncé,
 bordée de gouttes pervenche. `--surface-invert` vaut donc `#C9C8FB`, et le thème redéclare,
@@ -828,7 +1001,8 @@ une bande `--alt` contiguë à la bande forte.
 
 ### Écrire un nouveau thème
 
-Créer `themes/mon-projet.css` :
+Créer `themes/<nom-abstrait>.css` (un nom de matière ou de couleur, pas un nom de projet),
+puis relier le ou les projets dans `chartes.json` :
 
 ```css
 :root { /* primitives : couleurs brutes, préfixe propre au projet */ --mp-ink: #…; }
@@ -847,11 +1021,15 @@ Créer `themes/mon-projet.css` :
   --font-heading: '…';  --font-display: '…';  --heading-weight: 800;
   --heading-lh: 1;  --heading-ls: normal;
 
-  --divider-shape: var(--shape-drips);  --divider-repeat: 720px;  --divider-repeat-mobile: 260px;
+  --divider-shape: var(--shape-drips);  --divider-ratio: 9.6;   /* largeur du motif ÷ hauteur */
 }
 ```
 
-Puis : un styleguide `mon-projet.html` (copie d'un existant, meta de partage statiques),
+Une charte qui ne change que la couleur de collection s'écrit plutôt comme variante de
+`defaut` dans `tokens.css` § 2 bis (ajouter son nom aux sélecteurs du bloc, puis
+`[data-theme="…"] { --collection: …; }`).
+
+Puis : la charte dans `chartes.json` (`chartes`), un styleguide `<nom>.html` servi en `/<nom>` (copie d'un existant, meta de partage statiques),
 ses routes dans `firebase.json`, un lien dans le sélecteur de thème des styleguides et des
 layouts (et son `<link>` dans chaque layout), une colonne dans les tableaux du § 2.
 
@@ -871,14 +1049,7 @@ Vérifications avant de le déclarer fini :
 | **Lexend** | SIL Open Font License | Libre, y compris commercial. Google Fonts. |
 | **Gaegu** | SIL Open Font License | Libre, y compris commercial. Google Fonts. |
 | **Avenir Heavy** | Licence propriétaire | Fichier local. Vérifier que la licence du studio couvre le webfont. |
-| **Simply Olive** | ⚠️ **PERSONAL USE ONLY** | Voir ci-dessous. |
 
-> **⚠️ Simply Olive n'est pas licenciée pour un usage public.** Le fichier fourni est une
-> version DEMO (métadonnées `PERSONAL USE ONLY!`, auteur Ali Hamidi) — et elle n'a pas de
-> chiffres. Elle convient pour maquetter, **pas** pour un site en ligne. Pour la production :
-> acquérir la licence webfont et remplacer `assets/fonts/simply-olive.woff2`, ou changer
-> `--font-heading` / `--font-display` dans `themes/conjugarium.css`. Pile de repli :
-> `'Simply Olive', 'Gaegu', cursive`.
 
 ---
 
@@ -907,6 +1078,13 @@ Vérifications avant de le déclarer fini :
 - **2026-10-20** — Layout `layouts/minisite.html` (minisite d'œuvre, d'après le minisite
   Surhumains) ; variante `.cl-quote--story` + `.cl-quote__mark`, icône `quote`,
   `.cl-hero__note`.
+- **2026-11-27** — Adaptations 2026-12 (v0.2.0) : charte par défaut refaite d'après les
+  maquettes du site du studio (noir, violet, Lexend, arches) ; chartes renommées en noms
+  abstraits (`defaut`, `dragee`, `lagon`, `agrume`, `iris`, alias conservés) + variantes ;
+  rôle `--collection` ; `chartes.json` et page `/chartes` ; composants du site (entête,
+  tuile en arche, équipe, fiche, bouton d'écoute, playlist simple, plateformes, autres
+  supports, lecteur ancré) ; reprise de position audio ; « Lire plus » ; icônes de marques ;
+  layouts `catalogue.html` et `collection.html`.
 - **2026-11-27** — Retour des adaptations du minisite multi-collection : correctifs
   (`--accent-soft` en zone inversée, texte sur accent blanc, filet des vagues) ; lecteur à
   grandes cibles et `--inline` ; hero scène, tuiles, menu plein écran, cartes de contenu,

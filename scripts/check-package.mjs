@@ -18,9 +18,26 @@ for (const target of Object.values(pkg.exports)) {
 }
 
 const themes = readdirSync(join(root, 'themes')).filter((f) => f.endsWith('.css'));
+// Un fichier d'alias (ancien nom de charte) ne contient qu'un @import de la charte.
+const isAlias = (f) =>
+  /^@import\s+'\.\/[\w-]+\.css';$/.test(readFileSync(join(root, 'themes', f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').trim());
 const entry = readFileSync(join(root, 'styles.css'), 'utf8');
-for (const t of themes) {
+for (const t of themes.filter((f) => !isAlias(f))) {
   if (!entry.includes(`./themes/${t}`)) errors.push(`styles.css n'importe pas themes/${t}`);
+}
+for (const t of themes.filter(isAlias)) {
+  if (entry.includes(`./themes/${t}`)) errors.push(`styles.css importe l'alias themes/${t} (charte chargée deux fois)`);
+}
+
+// chartes.json : chaque charte citée doit exister.
+const chartes = JSON.parse(readFileSync(join(root, 'chartes.json'), 'utf8'));
+const known = new Set(Object.keys(chartes.chartes));
+if (!known.has(chartes.defaut)) errors.push(`chartes.json : charte par défaut inconnue (${chartes.defaut})`);
+for (const [kind, map] of [['projets', chartes.projets], ['contenus', chartes.contenus]]) {
+  for (const [key, value] of Object.entries(map || {})) {
+    const name = typeof value === 'string' ? value : value.charte;
+    if (!known.has(name)) errors.push(`chartes.json : ${kind}.${key} → charte inconnue « ${name} »`);
+  }
 }
 
 for (const css of ['styles.css', 'tokens.css', 'components.css', ...themes.map((t) => `themes/${t}`)]) {

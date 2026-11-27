@@ -1,6 +1,6 @@
 {
   "name": "@clap-studio/design-system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Tokens, thèmes, composants CSS et comportements du studio Clap !",
   "private": true,
   "license": "UNLICENSED",
@@ -19,7 +19,8 @@
     "./embed.js": "./embed.js",
     "./assets/*": "./assets/*",
     "./design.md": "./design.md",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./chartes.json": "./chartes.json"
   },
   "files": [
     "styles.css",
@@ -31,7 +32,9 @@
     "assets/fonts/",
     "assets/clap-logo.png",
     "design.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "chartes.json",
+    "assets/clap-logo-studio.png"
   ],
   "sideEffects": [
     "*.css",
@@ -39,6 +42,7 @@
     "./embed.js"
   ],
   "scripts": {
-    "test": "node scripts/check-package.mjs"
+    "test": "node scripts/check-package.mjs",
+    "dev": "node scripts/serve.mjs"
   }
 }

@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="fr" data-theme="surhumains" data-page="surhumains">
+<html lang="fr" data-theme="lagon" data-page="lagon">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
 <title>Surhumains — Design System</title>
 <meta name="description" content="Design system de Surhumains : couleurs, typographie et composants pour les pages Surhumains." />
-<link rel="canonical" href="https://clap-design-system.web.app/surhumains" />
+<link rel="canonical" href="https://clap-design-system.web.app/lagon" />
 
 <!-- Open Graph / partage (Facebook, Slack, iMessage…) -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Clap ! Studio" />
 <meta property="og:title" content="Surhumains — Design System" />
 <meta property="og:description" content="Couleurs, typographie et composants de Surhumains — thème dérivé du design system Clap ! Studio." />
-<meta property="og:url" content="https://clap-design-system.web.app/surhumains" />
+<meta property="og:url" content="https://clap-design-system.web.app/lagon" />
 <meta property="og:image" content="https://clap-design-system.web.app/assets/surhumains-cover.jpg" />
 <meta property="og:image:width" content="800" />
 <meta property="og:image:height" content="778" />
@@ -27,55 +27,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="./tokens.css" />
-<link rel="stylesheet" href="./themes/surhumains.css" />
-<link rel="stylesheet" href="./themes/observatoire.css" />
-<link rel="stylesheet" href="./themes/commentsaiton.css" />
-<link rel="stylesheet" href="./themes/conjugarium.css" />
+<link rel="stylesheet" href="./themes/lagon.css" />
+<link rel="stylesheet" href="./themes/agrume.css" />
+<link rel="stylesheet" href="./themes/iris.css" />
+<link rel="stylesheet" href="./themes/dragee.css" />
 <link rel="stylesheet" href="./components.css" />
 <link rel="stylesheet" href="./styleguide/styleguide.css" />
 </head>
 <body>
 
-<nav class="sg-nav">
-  <strong>Clap ! Design System</strong>
-  <a href="#couleurs">Couleurs</a>
-  <a href="#typo">Typo</a>
-  <a href="#espacement">Espacement</a>
-  <a href="#boutons">Boutons</a>
-  <a href="#badges">Badges</a>
-  <a href="#cartes">Cartes</a>
-  <a href="#formulaires">Formulaires</a>
-  <a href="#playlist">Playlist</a>
-  <a href="#player">Lecteur</a>
-  <a href="#video">Vidéo</a>
-  <a href="#planches">Planches & BD</a>
-  <a href="#wave">Séparateurs</a>
-  <a href="#catalogue">Catalogue</a>
-<a href="#pages">Pages</a>
-  <a href="#invert">Inversé</a>
-  <a href="#layouts">Layouts</a>
-  <a href="#themes">Thèmes</a>
-  <div class="sg-theme">
-    <a class="sg-theme__btn" href="/clap" data-page-link="clap">Clap ! Studio</a>
-    <a class="sg-theme__btn" href="/conjugarium" data-page-link="conjugarium">Conjugarium</a>
-    <a class="sg-theme__btn" href="/surhumains" data-page-link="surhumains">Surhumains</a>
-    <a class="sg-theme__btn" href="/observatoire" data-page-link="observatoire">Observatoire</a>
-    <a class="sg-theme__btn" href="/commentsaiton" data-page-link="commentsaiton">Comment sait-on ?</a>
-  </div>
-</nav>
+<script src="./styleguide/nav.js"></script>
 
 <div class="sg-wrap">
 
 <!-- ══════════ COULEURS ══════════ -->
 <section class="sg-sec" id="couleurs">
-  <h2>Couleurs</h2>
+  <h2>Couleurs <a class="sg-anchor" href="#couleurs" aria-label="Lien vers cette section">#</a></h2>
   <p class="sg-note">Le système est <strong>clair par défaut</strong> : le fond principal est le blanc cassé <code>#F9F9F9</code>, et c'est lui qui domine. Le <strong>bleu électrique</strong> est une couleur de <strong>contenu</strong> — <code>--primary</code>, pour les titres, le texte et les boutons pleins — et, dans sa déclinaison profonde, le fond d'<strong>une seule</strong> bande de rupture par page. Le <strong>rose corail</strong> marque ce qui est cliquable ou en cours de lecture ; il ne sert jamais de fond à du texte long.</p>
   <div class="sg-swatches" id="sg-swatches"></div>
 </section>
 
 <!-- ══════════ TYPOGRAPHIE ══════════ -->
 <section class="sg-sec" id="typo">
-  <h2>Typographie</h2>
+  <h2 id="typographie">Typographie <a class="sg-anchor" href="#typographie" aria-label="Lien vers cette section">#</a></h2>
   <p class="sg-note">Deux familles de titres selon le registre : <code>--font-heading</code> pour les pages publiques destinées aux enfants, <code>--font-display</code> pour les pages pro / à accès protégé. Chez Clap ! Studio, Gaegu et Avenir Heavy ; ici, <strong>Avenir Heavy tient les deux rôles</strong> — le site de référence n'emploie aucune écriture manuscrite, le registre est documentaire et non conté. <strong>Lexend</strong> reste le corps de texte dans tous les thèmes — choisie pour sa lisibilité chez les lecteurs débutants, elle n'est jamais remplacée.</p>
   <div class="sg-demo">
     <h1 class="cl-title-fun">Surhumains</h1>
@@ -96,7 +70,7 @@
 
 <!-- ══════════ ESPACEMENT & RAYONS ══════════ -->
 <section class="sg-sec" id="espacement">
-  <h2>Espacement &amp; rayons</h2>
+  <h2 id="espacement-et-rayons">Espacement &amp; rayons <a class="sg-anchor" href="#espacement-et-rayons" aria-label="Lien vers cette section">#</a></h2>
   <p class="sg-note">Échelle en rem, multiples de 0.25rem. Les rayons suivent la taille de l'objet : plus la surface est grande, plus le rayon est doux. Tout ce qui est interactif et compact est en pill.</p>
   <div class="sg-demo sg-demo--light" id="sg-scale"></div>
   <div class="sg-demo sg-demo--flow sg-demo--light">
@@ -111,7 +85,7 @@
 
 <!-- ══════════ BOUTONS ══════════ -->
 <section class="sg-sec" id="boutons">
-  <h2>Boutons</h2>
+  <h2>Boutons <a class="sg-anchor" href="#boutons" aria-label="Lien vers cette section">#</a></h2>
   <p class="sg-note">Un seul bouton plein par zone visible. Le rose corail est réservé à l'action principale ; tout le reste est en ghost. Le hover est toujours un léger <code>scale</code> + éclaircissement, jamais un changement de teinte.</p>
   <div class="sg-demo sg-demo--flow sg-demo--light">
     <button class="cl-btn">Télécharger</button>
@@ -129,7 +103,7 @@
 
 <!-- ══════════ BADGES ══════════ -->
 <section class="sg-sec" id="badges">
-  <h2>Badges &amp; pills</h2>
+  <h2 id="badges-et-pills">Badges &amp; pills <a class="sg-anchor" href="#badges-et-pills" aria-label="Lien vers cette section">#</a></h2>
   <p class="sg-note">Le badge accent qualifie le contenu (type d'œuvre). Le badge ghost qualifie une ressource secondaire. Le badge success confirme un état. Les pills de filtre basculent en rose plein quand actives.</p>
   <div class="sg-demo sg-demo--flow sg-demo--light">
     <span class="cl-badge">Fiction audio</span>
@@ -148,7 +122,7 @@
 
 <!-- ══════════ CARTES ══════════ -->
 <section class="sg-sec" id="cartes">
-  <h2>Cartes</h2>
+  <h2>Cartes <a class="sg-anchor" href="#cartes" aria-label="Lien vers cette section">#</a></h2>
   <p class="sg-note">Les cartes remontent d'un cran par rapport à la surface qui les porte — blanches sur le blanc cassé, bleu électrique sur la bande profonde. La bordure accent (<code>--accent</code>) est réservée à une seule carte par page : l'action qu'on veut voir en premier.</p>
 
   <div class="sg-demo">
@@ -183,7 +157,7 @@
   &lt;a class="cl-btn cl-btn--lg"&gt;Télécharger&lt;/a&gt;
 &lt;/div&gt;</div>
 
-  <h3 class="sg-h3">Hero projet</h3>
+  <h3 class="sg-h3" id="hero-projet">Hero projet <a class="sg-anchor" href="#hero-projet" aria-label="Lien vers cette partie">#</a></h3>
   <div class="sg-demo">
     <div class="cl-hero" style="margin-bottom:0">
       <div class="cl-hero__cover" style="background:linear-gradient(135deg,var(--accent),var(--primary))"></div>
@@ -202,7 +176,7 @@
 
 <!-- ══════════ FORMULAIRES ══════════ -->
 <section class="sg-sec" id="formulaires">
-  <h2>Formulaires</h2>
+  <h2>Formulaires <a class="sg-anchor" href="#formulaires" aria-label="Lien vers cette section">#</a></h2>
   <p class="sg-note">Les champs sont en creux par rapport à la carte qui les contient (<code>--surface-sunken</code>). Le focus se signale par la bordure accent + un halo de 3px — jamais par l'outline du navigateur.</p>
   <div class="sg-demo sg-demo--pad0" style="background:transparent">
     <div class="cl-card cl-card--auth" style="margin:0 auto">
@@ -220,7 +194,7 @@
     </div>
   </div>
 
-  <h3 class="sg-h3">Barre de contrôles</h3>
+  <h3 class="sg-h3" id="barre-de-controles">Barre de contrôles <a class="sg-anchor" href="#barre-de-controles" aria-label="Lien vers cette partie">#</a></h3>
   <div class="sg-demo">
     <div class="cl-controls" style="margin-bottom:0">
       <div class="cl-search">
@@ -238,7 +212,7 @@
 
 <!-- ══════════ PLAYLIST ══════════ -->
 <section class="sg-sec" id="playlist">
-  <h2>Playlist</h2>
+  <h2>Playlist <a class="sg-anchor" href="#playlist" aria-label="Lien vers cette section">#</a></h2>
   <p class="sg-note">Le composant central du studio. Les lignes sont collées (pas d'espace, un filet de séparation) et le bloc entier est masqué en <code>--r-lg</code>. La ligne en lecture vire au rose sur trois signaux à la fois : numéro, titre, fond.</p>
   <div class="sg-demo">
     <ul class="cl-playlist" style="margin-bottom:0">
@@ -301,7 +275,7 @@
 
 <!-- ══════════ LECTEUR ══════════ -->
 <section class="sg-sec" id="player">
-  <h2>Lecteur flottant</h2>
+  <h2 id="lecteur-flottant">Lecteur flottant <a class="sg-anchor" href="#lecteur-flottant" aria-label="Lien vers cette section">#</a></h2>
   <p class="sg-note">Seule zone d'accent pleine du produit, posée en <code>position:fixed</code> au-dessus du contenu. Sur mobile il perd sa forme pill (rayon <code>--r-2xl</code>) et ses contrôles secondaires. Prévoir <code>.cl-player-spacer</code> en fin de page pour que le dernier élément ne passe pas dessous.</p>
   <div class="sg-demo sg-demo--light">
     <div class="cl-player" style="position:static;transform:none;width:100%">
@@ -326,10 +300,10 @@
 
 <!-- ══════════ VIDÉO ══════════ -->
 <section class="sg-sec" id="video">
-  <h2>Playlist vidéo</h2>
+  <h2 id="playlist-video">Playlist vidéo <a class="sg-anchor" href="#playlist-video" aria-label="Lien vers cette section">#</a></h2>
   <p class="sg-note">Le pendant vidéo de la playlist audio. Trois briques : <code>.cl-vgallery</code> pour choisir une vidéo, <code>.cl-video</code> pour le lecteur 16:9, <code>.cl-vswitcher</code> pour changer d'épisode sans quitter la page. Comme la playlist audio, aucune couleur n'est écrite en dur : le thème seul décide.</p>
 
-  <h3 class="sg-h3">Galerie</h3>
+  <h3 class="sg-h3" id="galerie">Galerie <a class="sg-anchor" href="#galerie" aria-label="Lien vers cette partie">#</a></h3>
   <p class="sg-note">La vignette est en <code>aspect-ratio:16/9</code>, donc jamais déformée. Au survol, quatre signaux partent ensemble : la carte se soulève, la vignette grandit d'un cheveu, le voile noir s'éclaircit et le bouton play s'inverse. Sous 600px la carte passe en colonne et le CTA se range à droite.</p>
   <div class="sg-demo">
     <div class="cl-vgallery">
@@ -378,7 +352,7 @@
     </div>
   </div>
 
-  <h3 class="sg-h3">Lecteur</h3>
+  <h3 class="sg-h3" id="lecteur">Lecteur <a class="sg-anchor" href="#lecteur" aria-label="Lien vers cette partie">#</a></h3>
   <p class="sg-note"><code>.cl-video__frame</code> tient le ratio 16:9 ; l'<code>iframe</code> ou la <code>video</code> qu'on y glisse se colle aux quatre bords toute seule. Le fond est <code>--surface-invert</code> pour que le noir de la vidéo ne fasse pas de saut au chargement.</p>
   <div class="sg-demo sg-demo--light">
     <div class="cl-video">
@@ -388,7 +362,7 @@
     </div>
   </div>
 
-  <h3 class="sg-h3">Sélecteur</h3>
+  <h3 class="sg-h3" id="selecteur">Sélecteur <a class="sg-anchor" href="#selecteur" aria-label="Lien vers cette partie">#</a></h3>
   <p class="sg-note">La grille se remplit toute seule (<code>auto-fill</code>, colonnes de 200px minimum) : une colonne sur mobile, quatre sur grand écran, sans media query. L'épisode en cours porte <code>.cl-vchip--active</code> : bordure accent et pastille pleine.</p>
   <div class="sg-demo">
     <div class="cl-vswitcher">
@@ -451,10 +425,10 @@
 
 <!-- ══════════ PLANCHES & ILLUSTRATIONS ══════════ -->
 <section class="sg-sec" id="planches">
-  <h2>Planches de BD &amp; Illustrations</h2>
+  <h2 id="planches-de-bd-et-illustrations">Planches de BD &amp; Illustrations <a class="sg-anchor" href="#planches-de-bd-et-illustrations" aria-label="Lien vers cette section">#</a></h2>
   <p class="sg-note">Présentation des planches de bande dessinée, crayonnés préparatoires et illustrations du projet <strong>Surhumains</strong>. Deux modes d'affichage : en <strong>vignettes</strong> (<code>.cl-board-gallery</code>) pour parcourir visuellement les scènes, ou en <strong>liste</strong> (<code>.cl-board-list</code>) pour un sommaire structuré. Chaque vignette et chaque ligne ouvrent instantanément la planche en grand format et en surimpression dans la visionneuse (<code>.cl-lightbox</code>).</p>
 
-  <h3 class="sg-h3">Mode Vignettes (Grille)</h3>
+  <h3 class="sg-h3" id="mode-vignettes-grille">Mode Vignettes (Grille) <a class="sg-anchor" href="#mode-vignettes-grille" aria-label="Lien vers cette partie">#</a></h3>
   <p class="sg-note">Le ratio 3:4 portrait respecte le format d'une planche de BD standard. Au survol, la carte se soulève, un voile doux apparaît avec une icône loupe, et l'image s'anime d'un léger zoom. Clic pour agrandir.</p>
   <div class="sg-demo">
     <div class="cl-board-gallery">
@@ -514,7 +488,7 @@
     </div>
   </div>
 
-  <h3 class="sg-h3">Mode Liste (Titre &amp; élément cliquable)</h3>
+  <h3 class="sg-h3" id="mode-liste-titre-et-element-cliquable">Mode Liste (Titre &amp; élément cliquable) <a class="sg-anchor" href="#mode-liste-titre-et-element-cliquable" aria-label="Lien vers cette partie">#</a></h3>
   <p class="sg-note">Navigation linéaire d'un épisode : titres des planches, minutage audio associé et aperçu en un clic.</p>
   <div class="sg-demo">
     <div class="cl-board-list">
@@ -587,7 +561,7 @@
 
 <!-- ══════════ COULURES ══════════ -->
 <section class="sg-sec" id="wave">
-  <h2>Séparateurs de section</h2>
+  <h2 id="separateurs-de-section">Séparateurs de section <a class="sg-anchor" href="#separateurs-de-section" aria-label="Lien vers cette section">#</a></h2>
   <p class="sg-note">La signature visuelle : jamais de bord droit entre deux sections de couleurs différentes. La <strong>forme</strong> vient du thème (<code>--divider-shape</code>) — coulures de peinture chez Clap ! Studio, nuages au Conjugarium, gouttes chez Comment sait-on ?, <strong>flammes</strong> ici — relevées telles quelles sur le séparateur de section de <code>clapeditions.fr/surhumains</code>. Elle est appliquée en <code>mask-image</code>, donc les <strong>couleurs</strong> se posent par instance, en CSS pur.</p>
   <div class="sg-demo sg-demo--pad0 sg-demo--light">
     <div style="background:var(--surface);height:48px"></div>
@@ -600,56 +574,25 @@
 &lt;div class="cl-wave" style="--wave-from:var(--surface); --wave-to:var(--surface-invert)"&gt;&lt;/div&gt;
 
 /* La forme est portée par le thème, jamais par le composant */
-:root                        { --divider-shape: var(--shape-drips); }
-[data-theme="conjugarium"]   { --divider-shape: var(--shape-clouds); }
-[data-theme="surhumains"]    { --divider-shape: var(--shape-flames); }
-[data-theme="observatoire"]  { --divider-shape: var(--shape-drips); }
-[data-theme="commentsaiton"] { --divider-shape: var(--shape-blobs); }</div>
-  <p class="sg-note">La densité du motif est réglable par thème, via <code>--divider-repeat</code> : c'est la largeur d'<em>un</em> motif, en <strong>pixels fixes</strong> (et <code>--divider-repeat-mobile</code> sous 600 px), pour que l'espacement entre les vagues ne dépende pas de la largeur d'écran. Toutes les formes partagent la même convention : un SVG de 1920 unités de large, calé sur son bord bas.</p>
+:root                 { --divider-shape: var(--shape-arches); }  /* defaut */
+[data-theme="dragee"] { --divider-shape: var(--shape-clouds); }
+[data-theme="lagon"]  { --divider-shape: var(--shape-flames); }
+[data-theme="agrume"] { --divider-shape: var(--shape-drips); }
+[data-theme="iris"]   { --divider-shape: var(--shape-blobs); }</div>
+  <p class="sg-note">La densité du motif est réglable par charte, via <code>--divider-ratio</code> : la largeur d'<em>un</em> motif vaut la hauteur réelle du séparateur multipliée par ce rapport. La forme n'est donc <strong>jamais étirée</strong> : sur mobile, dans une tuile ou une carte, elle garde ses proportions à plus petite échelle. Toutes les formes partagent la même convention : un SVG sans couleur propre, calé sur son bord bas (1920 unités de large ; les arches : 200 unités pour un motif de deux arches).</p>
 </section>
 
 <!-- ══════════ PAGES ══════════ -->
 <section class="sg-sec" id="catalogue">
-  <h2>Catalogue &amp; pages projet</h2>
-  <p class="sg-note">Tuiles de collection <code>.cl-tile</code>, chacune dans sa charte via <code>data-theme</code>. Le menu plein écran <code>.cl-menu</code> les reprend (voir le layout « page projet »).</p>
-  <div class="sg-demo sg-demo--light">
-    <div class="cl-tile-grid">
-        <a class="cl-tile cl-tile--current" data-theme="surhumains" href="#" aria-current="page">
-          <div class="cl-tile__art">
-            <img class="cl-tile__img" src="./assets/surhumains-cover.jpg" alt="" loading="lazy" />
-          </div>
-          <div class="cl-wave cl-tile__wave" aria-hidden="true"></div>
-          <div class="cl-tile__body">
-            <span class="cl-tile__meta">Conte musical</span>
-            <span class="cl-tile__title">Surhumains</span>
-            <span class="cl-tile__topic">Énergie &amp; climat</span>
-            <svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg>
-          </div>
-        </a>
-        <a class="cl-tile" data-theme="conjugarium" href="#">
-          <div class="cl-tile__art">
-            <img class="cl-tile__img" src="./assets/conjugarium-cover.jpg" alt="" loading="lazy" />
-          </div>
-          <div class="cl-wave cl-tile__wave" aria-hidden="true"></div>
-          <div class="cl-tile__body">
-            <span class="cl-tile__meta">Conte musical</span>
-            <span class="cl-tile__title">Conjugarium</span>
-            <span class="cl-tile__topic">Conjugaison</span>
-            <svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg>
-          </div>
-        </a>
-        <a class="cl-tile" data-theme="commentsaiton" href="#">
-          <div class="cl-tile__art">
-            <img class="cl-tile__img" src="./assets/commentsaiton-cover.jpg" alt="" loading="lazy" />
-          </div>
-          <div class="cl-wave cl-tile__wave" aria-hidden="true"></div>
-          <div class="cl-tile__body">
-            <span class="cl-tile__meta">Podcast</span>
-            <span class="cl-tile__title">Comment sait-on&nbsp;?</span>
-            <span class="cl-tile__topic">Sciences &amp; philosophie</span>
-            <svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg>
-          </div>
-        </a>
+  <h2 id="catalogue-et-pages-projet">Catalogue &amp; pages projet <a class="sg-anchor" href="#catalogue-et-pages-projet" aria-label="Lien vers cette section">#</a></h2>
+  <p class="sg-note">Tuiles de collection en arche <code>.cl-tile.cl-tile--arch</code> (comme « Site du studio »), chacune dans sa charte via <code>data-theme</code> : le bas prend sa couleur de collection (<code>--collection</code>). <code>.cl-tile--current</code> + <code>aria-current</code> marque la collection en cours. Le menu plein écran <code>.cl-menu</code> peut les reprendre (voir le layout « page projet »).</p>
+  <div class="sg-demo sg-demo--pad0">
+    <div class="cl-section-invert" style="padding:2rem 1.5rem 3rem">
+      <div class="cl-tile-grid cl-tile-grid--catalog">
+        <a class="cl-tile cl-tile--arch cl-tile--current" data-theme="lagon" href="#catalogue" aria-current="page"><div class="cl-tile__art"><img class="cl-tile__img" src="./assets/surhumains-cover.jpg" alt="" loading="lazy" /></div><div class="cl-tile__body"><span class="cl-tile__meta">Sciences</span><span class="cl-sr-only">Surhumains&nbsp;:</span><span class="cl-tile__topic">Une comédie musicale sur les grands enjeux du siècle</span><svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></div></a>
+        <a class="cl-tile cl-tile--arch" data-theme="dragee" href="#catalogue"><div class="cl-tile__art"><img class="cl-tile__img" src="./assets/conjugarium-cover.jpg" alt="" loading="lazy" /></div><div class="cl-tile__body"><span class="cl-tile__meta">Conjugaison</span><span class="cl-sr-only">Conjugarium&nbsp;:</span><span class="cl-tile__topic">Un conte musical pour apprendre la conjugaison</span><svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></div></a>
+        <a class="cl-tile cl-tile--arch" data-theme="iris" href="#catalogue"><div class="cl-tile__art"><img class="cl-tile__img" src="./assets/commentsaiton-cover.jpg" alt="" loading="lazy" /></div><div class="cl-tile__body"><span class="cl-tile__meta">Sciences &amp; philosophie</span><span class="cl-sr-only">Comment sait-on&nbsp;?</span><span class="cl-tile__topic">Une série de podcasts documentaires</span><svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></div></a>
+      </div>
     </div>
   </div>
   <p class="sg-note">Hero scène <code>.cl-hero--stage</code> avec halo et accroche, précédé de la pastille de retour <code>.cl-backlink</code>.</p>
@@ -715,14 +658,15 @@
 </section>
 
 <section class="sg-sec" id="pages">
-  <h2>Deux gabarits de page</h2>
+  <h2 id="deux-gabarits-de-page">Deux gabarits de page <a class="sg-anchor" href="#deux-gabarits-de-page" aria-label="Lien vers cette section">#</a></h2>
   <p class="sg-note">Le système couvre deux registres. La <strong>page publique</strong> alterne surface claire, surface sombre et accent, séparés par des <code>.cl-wave</code>, titres en <code>--font-heading</code>. La <strong>page protégée</strong> reste en surface sombre pleine du haut en bas, sans entête ni pied de page, titres en <code>--font-display</code> — c'est le registre « ressources pro ». Dans ce thème les deux registres partagent la même police : la distinction se fait par la mise en page seule.</p>
 
-  <h3 class="sg-h3">Page publique</h3>
+  <h3 class="sg-h3" id="page-publique">Page publique <a class="sg-anchor" href="#page-publique" aria-label="Lien vers cette partie">#</a></h3>
   <div class="sg-demo sg-demo--pad0 sg-demo--light">
-    <header class="cl-header" style="padding-bottom:1rem;background:var(--surface)">
-      <img src="./assets/clap-logo.png" alt="Clap !" width="72" height="72" />
-      <p class="cl-tagline">Aventures audio &amp; podcasts<br /><span class="cl-tagline__accent">pour les enfants</span></p>
+    <header class="cl-header cl-header--site">
+      <a class="cl-logo" href="./layouts/catalogue"><img src="./assets/clap-logo-studio.png" alt="Clap ! — accueil" width="409" height="126" /></a>
+      <nav class="cl-nav" aria-label="Navigation principale"><ul class="cl-nav__list"><li><a class="cl-nav__link" href="./layouts/catalogue#collections">Nos créations audio</a></li><li><a class="cl-nav__link" href="./layouts/catalogue#apropos">À propos</a></li><li><a class="cl-nav__link" href="#contact">Contact</a></li></ul></nav>
+      <button type="button" class="cl-burger cl-burger--inline" data-cl-menu-toggle="#menu-site-demo" aria-expanded="false" aria-controls="menu-site-demo" aria-label="Menu"><svg class="cl-ico cl-when-closed" aria-hidden="true"><use href="#cl-i-menu"/></svg><svg class="cl-ico cl-when-open" aria-hidden="true"><use href="#cl-i-close"/></svg></button>
     </header>
     <div class="cl-wave" style="--wave-from:var(--surface); --wave-to:var(--surface-invert)"></div>
     <div class="cl-section-invert cl-invert" style="padding-bottom:2rem">
@@ -751,7 +695,7 @@
     </footer>
   </div>
   <div class="sg-code">&lt;div class="cl-page"&gt;
-  &lt;header class="cl-header"&gt;…&lt;/header&gt;
+  &lt;header class="cl-header cl-header--site"&gt;…&lt;/header&gt;   &lt;!-- voir Entête --&gt;
   &lt;div class="cl-wave"&gt;&lt;/div&gt;                  &lt;!-- clair → bleu profond --&gt;
   &lt;main class="cl-section-invert"&gt;
     &lt;div class="cl-container"&gt;…&lt;/div&gt;
@@ -764,7 +708,7 @@
   &lt;div class="cl-player-spacer"&gt;&lt;/div&gt;
 &lt;/div&gt;</div>
 
-  <h3 class="sg-h3">Page protégée</h3>
+  <h3 class="sg-h3" id="page-protegee">Page protégée <a class="sg-anchor" href="#page-protegee" aria-label="Lien vers cette partie">#</a></h3>
   <div class="sg-code">&lt;div class="cl-page cl-section-invert"&gt;      &lt;!-- bleu profond plein, pas de header/footer --&gt;
   &lt;div class="cl-container"&gt;
     &lt;div class="cl-hero"&gt;…&lt;/div&gt;           &lt;!-- titre en .cl-title-pro --&gt;
@@ -779,7 +723,7 @@
 
 <!-- ══════════ BANDE INVERSÉE ══════════ -->
 <section class="sg-sec" id="invert">
-  <h2>Bande inversée</h2>
+  <h2 id="bande-inversee">Bande inversée <a class="sg-anchor" href="#bande-inversee" aria-label="Lien vers cette section">#</a></h2>
   <p class="sg-note">Le bleu profond n'est pas un fond de page, c'est une <strong>rupture</strong> : une bande sombre par page, pour le moment fort — le lecteur intégral, une mise en avant. Poser <code>.cl-invert</code> (ou <code>.cl-section-invert</code>) redéclare la rampe de texte, les bordures et les voiles pour tout le sous-arbre. Les composants à l'intérieur sont <strong>exactement les mêmes</strong> : aucune variante sombre à maintenir.</p>
 
   <div class="sg-demo sg-demo--invert cl-invert" style="border-radius:20px">
@@ -813,12 +757,120 @@
   <div class="sg-code">&lt;section class="cl-section-invert"&gt;   &lt;!-- ou class="cl-invert" sur n'importe quel bloc --&gt;
   &lt;ul class="cl-playlist"&gt;…&lt;/ul&gt;      &lt;!-- composants inchangés --&gt;
 &lt;/section&gt;</div>
-  <p class="sg-note"><strong>Une seule par page.</strong> Deux bandes sombres et la rupture ne rompt plus rien : le fond clair redevient l'exception, ce que ce système refuse.</p>
+  <p class="sg-note"><strong>Une seule par page.</strong> Deux bandes sombres et la rupture ne rompt plus rien : le fond clair redevient l'exception, ce que ce système refuse. Seule exception : l'accueil du site du studio (layout « catalogue »), qui alterne collections et équipe.</p>
+</section>
+
+<!-- ══════════ ENTÊTE ══════════ -->
+<section class="sg-sec" id="entete">
+  <h2>Entête <a class="sg-anchor" href="#entete" aria-label="Lien vers cette section">#</a></h2>
+  <p class="sg-note">L'entête du site du studio, <strong>le même sur toutes les pages</strong> (layouts compris, sauf le lecteur intégrable servi en iframe) : logo <code>.cl-logo</code>, navigation <code>.cl-nav</code> (points séparateurs, page courante en <code>aria-current</code>), puis une vague vers la section suivante. Sous 600px, la navigation laisse place au burger <code>.cl-burger--inline</code>, qui ouvre le menu plein écran <code>#menu-site</code> aux couleurs de la charte par défaut. Il est toujours aux couleurs du studio : seul le fond suit <code>--surface</code>.</p>
+  <div class="sg-demo sg-demo--pad0" data-theme="defaut">
+    <!-- ═══ Entête du site : logo, navigation ; burger + menu plein écran sous 600px ═══ -->
+    <header class="cl-header cl-header--site">
+      <a class="cl-logo" href="./layouts/catalogue"><img src="./assets/clap-logo-studio.png" alt="Clap ! — accueil" width="409" height="126" /></a>
+      <nav class="cl-nav" aria-label="Navigation principale"><ul class="cl-nav__list"><li><a class="cl-nav__link" href="./layouts/catalogue#collections">Nos créations audio</a></li><li><a class="cl-nav__link" href="./layouts/catalogue#apropos">À propos</a></li><li><a class="cl-nav__link" href="#contact">Contact</a></li></ul></nav>
+      <button type="button" class="cl-burger cl-burger--inline" data-cl-menu-toggle="#menu-site-demo" aria-expanded="false" aria-controls="menu-site-demo" aria-label="Menu"><svg class="cl-ico cl-when-closed" aria-hidden="true"><use href="#cl-i-menu"/></svg><svg class="cl-ico cl-when-open" aria-hidden="true"><use href="#cl-i-close"/></svg></button>
+    </header>
+    <div class="cl-menu cl-invert" id="menu-site-demo" data-theme="defaut" role="dialog" aria-modal="true" aria-label="Menu" inert>
+      <div class="cl-menu__inner">
+        <div class="cl-menu__head"><a class="cl-menu__brand" href="./layouts/catalogue">Clap !<small>Créations audio pour les enfants</small></a></div>
+        <nav class="cl-menu__nav" aria-label="Navigation principale"><ul><li><a href="./layouts/catalogue#collections">Nos créations audio</a></li><li><a href="./layouts/catalogue#apropos">À propos</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+      </div>
+    </div>
+    <div class="cl-wave" style="--wave-from: var(--surface); --wave-to: var(--surface-invert)"></div>
+    <div class="cl-section-invert" style="padding:1.5rem"></div>
+  </div>
+  <div class="sg-code">&lt;header class="cl-header cl-header--site"&gt;
+  &lt;a class="cl-logo" href="…/catalogue"&gt;&lt;img src="…/assets/clap-logo-studio.png" alt="Clap ! — accueil"&gt;&lt;/a&gt;
+  &lt;nav class="cl-nav" aria-label="Navigation principale"&gt;
+    &lt;ul class="cl-nav__list"&gt;&lt;li&gt;&lt;a class="cl-nav__link" href="…" aria-current="page"&gt;Nos créations audio&lt;/a&gt;&lt;/li&gt;…&lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;button class="cl-burger cl-burger--inline" data-cl-menu-toggle="#menu-site" aria-controls="menu-site" aria-expanded="false" aria-label="Menu"&gt;…&lt;/button&gt;
+&lt;/header&gt;
+&lt;div class="cl-menu cl-invert" id="menu-site" data-theme="defaut" role="dialog" aria-modal="true" inert&gt;
+  &lt;div class="cl-menu__inner"&gt;… &lt;nav class="cl-menu__nav"&gt;&lt;ul&gt;…&lt;/ul&gt;&lt;/nav&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="cl-wave" style="--wave-from: var(--surface); --wave-to: …"&gt;&lt;/div&gt;</div>
+</section>
+
+<!-- ══════════ SITE DU STUDIO ══════════ -->
+<section class="sg-sec" id="site">
+  <h2 id="site-du-studio">Site du studio <a class="sg-anchor" href="#site-du-studio" aria-label="Lien vers cette section">#</a></h2>
+  <p class="sg-note">Composants de l'accueil du studio et des fiches de collection (layouts « catalogue » et « collection »). Ils lisent les rôles de la charte courante : posés dans une autre charte, ils en prennent les couleurs. Chaque tuile porte la charte de sa collection (<code>data-theme</code>, résolue par <code>chartes.json</code>).</p>
+  <h3 class="sg-h3" id="tuiles-en-arche">Tuiles en arche <a class="sg-anchor" href="#tuiles-en-arche" aria-label="Lien vers cette partie">#</a></h3>
+  <div class="sg-demo sg-demo--pad0" data-theme="defaut">
+    <div class="cl-section-invert" style="padding:2rem 1.5rem 3rem">
+      <h3 class="cl-section-title" style="text-align:center"><span class="cl-section-title__accent">Nos collections</span></h3>
+      <div class="cl-tile-grid cl-tile-grid--catalog">
+        <a class="cl-tile cl-tile--arch" data-theme="defaut" href="#site"><div class="cl-tile__art"><img class="cl-tile__img" src="./assets/conjugarium-cover.jpg" alt="" loading="lazy" /></div><div class="cl-tile__body"><span class="cl-tile__meta">Conjugaison</span><span class="cl-tile__topic">Un conte musical pour apprendre la conjugaison</span><svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></div></a>
+        <a class="cl-tile cl-tile--arch" data-theme="menthe" href="#site"><div class="cl-tile__art"><img class="cl-tile__img" src="./assets/surhumains-cover.jpg" alt="" loading="lazy" /></div><div class="cl-tile__body"><span class="cl-tile__meta">Sciences</span><span class="cl-tile__topic">Une comédie musicale sur les grands enjeux du siècle</span><svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></div></a>
+        <a class="cl-tile cl-tile--arch" data-theme="ocean" href="#site"><div class="cl-tile__art"><img class="cl-tile__img" src="./assets/commentsaiton-cover.jpg" alt="" loading="lazy" /></div><div class="cl-tile__body"><span class="cl-tile__meta">Sciences humaines</span><span class="cl-tile__topic">Une série de podcasts documentaires</span><svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></div></a>
+      </div>
+    </div>
+  </div>
+  <div class="sg-code">&lt;a class="cl-tile cl-tile--arch" data-theme="menthe" href="…"&gt;
+  &lt;div class="cl-tile__art"&gt;&lt;img class="cl-tile__img" src="…" alt=""&gt;&lt;/div&gt;
+  &lt;div class="cl-tile__body"&gt;
+    &lt;span class="cl-tile__meta"&gt;Sciences&lt;/span&gt;
+    &lt;span class="cl-tile__topic"&gt;Une comédie musicale…&lt;/span&gt;
+    &lt;svg class="cl-ico cl-tile__arrow"&gt;&lt;use href="#cl-i-arrow-right"/&gt;&lt;/svg&gt;
+  &lt;/div&gt;
+&lt;/a&gt;</div>
+
+  <h3 class="sg-h3" id="fiche-de-collection">Fiche de collection <a class="sg-anchor" href="#fiche-de-collection" aria-label="Lien vers cette partie">#</a></h3>
+  <p class="sg-note">Fiche de collection : <code>.cl-section-collection</code> (toute la bande à la couleur de collection, <code>--collection</code>), <code>.cl-product</code> en deux colonnes, réordonnée sous 600px. Bouton d'écoute <code>.cl-btn--listen</code>, playlist <code>.cl-playlist--simple</code>, récit replié <code>.cl-readmore</code>, témoignage <code>.cl-testimonial</code>, plateformes <code>.cl-platforms</code> + <code>.cl-social</code>, autres supports <code>.cl-more</code>, filet <code>.cl-rule</code>.</p>
+  <div class="sg-demo sg-demo--pad0">
+    <div class="cl-section-collection" style="padding:2rem 1.5rem">
+      <div class="cl-product">
+        <div class="cl-product__col">
+          <button type="button" class="cl-btn cl-btn--listen"><span class="cl-btn__disc"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-play"/></svg></span>J’écoute le conte intégral</button>
+          <ul class="cl-playlist cl-playlist--simple cl-invert" aria-label="Pistes (exemple)">
+            <li class="cl-row cl-row--active"><svg class="cl-ico cl-row__icon" aria-hidden="true"><use href="#cl-i-play"/></svg><span class="cl-row__title">1. Introduction</span></li>
+            <li class="cl-row"><svg class="cl-ico cl-row__icon" aria-hidden="true"><use href="#cl-i-play"/></svg><span class="cl-row__title">2. L’atelier de Madame Javel</span></li>
+            <li class="cl-row"><svg class="cl-ico cl-row__icon" aria-hidden="true"><use href="#cl-i-play"/></svg><span class="cl-row__title">3. L’atelier de Justin Chandelle</span></li>
+          </ul>
+        </div>
+        <div class="cl-product__col">
+          <div class="cl-product__head"><h3 class="cl-title-pro">Bienvenue au Conjugarium</h3><p class="cl-product__meta"><strong>Durée&nbsp;:</strong> 34&nbsp;min</p></div>
+          <figure class="cl-testimonial"><blockquote><p>Un outil qui sort des sentiers battus, et particulièrement efficace&nbsp;!</p></blockquote><figcaption>@une-enseignante</figcaption></figure>
+          <section class="cl-platforms"><h4 class="cl-platforms__title">Retrouve les chansons sur toutes les plateformes&nbsp;!</h4>
+            <ul class="cl-social cl-social--lg"><li><a class="cl-social__link" href="#site" aria-label="Spotify"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-spotify"/></svg></a></li><li><a class="cl-social__link" href="#site" aria-label="Deezer"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-deezer"/></svg></a></li><li><a class="cl-social__link" href="#site" aria-label="Apple Music"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-apple-music"/></svg></a></li><li><a class="cl-social__link" href="#site" aria-label="Amazon Music"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-amazon"/></svg></a></li><li><a class="cl-social__link" href="#site" aria-label="YouTube"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-youtube"/></svg></a></li></ul>
+          </section>
+        </div>
+      </div>
+      <hr class="cl-rule" />
+      <ul class="cl-more">
+        <li><a class="cl-more__card" href="#site"><img class="cl-more__img" src="./assets/planche-bd-1.svg" alt="" loading="lazy" /><span class="cl-more__label">Les extras à imprimer</span></a></li>
+        <li><a class="cl-more__card cl-more__card--outline" href="#site"><span class="cl-more__label">Découvre tous les supports de la collection</span><svg class="cl-ico cl-more__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sg-h3" id="equipe-et-lecteur-ancre">Équipe et lecteur ancré <a class="sg-anchor" href="#equipe-et-lecteur-ancre" aria-label="Lien vers cette partie">#</a></h3>
+  <p class="sg-note">Équipe : <code>.cl-team</code> &gt; <code>.cl-portrait</code> (photo en noir et blanc, cadre d'accent, inclinaison alternée). Lecteur ancré <code>.cl-player--dock.cl-invert</code> : barre pleine largeur, progression sur le bord haut (trait fin, zone tactile haute), vignette et sous-titre (<code>data-cl-now="image|subtitle"</code>). Avec <code>data-cl-resume</code>, il reprend la piste et la position de la page précédente, en pause.</p>
+  <div class="sg-demo sg-demo--pad0">
+    <div class="cl-section-invert" style="padding:3rem 1.5rem">
+      <ul class="cl-team">
+        <li class="cl-portrait"><img class="cl-portrait__img" src="./assets/illustration-1.svg" alt="" loading="lazy" /><p class="cl-portrait__name">Prénom Nom</p><p class="cl-portrait__bio">rôle dans le studio</p></li>
+        <li class="cl-portrait"><img class="cl-portrait__img" src="./assets/illustration-1.svg" alt="" loading="lazy" /><p class="cl-portrait__name">Prénom Nom</p><p class="cl-portrait__bio">rôle dans le studio</p></li>
+        <li class="cl-portrait"><img class="cl-portrait__img" src="./assets/illustration-1.svg" alt="" loading="lazy" /><p class="cl-portrait__name">Prénom Nom</p><p class="cl-portrait__bio">rôle dans le studio</p></li>
+      </ul>
+    </div>
+    <div class="cl-player cl-player--dock cl-invert" style="position:relative">
+      <div class="cl-player__inner">
+        <button type="button" class="cl-player__play" aria-label="Lecture"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-play"/></svg></button>
+        <img class="cl-player__thumb" src="./assets/conjugarium-cover.jpg" alt="" width="48" height="48" />
+        <div class="cl-player__meta"><div class="cl-player__titleline"><span class="cl-player__title">L’atelier de Mme Javel</span></div><span class="cl-player__subtitle">Bienvenue au Conjugarium</span>
+          <div class="cl-player__progress"><input class="cl-range" type="range" min="0" max="100" value="38" style="--cl-fill:38%" aria-label="Position (exemple)" /></div></div>
+        <button type="button" class="cl-player__iconbtn" aria-label="Piste suivante"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-next"/></svg></button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ══════════ LAYOUTS ══════════ -->
 <section class="sg-sec" id="layouts">
-  <h2>Layouts</h2>
+  <h2>Layouts <a class="sg-anchor" href="#layouts" aria-label="Lien vers cette section">#</a></h2>
   <p class="sg-note">Pages complètes, prêtes à dupliquer : chacune assemble les composants ci-dessus et les anime avec <code>components.js</code>, à partir d'un bloc de données JSON. Chaque layout s'ouvre dans le thème de son projet d'origine ; <code>?theme=…</code> le rejoue dans un autre. Pour un nouveau support, partir du layout le plus proche.</p>
   <div class="sg-layouts">
     <div class="cl-card">
@@ -857,31 +909,44 @@
       <p class="cl-desc">Catalogue, lecteur à contrôles intégrés, fiche mémo, QR code de partage.</p>
       <a class="cl-btn" href="./layouts/video.html?theme=surhumains">Ouvrir <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a>
     </div>
+    <div class="cl-card">
+      <span class="cl-meta"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-home"/></svg> Site du studio</span>
+      <h3 class="cl-banner__title">Catalogue</h3>
+      <p class="cl-desc">Accueil : tuiles en arche par collection, à propos, équipe, lecteur ancré.</p>
+      <a class="cl-btn" href="./layouts/catalogue.html">Ouvrir <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a>
+    </div>
+    <div class="cl-card">
+      <span class="cl-meta"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-headphones"/></svg> Site du studio</span>
+      <h3 class="cl-banner__title">Fiche de collection</h3>
+      <p class="cl-desc">Fiche à la couleur de la charte, écoute, pistes, plateformes, autres supports.</p>
+      <a class="cl-btn" href="./layouts/collection.html">Ouvrir <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a>
+    </div>
   </div>
 </section>
 
 <!-- ══════════ THÈMES ══════════ -->
 <section class="sg-sec" id="themes">
-  <h2>Thèmes</h2>
+  <h2>Thèmes <a class="sg-anchor" href="#themes" aria-label="Lien vers cette section">#</a></h2>
   <p class="sg-note">Les tokens sont en deux couches. Les <strong>primitives</strong> (<code>--clap-*</code>, <code>--cjg-*</code>, <code>--shm-*</code>, <code>--obs-*</code>, <code>--cso-*</code>) portent les couleurs brutes et ne sont jamais lues par un composant. La couche <strong>sémantique</strong> (<code>--surface</code>, <code>--accent</code>, <code>--accent-ink</code>…) est la seule que lisent les composants — et donc la seule qu'un thème redéfinit. Le sélecteur en haut de page rejoue toute la documentation dans un autre thème : aucune classe ni aucun composant ne change.</p>
 
   <div class="sg-demo sg-demo--light" style="overflow-x:auto">
     <table class="sg-table">
-      <thead><tr><th>Token</th><th>Clap ! Studio</th><th>Conjugarium</th><th>Surhumains</th><th>Observatoire</th><th>Comment sait-on ?</th></tr></thead>
+      <thead><tr><th>Token</th><th>defaut</th><th>dragee (Conjugarium)</th><th>lagon (Surhumains)</th><th>agrume (Observatoire)</th><th>iris (Comment sait-on ?)</th></tr></thead>
       <tbody>
-        <tr><td><code>--primary</code></td><td><code>#0D1B2E</code> navy</td><td><code>#0E172A</code> nuit</td><td><code>#3333CB</code> bleu électrique</td><td><code>#33236B</code> violet</td><td><code>#1E0E36</code> encre violette</td></tr>
+        <tr><td><code>--primary</code></td><td><code>#1A1A1B</code> noir</td><td><code>#0E172A</code> nuit</td><td><code>#3333CB</code> bleu électrique</td><td><code>#33236B</code> violet</td><td><code>#1E0E36</code> encre violette</td></tr>
         <tr><td><code>--surface</code></td><td><code>#FFFFFF</code></td><td><code>#EFEEFA</code> lavande</td><td><code>#F9F9F9</code></td><td><code>#FAF8FC</code></td><td><code>#FAFAFA</code></td></tr>
-        <tr><td><code>--surface-alt</code></td><td><code>#F2F4F7</code></td><td><code>#C9C8FB</code> pervenche</td><td><code>#9EEFDF</code> menthe</td><td><code>#F4B0CF</code> rose</td><td><code>#C9C8FB</code> pervenche</td></tr>
-        <tr><td><code>--surface-invert</code></td><td><code>#0D1B2E</code></td><td><code>#0E172A</code></td><td><code>#2626A8</code></td><td><code>#271A54</code></td><td><code>#C9C8FB</code> pervenche</td></tr>
-        <tr><td><code>--accent</code></td><td><code>#FFD100</code> jaune</td><td><code>#F4B0CF</code> rose</td><td><code>#F98FA5</code> corail</td><td><code>#EA571B</code> orange</td><td><code>#511F91</code> violet</td></tr>
-        <tr><td><code>--accent-ink</code></td><td><code>#7A6000</code></td><td><code>#A62A60</code></td><td><code>#B0234A</code></td><td><code>#B53F0E</code></td><td><code>#511F91</code></td></tr>
-        <tr><td><code>--on-accent</code></td><td><code>#1A1A1A</code></td><td><code>#0E172A</code></td><td><code>#14144B</code></td><td><code>#FFFFFF</code></td><td><code>#FFFFFF</code></td></tr>
-        <tr><td><code>--font-heading</code></td><td>Gaegu</td><td>Simply Olive</td><td>Avenir Heavy</td><td>Avenir Heavy</td><td>Avenir Heavy</td></tr>
-        <tr><td><code>--divider-shape</code></td><td>coulures</td><td>nuages</td><td>flammes</td><td>coulures</td><td>gouttes</td></tr>
+        <tr><td><code>--surface-alt</code></td><td><code>#A08FF9</code> violet</td><td><code>#C9C8FB</code> pervenche</td><td><code>#9EEFDF</code> menthe</td><td><code>#F4B0CF</code> rose</td><td><code>#C9C8FB</code> pervenche</td></tr>
+        <tr><td><code>--surface-invert</code></td><td><code>#1A1A1B</code></td><td><code>#0E172A</code></td><td><code>#2626A8</code></td><td><code>#271A54</code></td><td><code>#C9C8FB</code> pervenche</td></tr>
+        <tr><td><code>--accent</code></td><td><code>#A08FF9</code> violet</td><td><code>#F4B0CF</code> rose</td><td><code>#F98FA5</code> corail</td><td><code>#EA571B</code> orange</td><td><code>#511F91</code> violet</td></tr>
+        <tr><td><code>--accent-ink</code></td><td><code>#2309AA</code></td><td><code>#A62A60</code></td><td><code>#B0234A</code></td><td><code>#B53F0E</code></td><td><code>#511F91</code></td></tr>
+        <tr><td><code>--on-accent</code></td><td><code>#1A1A1B</code></td><td><code>#0E172A</code></td><td><code>#14144B</code></td><td><code>#FFFFFF</code></td><td><code>#FFFFFF</code></td></tr>
+        <tr><td><code>--font-heading</code></td><td>Lexend</td><td>Avenir Heavy</td><td>Avenir Heavy</td><td>Avenir Heavy</td><td>Avenir Heavy</td></tr>
+        <tr><td><code>--divider-shape</code></td><td>arches</td><td>nuages</td><td>flammes</td><td>coulures</td><td>gouttes</td></tr>
       </tbody>
     </table>
   </div>
 
+  <p class="sg-note"><strong>Chartes et projets.</strong> Les chartes portent des noms abstraits (<code>defaut</code>, ses variantes <code>ocean</code> <code>braise</code> <code>menthe</code> <code>bonbon</code> <code>soleil</code>, puis <code>dragee</code> <code>lagon</code> <code>agrume</code> <code>iris</code>) ; les anciens noms restent des alias. <code>chartes.json</code> relie chaque projet ou contenu du flux à sa charte ; il s'édite sur la page <a href="./chartes.html">Chartes</a>. Sans correspondance, c'est la charte par défaut.</p>
   <p class="sg-note">Chaque thème a une <strong>seconde bande claire</strong>, <code>--surface-alt</code>, posée par <code>.cl-section-light--alt</code> : citation, encart, temps de respiration entre deux sections claires.</p>
   <div class="sg-demo sg-demo--pad0 sg-demo--light">
     <div class="cl-section-light cl-section-light--alt" style="padding:2rem 1.5rem">
@@ -907,9 +972,9 @@
   </div>
 
   <div class="sg-code">&lt;!-- activer un thème : tokens, puis le thème, puis les composants --&gt;
-&lt;html data-theme="conjugarium"&gt;
+&lt;html data-theme="dragee"&gt;
 &lt;link rel="stylesheet" href="tokens.css"&gt;
-&lt;link rel="stylesheet" href="themes/conjugarium.css"&gt;
+&lt;link rel="stylesheet" href="themes/dragee.css"&gt;
 &lt;link rel="stylesheet" href="components.css"&gt;
 
 &lt;!-- écrire un nouveau thème : 3 triplets RGB + les rôles nommés --&gt;
@@ -922,7 +987,7 @@
   --surface-invert: #…;  --surface-invert-raised: #…;
   --accent: #…;   --accent-hover: #…;   --accent-ink: #…;  --on-accent: #…;
   --font-heading: '…';  --font-display: '…';  --heading-weight: 800;
-  --divider-shape: var(--shape-clouds);  --divider-repeat: 640px;  --divider-repeat-mobile: 430px;
+  --divider-shape: var(--shape-clouds);  --divider-ratio: 7.11;   /* largeur du motif ÷ hauteur */
 }</div>
 </section>
 

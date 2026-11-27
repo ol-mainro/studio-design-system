@@ -63,7 +63,10 @@ img { max-width: 100%; display: block; }
 .cl-tagline__accent { color: var(--accent-ink); font-weight: 700; }
 
 /* ── Séparateur de section (coulures / nuages) ──
-   La FORME vient du thème (--divider-shape), appliquée en mask.
+   La FORME vient du thème (--divider-shape), appliquée en mask. Sa largeur
+   de motif se déduit TOUJOURS de la hauteur réelle (--_h × --divider-ratio) :
+   la forme garde ses proportions partout (mobile, tuile, carte), seule son
+   échelle change.
    Les COULEURS se posent par instance :
      <div class="cl-wave" style="--wave-from:#fff; --wave-to:var(--surface)">
    --wave-from = section qui précède, --wave-to = section qui suit. */
@@ -71,7 +74,9 @@ img { max-width: 100%; display: block; }
   display: block;
   position: relative;
   width: 100%;
-  height: var(--wave-h);
+  --_h: var(--wave-h);
+  height: var(--_h);
+  flex-shrink: 0;        /* dans une colonne flex, ne se tasse pas */
   margin-bottom: -1px;   /* recouvre le liseré d'arrondi avec la section suivante */
   z-index: var(--z-wave);
   background: var(--wave-from, transparent);
@@ -85,8 +90,8 @@ img { max-width: 100%; display: block; }
   -webkit-mask-image: var(--divider-shape);
           mask-image: var(--divider-shape);
   /* image un poil plus haute que la boîte : sa 1re rangée (semi-opaque) sort du cadre */
-  -webkit-mask-size: var(--divider-repeat) calc(100% + 1px);
-          mask-size: var(--divider-repeat) calc(100% + 1px);
+  -webkit-mask-size: calc(var(--_h) * var(--divider-ratio)) calc(100% + 1px);
+          mask-size: calc(var(--_h) * var(--divider-ratio)) calc(100% + 1px);
   -webkit-mask-repeat: repeat-x;
           mask-repeat: repeat-x;
   -webkit-mask-position: center bottom;
@@ -117,6 +122,7 @@ img { max-width: 100%; display: block; }
 .cl-section-title {
   font-family: var(--font-heading);
   font-size: var(--fs-title-section);
+  text-transform: var(--title-transform);
   color: var(--text-1);
   line-height: var(--heading-lh);
   letter-spacing: var(--heading-ls);
@@ -2240,11 +2246,7 @@ button.cl-board-card { width: 100%; padding: 0; font: inherit; text-align: left;
   font-size: var(--fs-xs);
   font-weight: 700;
 }
-.cl-tile .cl-tile__wave { height: 34px; margin: -1px 0 0; --wave-from: var(--surface-invert); --wave-to: var(--accent); }
-.cl-tile .cl-tile__wave::after {
-  -webkit-mask-size: var(--divider-repeat-card) calc(100% + 1px);
-          mask-size: var(--divider-repeat-card) calc(100% + 1px);
-}
+.cl-tile .cl-tile__wave { --_h: 34px; height: var(--_h); margin: -1px 0 0; --wave-from: var(--surface-invert); --wave-to: var(--accent); }
 .cl-tile__body {
   position: relative;
   display: flex;
@@ -2273,7 +2275,7 @@ button.cl-board-card { width: 100%; padding: 0; font: inherit; text-align: left;
 
 /* ── Bouton de menu + menu plein écran ──
    <button class="cl-burger" data-cl-menu-toggle="#menu">
-   <div class="cl-menu cl-invert" id="menu" data-theme="clap" inert> */
+   <div class="cl-menu cl-invert" id="menu" data-theme="defaut" inert> */
 .cl-burger {
   position: fixed;
   top: var(--sp-4);
@@ -2296,7 +2298,7 @@ button.cl-board-card { width: 100%; padding: 0; font: inherit; text-align: left;
 .cl-burger:hover { transform: scale(1.05); background: var(--primary-hover); }
 .cl-burger:focus-visible,
 .cl-menu a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-/* ouvert : components.js pose data-theme="clap" sur le bouton */
+/* ouvert : components.js pose data-theme="defaut" sur le bouton */
 .cl-burger[aria-expanded="true"] { background: var(--accent); color: var(--on-accent); }
 .cl-burger .cl-ico { width: 20px; height: 20px; }
 .cl-burger[aria-expanded="true"] .cl-when-closed,
@@ -2372,11 +2374,9 @@ body.cl-menu-open { overflow: hidden; }
 a.cl-pcard:hover { transform: translateY(-6px) rotate(-0.4deg); }
 .cl-pcard-list > li:nth-child(even) > a.cl-pcard:hover { transform: translateY(-6px) rotate(0.4deg); }
 a.cl-pcard:focus-visible { outline: 3px solid var(--text-1); outline-offset: 4px; }
-.cl-pcard .cl-pcard__wave { display: block; height: 44px; margin: 0 0 -1px; --wave-from: transparent; --wave-to: var(--card-bg); }
+.cl-pcard .cl-pcard__wave { display: block; --_h: 44px; height: var(--_h); margin: 0 0 -1px; --wave-from: transparent; --wave-to: var(--card-bg); }
 .cl-pcard .cl-pcard__wave::after {
   clip-path: inset(3px 0 0 0);   /* rogne le liseré pleine largeur en haut du motif */
-  -webkit-mask-size: var(--divider-repeat-card) calc(100% + 1px);
-          mask-size: var(--divider-repeat-card) calc(100% + 1px);
 }
 .cl-pcard__body {
   display: flex;
@@ -2601,10 +2601,348 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
   .cl-vdock--floating > .cl-vmini { animation: none; }
 }
 
+/* ══════════════════════════════════════════════════════════════════════
+   SITE DU STUDIO — accueil (catalogue) et fiches de collection
+   Composants issus des maquettes 2026-12. Ils lisent les rôles de la
+   charte courante : dans une autre charte, ils prennent ses couleurs.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Bande de collection : fond de fiche à la couleur de la collection ──
+   --collection (rôle de la charte, = --accent par défaut). Le texte passe
+   en --on-collection ; l'accent reste celui des actions. */
+.cl-section-collection {
+  --surface: var(--collection);
+  --text-1: var(--on-collection);
+  --text-2: var(--on-collection);
+  --text-3: var(--on-collection-muted);
+  --text-4: var(--on-collection-muted);
+  --border-subtle: var(--on-collection-track);
+  --border-hairline: var(--on-collection-track);
+  --border-strong: var(--on-collection-muted);
+  background: var(--surface);
+  color: var(--text-1);
+  padding: var(--sp-12) var(--sp-6);
+}
+
+/* Pied de page dans la continuité d'une fiche : même couleur, sans vague */
+.cl-footer.cl-footer--collection {
+  --on-accent: var(--on-collection);
+  --on-accent-faint: var(--on-collection-muted);
+  background: var(--collection);
+}
+
+/* Filet de séparation, dans une même bande */
+.cl-rule {
+  border: 0;
+  border-top: 1px solid var(--border-strong);
+  margin: var(--sp-12) auto;
+  max-width: var(--wide-max);
+}
+
+/* ── Entête du site : logo + navigation, menu burger sous 600px ── */
+.cl-header--site { position: relative; gap: var(--sp-5); padding: var(--sp-8) var(--sp-4) var(--sp-10); }
+.cl-logo { display: block; line-height: 0; }
+.cl-logo img { height: var(--logo-h); width: auto; }
+.cl-nav__list { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; list-style: none; padding: 0; }
+.cl-nav__list > li + li::before {
+  content: '';
+  display: inline-block;
+  width: var(--sp-1);
+  height: var(--sp-1);
+  margin: 0 var(--sp-2);
+  border-radius: var(--r-round);
+  background: currentColor;
+  vertical-align: middle;
+}
+.cl-nav__link { color: var(--text-1); font-weight: 600; font-size: var(--fs-md); text-decoration: none; }
+.cl-nav__link:hover,
+.cl-nav__link[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+.cl-nav__link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: var(--r-xs); }
+
+/* Burger dans le flux de l'entête (caché au-dessus de 600px) */
+.cl-burger.cl-burger--inline {
+  position: absolute;
+  top: auto;
+  bottom: 0;
+  right: var(--sp-4);
+  display: none;
+  justify-content: center;
+  width: var(--icon-btn);
+  height: var(--icon-btn);
+  padding: 0;
+  background: none;
+  color: var(--text-1);
+  box-shadow: none;
+}
+.cl-burger.cl-burger--inline:hover { background: none; }
+.cl-burger--inline .cl-ico { width: 30px; height: 30px; }
+.cl-burger.cl-burger--inline[aria-expanded="true"] {
+  position: fixed;
+  top: var(--sp-4);
+  bottom: auto;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+/* Liens de navigation dans le menu plein écran */
+.cl-menu__nav { flex: 1; display: flex; align-items: center; }
+.cl-menu__nav ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--sp-6); }
+.cl-menu__nav a { color: var(--text-1); font-size: var(--fs-xl); font-weight: 700; text-decoration: none; }
+.cl-menu__nav a:hover { color: var(--accent-ink); }
+
+/* ── Tuile en arche (catalogue) ──
+   Haut blanc en arche, visuel en retrait, matière et accroche dessous,
+   sur la couleur de la charte de la collection (data-theme sur la tuile). */
+.cl-tile-grid--catalog {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-10) var(--sp-12);
+  max-width: var(--wide-max);
+  margin: 0 auto;
+}
+.cl-tile.cl-tile--arch {
+  background: radial-gradient(69% 62% at 50% 0%, var(--tile-cap) 99.5%, var(--collection) 100%);
+  color: var(--tile-ink);
+  box-shadow: none;
+}
+.cl-tile--arch .cl-tile__art { background: none; }
+.cl-tile--arch .cl-tile__img { box-shadow: none; }
+.cl-tile--arch .cl-tile__wave { display: none; }
+.cl-tile--arch .cl-tile__body { gap: var(--sp-2); padding: var(--sp-4) var(--sp-5) var(--sp-10); }
+/* Texte blanc sur couleur (maquettes) : gras et ≥ 19px, seuil « grand texte ». */
+.cl-tile--arch .cl-tile__meta { color: var(--tile-ink); font-size: var(--fs-lg); letter-spacing: 0.02em; }
+.cl-tile--arch .cl-tile__topic { color: var(--tile-ink); font-size: var(--fs-lg); font-weight: 700; line-height: var(--lh-tight); }
+
+/* ── Équipe : portraits inclinés ── */
+.cl-team {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-12) var(--sp-10);
+  max-width: var(--wide-max);
+  margin: 0 auto;
+  list-style: none;
+  padding: 0;
+}
+.cl-portrait { display: flex; flex-direction: column; gap: var(--sp-5); }
+.cl-portrait__img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: var(--sp-3) solid var(--accent);
+  filter: grayscale(1);
+  transform: rotate(var(--tilt, -4deg));
+}
+.cl-portrait:nth-child(3n + 2) { --tilt: 3deg; }
+.cl-portrait:nth-child(3n) { --tilt: -5deg; }
+.cl-portrait__name { color: var(--accent-ink); font-size: var(--fs-lg); font-weight: 700; text-transform: uppercase; }
+.cl-portrait__bio { color: var(--text-1); font-size: var(--fs-lg); font-weight: 600; line-height: var(--lh-tight); }
+
+/* ── Bouton d'écoute : grande pastille pleine, disque d'accent ── */
+.cl-btn.cl-btn--listen {
+  width: 100%;
+  justify-content: flex-start;
+  gap: var(--sp-5);
+  padding: var(--sp-2) var(--sp-8) var(--sp-2) var(--sp-2);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: var(--fs-lg);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  box-shadow: none;
+}
+.cl-btn.cl-btn--listen:hover { background: var(--primary-hover); transform: scale(1.02); }
+.cl-btn__disc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--player-btn);
+  height: var(--player-btn);
+  border-radius: var(--r-round);
+  background: var(--accent);
+  color: var(--primary);
+}
+.cl-btn__disc .cl-ico { width: 34px; height: 34px; }
+
+/* ── Playlist simple : triangle, titre numéroté, rien d'autre ── */
+.cl-playlist--simple { margin-bottom: 0; }
+.cl-playlist--simple .cl-row { gap: var(--sp-5); padding: var(--sp-3) var(--sp-6); }
+.cl-row__icon { width: 20px; height: 20px; color: var(--accent); flex-shrink: 0; }
+.cl-playlist--simple .cl-row__title { font-weight: 400; }
+.cl-playlist--simple .cl-row--active .cl-row__title { font-weight: 700; }
+
+/* ── Fiche produit : deux colonnes, réordonnées sous 600px ── */
+.cl-product {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sp-10) var(--sp-12);
+  align-items: start;
+  max-width: var(--wide-max);
+  margin: 0 auto;
+}
+.cl-product__col { display: flex; flex-direction: column; gap: var(--sp-6); min-width: 0; }
+.cl-product__cover { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--r-2xl); }
+.cl-product__head { display: flex; flex-direction: column; gap: var(--sp-4); }
+.cl-product__meta { font-size: var(--fs-sm); color: var(--text-1); }
+.cl-product__story { display: flex; flex-direction: column; gap: var(--sp-5); font-size: var(--fs-base); line-height: var(--lh-normal); color: var(--text-1); }
+.cl-product__story strong { font-weight: 700; }
+.cl-readmore__body { display: flex; flex-direction: column; gap: var(--sp-4); }
+
+/* Texte replié sous 600px (« Lire plus », components.js : ClapReadMore) */
+.cl-readmore__toggle {
+  display: none;
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Témoignage court */
+.cl-testimonial { font-style: italic; }
+.cl-testimonial figcaption { font-style: normal; font-weight: 700; margin-top: var(--sp-1); }
+
+/* ── Plateformes d'écoute & réseaux : pastilles rondes ── */
+.cl-platforms {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-6);
+  padding: var(--sp-8) var(--sp-6);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-xl);
+  text-align: center;
+}
+.cl-platforms__title { font-size: var(--fs-lg); font-weight: 700; text-transform: uppercase; line-height: var(--lh-tight); color: var(--text-1); }
+.cl-social { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); list-style: none; padding: 0; }
+.cl-social__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-btn);
+  height: var(--icon-btn);
+  border-radius: var(--r-round);
+  background: var(--primary);
+  color: var(--on-primary);
+  transition: transform var(--t-fast);
+}
+.cl-social__link:hover { transform: scale(1.1); }
+.cl-social__link:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.cl-social__link .cl-ico { width: 24px; height: 24px; }
+.cl-social--lg .cl-social__link { width: calc(var(--icon-btn) * 1.3); height: calc(var(--icon-btn) * 1.3); }
+.cl-social--lg .cl-social__link .cl-ico { width: 30px; height: 30px; }
+
+/* ── « Prolonge l'aventure » : autres supports de la collection ── */
+.cl-more {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-8);
+  list-style: none;
+  padding: 0;
+}
+.cl-more__card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-5);
+  padding: var(--sp-8) var(--sp-6);
+  border-radius: var(--r-xl);
+  background: var(--tile-cap);
+  color: var(--accent-ink);
+  text-align: center;
+  text-decoration: none;
+  transition: transform var(--t-base);
+}
+.cl-more__card:hover { transform: scale(1.02); }
+.cl-more__card:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.cl-more__img { width: 72%; aspect-ratio: 1 / 1; object-fit: contain; }
+.cl-more__label { font-size: var(--fs-xl); font-weight: 600; line-height: var(--lh-tight); text-wrap: balance; }
+.cl-more__card--outline { position: relative; background: none; border: 1px solid var(--border-strong); color: var(--text-1); padding-bottom: var(--sp-16); }
+.cl-more__arrow { position: absolute; right: var(--sp-6); bottom: var(--sp-6); width: 40px; height: 40px; transition: transform var(--t-fast); }
+.cl-more__card--outline:hover .cl-more__arrow { transform: translateX(4px); }
+
+/* ── Lecteur ancré en bas de page ──
+   <div class="cl-player cl-player--dock cl-invert"> : barre noire pleine
+   largeur, progression sur le bord haut (trait fin, zone tactile haute),
+   vignette, titre et sous-titre, lecture à gauche, suivante à droite.
+   Avec data-cl-resume, reprend la piste et la position de la page
+   précédente (components.js). */
+.cl-player.cl-player--dock {
+  --on-accent: var(--text-1);
+  --on-accent-muted: var(--text-3);
+  --on-accent-track: var(--border-strong);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transform: none;
+  width: auto;
+  border-radius: 0;
+  padding: var(--sp-2) var(--sp-5);
+  background: var(--surface-invert);
+  box-shadow: var(--shadow-player);
+}
+.cl-player--dock .cl-player__inner { gap: var(--sp-4); min-height: calc(var(--dock-h) - var(--sp-4)); }
+.cl-player--dock .cl-player__play { width: var(--icon-btn); height: var(--icon-btn); background: none; color: var(--accent); }
+.cl-player--dock .cl-player__play .cl-ico { width: 36px; height: 36px; }
+.cl-player__thumb { width: 48px; height: 48px; flex-shrink: 0; border-radius: var(--r-sm); object-fit: cover; }
+.cl-player__thumb:not([src]), .cl-player__thumb[src=""] { visibility: hidden; }
+.cl-player--dock .cl-player__meta { gap: 0; }
+.cl-player--dock .cl-player__title { font-size: var(--fs-ui); }
+.cl-player__subtitle { font-size: var(--fs-xs); color: var(--on-accent-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cl-player--dock > .cl-player__inner > .cl-player__iconbtn { color: var(--accent); opacity: 1; }
+.cl-player--dock .cl-player__progress { position: absolute; left: 0; right: 0; top: 0; transform: translateY(-50%); gap: 0; }
+.cl-player--dock .cl-player__time { display: none; }
+.cl-player.cl-player--dock .cl-range { --_track: 6px; --_thumb: 16px; --_ring: 0px; height: var(--sp-8); }
+.cl-player.cl-player--dock .cl-range::-webkit-slider-runnable-track {
+  border-radius: 0;
+  background: linear-gradient(to right, var(--accent) var(--cl-fill, 0%), var(--on-accent-track) var(--cl-fill, 0%));
+}
+.cl-player.cl-player--dock .cl-range::-moz-range-track { border-radius: 0; }
+.cl-player.cl-player--dock .cl-range::-moz-range-progress { border-radius: 0; background: var(--accent); }
+.cl-player.cl-player--dock .cl-range::-webkit-slider-thumb { background: var(--accent); box-shadow: none; }
+.cl-player.cl-player--dock .cl-range::-moz-range-thumb { background: var(--accent); box-shadow: none; }
+.cl-player-spacer--dock { height: var(--dock-h); }
+
+@media (max-width: 600px) {
+  .cl-header--site { padding-bottom: var(--sp-12); }
+  .cl-header--site .cl-nav { display: none; }
+  .cl-burger.cl-burger--inline { display: inline-flex; }
+  .cl-logo img { height: var(--logo-h-mobile); }
+
+  .cl-tile-grid--catalog,
+  .cl-team { grid-template-columns: minmax(0, var(--tile-max)); justify-content: center; gap: var(--sp-12); }
+
+  .cl-section-collection { padding: var(--sp-10) var(--sp-4); }
+  .cl-product { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .cl-product__col { display: contents; }
+  .cl-product__cover { order: 1; }
+  .cl-product .cl-btn--listen { order: 2; }
+  .cl-product__head { order: 3; }
+  .cl-product__story { order: 4; }
+  .cl-product .cl-playlist { order: 5; margin-inline: calc(var(--sp-4) * -1); border-radius: 0; }
+  .cl-product .cl-platforms { order: 6; }
+  .cl-playlist--simple .cl-row { padding: var(--sp-2) var(--sp-4); }
+  .cl-btn.cl-btn--listen { font-size: var(--fs-md); padding-right: var(--sp-5); }
+
+  .cl-readmore:not(.cl-readmore--open) > .cl-readmore__body {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+  }
+  .cl-readmore:not(.cl-readmore--open) > .cl-readmore__body > * + * { display: none; }
+  .cl-readmore__toggle { display: inline; }
+
+  .cl-more { grid-template-columns: minmax(0, var(--tile-max)); justify-content: center; }
+  .cl-player.cl-player--dock { padding: var(--sp-2) var(--sp-3); }
+}
+
 /* ── Responsive ── */
 @media (max-width: 600px) {
-  .cl-wave { height: var(--wave-h-mobile); }
-  .cl-wave::after { -webkit-mask-size: var(--divider-repeat-mobile) calc(100% + 1px); mask-size: var(--divider-repeat-mobile) calc(100% + 1px); }
+  .cl-wave { --_h: var(--wave-h-mobile); }
 
   .cl-hero { flex-direction: column; align-items: center; text-align: center; gap: var(--sp-6); }
   .cl-hero .cl-badge { align-self: center; }

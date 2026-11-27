@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="fr" data-theme="conjugarium">
+<html lang="fr" data-theme="dragee">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
 <script>
-  // Thème du projet par défaut ; ?theme=clap|conjugarium|surhumains|observatoire|commentsaiton pour comparer.
+  // Charte du layout ; ?theme=defaut|dragee|lagon|agrume|iris (ou une variante) pour comparer.
   (function () {
     var t = (location.search.match(/[?&]theme=([\w-]+)/) || [])[1];
-    if (t === 'clap') document.documentElement.removeAttribute('data-theme');
+    if (t === 'clap' || t === 'defaut') document.documentElement.removeAttribute('data-theme');
     else if (t) document.documentElement.setAttribute('data-theme', t);
   })();
 </script>
@@ -29,26 +29,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Gaegu:wght@700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../tokens.css" />
-<link rel="stylesheet" href="../themes/conjugarium.css" />
-<link rel="stylesheet" href="../themes/surhumains.css" />
-<link rel="stylesheet" href="../themes/observatoire.css" />
-<link rel="stylesheet" href="../themes/commentsaiton.css" />
+<link rel="stylesheet" href="../themes/dragee.css" />
+<link rel="stylesheet" href="../themes/lagon.css" />
+<link rel="stylesheet" href="../themes/agrume.css" />
+<link rel="stylesheet" href="../themes/iris.css" />
 <link rel="stylesheet" href="../components.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js" defer></script>
 </head>
 <body>
+<script src="../styleguide/nav.js"></script>
 <div class="cl-page">
 
-  <!-- ═══ Barre supérieure ═══ -->
-  <header class="cl-topbar">
-    <div class="cl-topbar__inner">
-      <a class="cl-topbar__brand" href="#">
-        <img src="../assets/clap-logo.png" alt="Clap !" width="36" height="36" />
-        <span>Le Conjugarium</span>
-      </a>
-      <a class="cl-btn cl-btn--soft" href="#" data-show="player" hidden><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-left"/></svg> Toutes les chansons</a>
-    </div>
+  <!-- ═══ Entête du site : logo, navigation ; burger + menu plein écran sous 600px ═══ -->
+  <header class="cl-header cl-header--site">
+    <a class="cl-logo" href="./catalogue"><img src="../assets/clap-logo-studio.png" alt="Clap ! — accueil" width="409" height="126" /></a>
+    <nav class="cl-nav" aria-label="Navigation principale"><ul class="cl-nav__list"><li><a class="cl-nav__link" href="./catalogue#collections">Nos créations audio</a></li><li><a class="cl-nav__link" href="./catalogue#apropos">À propos</a></li><li><a class="cl-nav__link" href="#contact">Contact</a></li></ul></nav>
+    <button type="button" class="cl-burger cl-burger--inline" data-cl-menu-toggle="#menu-site" aria-expanded="false" aria-controls="menu-site" aria-label="Menu"><svg class="cl-ico cl-when-closed" aria-hidden="true"><use href="#cl-i-menu"/></svg><svg class="cl-ico cl-when-open" aria-hidden="true"><use href="#cl-i-close"/></svg></button>
   </header>
+  <div class="cl-menu cl-invert" id="menu-site" data-theme="defaut" role="dialog" aria-modal="true" aria-label="Menu" inert>
+    <div class="cl-menu__inner">
+      <div class="cl-menu__head"><a class="cl-menu__brand" href="./catalogue">Clap !<small>Créations audio pour les enfants</small></a></div>
+      <nav class="cl-menu__nav" aria-label="Navigation principale"><ul><li><a href="./catalogue#collections">Nos créations audio</a></li><li><a href="./catalogue#apropos">À propos</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+    </div>
+  </div>
 
   <!-- ═══ Vue 1 : catalogue ═══ -->
   <main class="cl-section cl-section--end" id="catalogue">
@@ -314,7 +317,7 @@
 
   <footer class="cl-footer">
     <p class="cl-footer__tagline"><strong>Chantez, vibrez, conjuguez !</strong></p>
-    <p class="cl-footer__legal">Voir ce layout dans le thème : <a class="cl-footer__link" href="./video?theme=clap">Clap ! Studio</a> · <a class="cl-footer__link" href="./video?theme=conjugarium">Conjugarium</a> · <a class="cl-footer__link" href="./video?theme=surhumains">Surhumains</a> · <a class="cl-footer__link" href="./video?theme=observatoire">Observatoire</a> · <a class="cl-footer__link" href="./video?theme=commentsaiton">Comment sait-on ?</a></p>
+    <p class="cl-footer__legal">Voir ce layout dans le thème : <a class="cl-footer__link" href="./video?theme=defaut">defaut</a> · <a class="cl-footer__link" href="./video?theme=dragee">dragee</a> · <a class="cl-footer__link" href="./video?theme=lagon">lagon</a> · <a class="cl-footer__link" href="./video?theme=agrume">agrume</a> · <a class="cl-footer__link" href="./video?theme=iris">iris</a></p>
     <p class="cl-footer__legal">© Clap ! Éditions — Le Karaoké des verbes</p>
   </footer>
 </div>
@@ -499,7 +502,7 @@
       var t = tracks[i];
       current = i;
       catalogue.hidden = true; lecteur.hidden = false;
-      document.querySelector('[data-show="player"]').hidden = false;
+      var back = document.querySelector('[data-show="player"]'); if (back) back.hidden = false;
       document.title = t.title + ' — Le Karaoké du Conjugarium';
 
       set('title', t.title); set('character', t.character); set('group', t.group);
@@ -533,7 +536,7 @@
       current = -1;
       player.element.pause();
       lecteur.hidden = true; catalogue.hidden = false;
-      document.querySelector('[data-show="player"]').hidden = true;
+      var back2 = document.querySelector('[data-show="player"]'); if (back2) back2.hidden = true;
       document.title = 'Le Karaoké du Conjugarium — Playlist vidéo';
     }
 

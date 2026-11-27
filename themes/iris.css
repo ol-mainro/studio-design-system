@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Charte « iris » (Iris) — créée pour Comment sait-on ?
+   Alias historique : data-theme="commentsaiton", fichier themes/commentsaiton.css.
+   Dérivé de clapeditions.fr/commentsaiton.
+   Ne déclare que ses rôles nommés et ses trois triplets RGB : rampe de
+   texte, bordures, voiles, déclinaisons d'accent et ombres sont dérivés
+   dans tokens.css § 2.
+
+   Activation : charger ce fichier après tokens.css, puis
+     <html data-theme="iris">  (ou sur un sous-arbre)
+
+   Registre : série de podcasts documentaires pour les 8-11 ans (sciences,
+   histoire, philosophie). Deux couleurs seulement : la pervenche #C9C8FB
+   pour la bande forte et ses gouttes, le violet #511F91 pour tout ce qui
+   s'actionne (le lecteur du site est violet). Texte en encre violette quasi noire, titres
+   en Avenir Heavy comme sur le site. Aucune police supplémentaire.
+   ========================================================================== */
+
+/* ══════════════════════════════════════════════════════════════════════
+   1. PRIMITIVES — palette Comment sait-on ?
+   ══════════════════════════════════════════════════════════════════════ */
+:root {
+  --cso-violet: #511F91;         /* violet — accent, 10,7:1 avec du blanc */
+  --cso-violet-hover: #6229AD;
+  --cso-periwinkle: #C9C8FB;     /* pervenche — seconde bande claire */
+  --cso-off-white: #FAFAFA;      /* fond du site d'origine */
+  --cso-ink: #1E0E36;            /* encre violette — texte, 17:1 sur le fond */
+  --cso-white: #FFFFFF;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   2. APPLICATION — tokens propres (le reste est dérivé dans tokens.css § 2 ter)
+   ══════════════════════════════════════════════════════════════════════ */
+:root:is([data-theme="iris"], [data-theme="commentsaiton"]),
+:is([data-theme="iris"], [data-theme="commentsaiton"]) {
+  /* ── Triplets RGB pour les dérivations de tokens.css § 2 ter ── */
+  --_ink-rgb: 30, 14, 54;
+  --_accent-rgb: 81, 31, 145;
+  --_shadow-rgb: 30, 14, 54;
+
+  /* ── Couleur principale : l'encre porte titres et texte ── */
+  --primary: var(--cso-ink);
+  --primary-hover: #2E1650;
+  --on-primary: var(--cso-white);
+
+  /* ── Surfaces ── */
+  --surface: var(--cso-off-white);
+  --surface-raised: var(--cso-white);
+  --surface-sunken: #F1F0FA;
+  --surface-invert: var(--cso-periwinkle);   /* bande de rupture, claire ici (§ 3) */
+  --surface-invert-raised: var(--cso-white);
+  --surface-alt: var(--cso-periwinkle);   /* seconde bande claire */
+
+  /* ── Accent : déjà assez sombre pour servir de texte (10,3:1) ── */
+  --accent: var(--cso-violet);
+  --accent-hover: var(--cso-violet-hover);
+  --on-accent: var(--cso-white);
+  --accent-ink: var(--cso-violet);
+
+  /* Texte blanc sur accent : les déclinaisons ne dérivent pas de l'encre. */
+  --on-accent-muted: rgba(255, 255, 255, 0.78);
+  --on-accent-faint: rgba(255, 255, 255, 0.66);
+  --on-accent-track: rgba(255, 255, 255, 0.3);
+
+  /* ── Typographie : Avenir Heavy pour les deux registres ── */
+  --font-heading: 'Avenir Heavy', 'Lexend', sans-serif;
+  --font-display: 'Avenir Heavy', 'Lexend', sans-serif;
+  --heading-lh: 1.05;
+  --heading-ls: -0.01em;
+
+  /* ── Séparateur : gouttes relevées sur le site ── */
+  --divider-shape: var(--shape-blobs);
+  --divider-ratio: 14.72;   /* 1472px pour 100px, relevé sur le site ; même forme sur mobile et sur carte */
+  --wave-h: 100px;
+  --wave-h-mobile: 60px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   3. ZONE INVERSÉE — bande pervenche, comme sur le site
+   Sur clapeditions.fr/commentsaiton, le moment fort est une bande
+   pervenche à texte foncé, bordée de gouttes pervenche. Le thème garde
+   donc une bande claire là où les autres en posent une sombre : il
+   redéclare ici les rôles que tokens.css § 2 bis passe en blanc. Aucun
+   composant n'est touché ; l'accent violet reste celui du fond clair.
+   Paliers de texte recalés sur la pervenche (plus sombre que le blanc) :
+   0.78 → 6,7:1 · 0.68 → 4,9:1 · 0.55 → 3,5:1.
+   ══════════════════════════════════════════════════════════════════════ */
+:is([data-theme="iris"], [data-theme="commentsaiton"]) :is(.cl-invert, .cl-section-invert, .cl-section-dark),
+:is([data-theme="iris"], [data-theme="commentsaiton"]):is(.cl-invert, .cl-section-invert, .cl-section-dark) {
+  --surface-sunken: var(--cso-white);
+
+  --primary: var(--cso-ink);
+  --on-primary: var(--cso-white);
+  --accent-ink: var(--cso-violet);
+
+  --text-1: var(--cso-ink);
+  --text-2: rgba(30, 14, 54, 0.78);
+  --text-3: rgba(30, 14, 54, 0.68);
+  --text-4: rgba(30, 14, 54, 0.55);
+
+  --border-subtle: rgba(30, 14, 54, 0.14);
+  --border-hairline: rgba(30, 14, 54, 0.08);
+  --border-strong: rgba(30, 14, 54, 0.3);
+  --overlay-hover: rgba(30, 14, 54, 0.05);
+  --chip-bg: rgba(30, 14, 54, 0.07);
+  --chip-border: rgba(30, 14, 54, 0.12);
+
+  --accent-soft: rgba(81, 31, 145, 0.14);
+
+  --danger: #912018;          /* 5,4:1 sur la pervenche */
+  --success: #05603A;         /* 4,8:1 */
+  --success-bg: rgba(5, 96, 58, 0.1);
+  --success-border: rgba(5, 96, 58, 0.3);
+}

@@ -10,7 +10,7 @@
     ['--surface-raised', 'Surface remontée'], ['--surface-alt', 'Seconde bande claire'],
     ['--surface-invert', 'Bande inversée'], ['--accent', 'Accent'],
     ['--accent-hover', 'Accent survol'], ['--accent-ink', 'Accent texte'],
-    ['--on-accent', 'Sur accent'], ['--danger', 'Erreur'], ['--success', 'Succès']
+    ['--on-accent', 'Sur accent'], ['--collection', 'Collection'], ['--danger', 'Erreur'], ['--success', 'Succès']
   ];
   var steps = ['--sp-1', '--sp-2', '--sp-3', '--sp-4', '--sp-5', '--sp-6', '--sp-8', '--sp-10', '--sp-12', '--sp-14', '--sp-16'];
   var cs = getComputedStyle(document.documentElement);
@@ -33,12 +33,60 @@
     return '<div class="sg-scale-row"><code>' + v + ' · ' + val + '</code><div class="sg-bar" style="width:' + val + '"></div></div>';
   }).join('');
 
-  // Page courante + repli sans serveur (les chemins absolus ne résolvent pas en file://)
-  var page = document.documentElement.dataset.page;
-  var link = document.querySelector('[data-page-link="' + page + '"]');
-  if (link) link.classList.add('sg-theme__btn--on');
-  if (location.protocol === 'file:') {
-    var files = { clap: 'index.html', conjugarium: 'conjugarium.html', surhumains: 'surhumains.html', observatoire: 'observatoire.html', commentsaiton: 'commentsaiton.html' };
-    document.querySelectorAll('[data-page-link]').forEach(function (a) { a.setAttribute('href', files[a.dataset.pageLink]); });
+  // Hauteur réelle de la barre collante (elle passe sur deux lignes en mobile) :
+  // une ancre (#galerie, #page-protegee…) arrive juste dessous.
+  var nav = document.querySelector('.sg-nav');
+  function navHeight() { if (nav) document.documentElement.style.setProperty('--sg-nav-h', (nav.offsetHeight + 16) + 'px'); }
+  navHeight();
+  window.addEventListener('resize', navHeight);
+
+  // Les images chargées en différé au-dessus de la cible décalent la page pendant
+  // le trajet : on recale sur la cible tant que des images arrivent (2,5 s au plus),
+  // sauf si la personne fait défiler elle-même.
+  var pin = null;
+  function stopPin() { if (pin) { clearTimeout(pin.timer); document.removeEventListener('load', pin.align, true); pin = null; } }
+  function goTo(hash) {
+    stopPin();
+    var target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!target) return;
+    var align = function () {
+      var gap = target.getBoundingClientRect().top - (nav ? nav.offsetHeight + 16 : 0);
+      if (Math.abs(gap) > 2) window.scrollTo({ top: window.scrollY + gap, behavior: 'instant' });
+    };
+    align();
+    pin = { align: align, timer: setTimeout(stopPin, 2500) };
+    document.addEventListener('load', align, true);   // chargement d'une image
   }
+  ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, stopPin, { passive: true }); });
+
+  // L'adresse suit la lecture : la section (ou sous-partie) sous la barre devient
+  // l'ancre de l'URL, sans défilement ni entrée d'historique. Changer de charte
+  // (le sélecteur garde l'ancre) ramène donc au même endroit.
+  var marks = Array.prototype.slice.call(document.querySelectorAll('.sg-sec[id], .sg-h3[id]'));
+  var shown = location.hash.slice(1);
+  function spy() {
+    var limit = (nav ? nav.offsetHeight : 0) + 24, id = '';
+    for (var i = 0; i < marks.length; i++) {
+      if (marks[i].getBoundingClientRect().top <= limit) id = marks[i].id; else break;
+    }
+    if (id === shown) return;
+    shown = id;
+    history.replaceState(history.state, '', location.pathname + location.search + (id ? '#' + id : ''));
+    // Lien de la barre : la section qui contient la position courante.
+    var sec = id && document.getElementById(id).closest('.sg-sec');
+    document.querySelectorAll('.sg-nav__links a').forEach(function (a) {
+      var on = !!sec && a.getAttribute('href') === '#' + sec.id;
+      a.classList.toggle('sg-nav__link--on', on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking || pin) return;          // pendant un recalage d'ancre, l'adresse est déjà la bonne
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; spy(); });
+  }, { passive: true });
+  window.addEventListener('hashchange', function () { goTo(location.hash); });
+  if (location.hash) setTimeout(function () { goTo(location.hash); }, 0);
+
 })();

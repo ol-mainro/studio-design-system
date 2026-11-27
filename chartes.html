@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr" data-nav-label="Chartes des projets">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Chartes des projets — Clap ! Design System</title>
+<meta name="description" content="Relier chaque projet et contenu du flux à une charte du design system Clap !" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Gaegu:wght@700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css" />
+<style>
+  /* Outil d'édition — HORS design system. */
+  .ch-wrap { max-width: var(--wide-max); margin: 0 auto; padding: var(--sp-10) var(--sp-4) var(--sp-16); display: flex; flex-direction: column; gap: var(--sp-8); }
+  .ch-wrap > section { overflow-x: auto; }
+  .ch-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: var(--fs-ui); }
+  .ch-table th, .ch-table td { text-align: left; padding: var(--sp-3) var(--sp-2); border-bottom: 1px solid var(--border-hairline); vertical-align: middle; }
+  .ch-table th { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: var(--ls-chip); color: var(--text-3); }
+  .ch-thumb { width: 44px; height: 44px; border-radius: var(--r-sm); object-fit: cover; background: var(--surface-sunken); }
+  .ch-id { font-family: ui-monospace, monospace; font-size: var(--fs-2xs); color: var(--text-3); }
+  .ch-swatch { display: inline-flex; gap: 3px; vertical-align: middle; margin-left: var(--sp-2); }
+  .ch-swatch span { width: 18px; height: 18px; border-radius: var(--r-round); box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+  .ch-swatch span:nth-child(1) { background: var(--collection); }
+  .ch-swatch span:nth-child(2) { background: var(--accent); }
+  .ch-swatch span:nth-child(3) { background: var(--primary); }
+  .ch-note { font-size: var(--fs-sm); color: var(--text-3); }
+  .ch-actions { display: flex; gap: var(--sp-3); flex-wrap: wrap; align-items: center; }
+  .ch-status { font-size: var(--fs-sm); color: var(--text-2); }
+  .ch-diff { font-weight: 700; color: var(--accent-ink); }
+</style>
+</head>
+<body>
+<script src="./styleguide/nav.js"></script>
+<div class="ch-wrap">
+  <header>
+    <p class="cl-meta">Clap ! Design System</p>
+    <h1 class="cl-title-pro">Chartes des projets</h1>
+    <p class="cl-desc">Chaque projet et contenu du flux (<code id="api"></code>) reçoit une charte. Ordre de résolution : le contenu (par son <em>slug</em>), puis son projet, puis la charte par défaut. Les modifications restent dans cette page : <strong>télécharger</strong> le fichier puis le déposer à la racine du dépôt (<code>chartes.json</code>) et le livrer.</p>
+  </header>
+
+  <div class="ch-actions">
+    <button type="button" class="cl-btn" id="download"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-download"/></svg> Télécharger chartes.json</button>
+    <button type="button" class="cl-btn cl-btn--soft" id="copy"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-copy"/></svg> Copier</button>
+    <span class="ch-status" id="status" role="status">Chargement…</span>
+  </div>
+
+  <section>
+    <h2 class="cl-section-title">Projets</h2>
+    <table class="ch-table"><thead><tr><th></th><th>Projet</th><th>Contenus</th><th>Charte</th></tr></thead><tbody id="projects"></tbody></table>
+  </section>
+
+  <section>
+    <h2 class="cl-section-title">Contenus</h2>
+    <p class="ch-note">Un contenu hérite de la charte de son projet ; « hérite » laisse la règle du projet s'appliquer. Un contenu sans projet se règle ici.</p>
+    <table class="ch-table"><thead><tr><th></th><th>Contenu</th><th>Projet</th><th>Charte</th></tr></thead><tbody id="contents"></tbody></table>
+  </section>
+</div>
+
+<script src="./components.js"></script>
+<script>
+(function () {
+  'use strict';
+  var esc = Clap.util.escapeHTML, map, initial, projects = [], contents = [];
+  var $ = function (s) { return document.querySelector(s); };
+  var status = function (m) { $('#status').textContent = m; };
+
+  function options(selected, inherit) {
+    var o = inherit ? '<option value="">hérite (' + esc(inherit) + ')</option>' : '';
+    return o + Object.keys(map.chartes).map(function (k) {
+      var c = map.chartes[k];
+      return '<option value="' + k + '"' + (k === selected ? ' selected' : '') + '>' + esc(c.label) + ' — ' + k + (c.alias ? ' (' + c.alias + ')' : '') + '</option>';
+    }).join('');
+  }
+  function swatch(name) { return '<span class="ch-swatch" data-theme="' + esc(name) + '" aria-hidden="true"><span></span><span></span><span></span></span>'; }
+  function nameOf(v) { return typeof v === 'string' ? v : v && v.charte; }
+
+  function render() {
+    $('#projects').innerHTML = projects.map(function (p) {
+      var cur = nameOf(map.projets[p.id]) || map.defaut;
+      var n = contents.filter(function (c) { return (c.projects || []).indexOf(p.id) >= 0; }).map(function (c) { return esc(c.title); }).join(', ');
+      return '<tr><td>' + (p.image ? '<img class="ch-thumb" src="' + esc(p.image.thumbUrl || p.image.url) + '" alt="">' : '') + '</td>' +
+        '<td><strong>' + esc(p.title) + '</strong><br><span class="ch-id">' + esc(p.id) + '</span></td><td class="ch-note">' + (n || '—') + '</td>' +
+        '<td><select class="cl-select" data-kind="projets" data-key="' + esc(p.id) + '" data-title="' + esc(p.title) + '">' + options(cur) + '</select>' + swatch(cur) + '</td></tr>';
+    }).join('');
+    $('#contents').innerHTML = contents.map(function (c) {
+      var own = nameOf(map.contenus[c.slug]);
+      var viaProject = ClapCharte.resolve({ projects: c.projects }, { projets: map.projets, defaut: map.defaut });
+      var eff = own || viaProject;
+      var proj = (c.projects || []).map(function (id) { var p = projects.filter(function (x) { return x.id === id; })[0]; return p ? esc(p.title) : esc(id); }).join(', ');
+      return '<tr><td>' + (c.thumbnail ? '<img class="ch-thumb" src="' + esc(c.thumbnail.thumbUrl || c.thumbnail.url) + '" alt="">' : '') + '</td>' +
+        '<td><strong>' + esc(c.title) + '</strong><br><span class="ch-id">' + esc(c.slug) + '</span></td><td class="ch-note">' + (proj || '—') + '</td>' +
+        '<td><select class="cl-select" data-kind="contenus" data-key="' + esc(c.slug) + '" data-title="' + esc(c.title) + '">' + options(own, viaProject) + '</select>' + swatch(eff) + '</td></tr>';
+    }).join('');
+    var changed = JSON.stringify(map) !== initial;
+    $('#status').innerHTML = changed ? '<span class="ch-diff">Modifié</span> — à télécharger et livrer.' : 'À jour avec chartes.json.';
+  }
+
+  document.addEventListener('change', function (e) {
+    var s = e.target.closest('select[data-kind]');
+    if (!s) return;
+    var bucket = map[s.dataset.kind], key = s.dataset.key;
+    if (!s.value || (s.dataset.kind === 'projets' && s.value === map.defaut)) delete bucket[key];
+    else bucket[key] = { charte: s.value, titre: s.dataset.title };
+    render();
+  });
+
+  function json() { return JSON.stringify(map, null, 2) + '\n'; }
+  $('#download').addEventListener('click', function () {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([json()], { type: 'application/json' }));
+    a.download = 'chartes.json';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  $('#copy').addEventListener('click', function () {
+    navigator.clipboard.writeText(json()).then(function () { ClapToast.show('chartes.json copié.'); });
+  });
+
+  ClapCharte.load('./chartes.json').then(function (m) {
+    map = JSON.parse(JSON.stringify(m));
+    map.projets = map.projets || {}; map.contenus = map.contenus || {};
+    initial = JSON.stringify(map);
+    $('#api').textContent = map.api;
+    return Promise.all([fetch(map.api + '/projects').then(function (r) { return r.json(); }), fetch(map.api + '/contents').then(function (r) { return r.json(); })]);
+  }).then(function (res) {
+    projects = res[0].data || []; contents = res[1].data || [];
+    render();
+  }).catch(function (err) { status('Erreur : ' + err.message); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Barre de navigation du design system — HORS design system.
+   Dessinée par styleguide/nav.js sur les styleguides, les layouts et /chartes.
+   ========================================================================== */
+.sg-nav {
+  position: sticky; top: 0; z-index: 200;
+  background: #0D1B2E; color: #fff;
+  padding: 1rem 1.5rem;
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  font-family: 'Lexend', sans-serif; line-height: normal;
+}
+.sg-nav__brand { font-family: 'Avenir Heavy', 'Lexend', sans-serif; font-weight: 800; letter-spacing: -0.02em; color: #fff !important; font-size: 1rem !important; }
+.sg-nav__links { display: contents; }
+.sg-nav a { color: rgba(255,255,255,.7); text-decoration: none; font-size: .8rem; }
+.sg-nav a:hover { color: #FFD100; }
+.sg-nav .sg-nav__link--on { color: #fff; box-shadow: inset 0 -2px 0 #A08FF9; }
+.sg-nav a:focus-visible { outline: 2px solid #A08FF9; outline-offset: 2px; border-radius: 4px; }
+.sg-theme { margin-left: auto; display: flex; gap: .35rem; background: rgba(255,255,255,.08); padding: 3px; border-radius: 50px; }
+.sg-theme__btn {
+  border: none; background: transparent; color: rgba(255,255,255,.65);
+  font: inherit; font-size: .75rem; padding: .3rem .8rem; border-radius: 50px;
+  cursor: pointer; text-decoration: none; display: inline-block;
+}
+.sg-nav .sg-theme__btn--on { background: #fff; color: #0D1B2E; font-weight: 600; }
+
+/* Sur un layout : la barre défile avec la page (le layout a ses propres
+   éléments fixes : burger, lecteur, barre collante). */
+.sg-nav--layout { position: relative; }
+.sg-nav__where { color: #A08FF9; font-size: .8rem; font-weight: 600; }
+/* Le burger flottant d'un layout passe sous la barre tant qu'elle est visible. */
+body.sg-has-nav .cl-burger:not(.cl-burger--inline) { top: calc(var(--sg-bar-h, 0px) + 1rem); }
+
+@media (max-width: 600px) {
+  /* Barre compacte : sections sur une ligne qui défile, chartes dessous. */
+  .sg-nav { gap: .6rem 1rem; padding: .75rem 1rem; }
+  .sg-nav__links { display: flex; gap: 1rem; width: 100%; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding-bottom: 2px; }
+  .sg-nav__links::-webkit-scrollbar { display: none; }
+  .sg-theme { margin-left: 0; flex-wrap: wrap; border-radius: 16px; }
+}

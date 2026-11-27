@@ -14,37 +14,93 @@
       "temporary-sources/**",
       "**/.*",
       "**/.*/**",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "adaptations-2026-12/**"
     ],
     "redirects": [
       {
         "source": "/",
-        "destination": "/clap",
+        "destination": "/defaut",
         "type": 302
       },
       {
+        "source": "/bonbon/",
+        "destination": "/bonbon",
+        "type": 301
+      },
+      {
+        "source": "/clap",
+        "destination": "/defaut",
+        "type": 301
+      },
+      {
         "source": "/clap/",
-        "destination": "/clap",
+        "destination": "/defaut",
+        "type": 301
+      },
+      {
+        "source": "/conjugarium",
+        "destination": "/dragee",
         "type": 301
       },
       {
         "source": "/conjugarium/",
-        "destination": "/conjugarium",
+        "destination": "/dragee",
+        "type": 301
+      },
+      {
+        "source": "/surhumains",
+        "destination": "/lagon",
         "type": 301
       },
       {
         "source": "/surhumains/",
-        "destination": "/surhumains",
+        "destination": "/lagon",
+        "type": 301
+      },
+      {
+        "source": "/observatoire",
+        "destination": "/agrume",
         "type": 301
       },
       {
         "source": "/observatoire/",
-        "destination": "/observatoire",
+        "destination": "/agrume",
+        "type": 301
+      },
+      {
+        "source": "/commentsaiton",
+        "destination": "/iris",
         "type": 301
       },
       {
         "source": "/commentsaiton/",
-        "destination": "/commentsaiton",
+        "destination": "/iris",
+        "type": 301
+      },
+      {
+        "source": "/defaut/",
+        "destination": "/defaut",
+        "type": 301
+      },
+      {
+        "source": "/dragee/",
+        "destination": "/dragee",
+        "type": 301
+      },
+      {
+        "source": "/lagon/",
+        "destination": "/lagon",
+        "type": 301
+      },
+      {
+        "source": "/agrume/",
+        "destination": "/agrume",
+        "type": 301
+      },
+      {
+        "source": "/iris/",
+        "destination": "/iris",
         "type": 301
       },
       {
@@ -76,28 +132,47 @@
         "source": "/layouts/video/",
         "destination": "/layouts/video",
         "type": 301
+      },
+      {
+        "source": "/layouts/catalogue/",
+        "destination": "/layouts/catalogue",
+        "type": 301
+      },
+      {
+        "source": "/layouts/collection/",
+        "destination": "/layouts/collection",
+        "type": 301
+      },
+      {
+        "source": "/chartes/",
+        "destination": "/chartes",
+        "type": 301
       }
     ],
     "rewrites": [
       {
-        "source": "/clap",
+        "source": "/defaut",
         "destination": "/index.html"
       },
       {
-        "source": "/conjugarium",
-        "destination": "/conjugarium.html"
+        "source": "/bonbon",
+        "destination": "/bonbon.html"
       },
       {
-        "source": "/surhumains",
-        "destination": "/surhumains.html"
+        "source": "/dragee",
+        "destination": "/dragee.html"
       },
       {
-        "source": "/observatoire",
-        "destination": "/observatoire.html"
+        "source": "/lagon",
+        "destination": "/lagon.html"
       },
       {
-        "source": "/commentsaiton",
-        "destination": "/commentsaiton.html"
+        "source": "/agrume",
+        "destination": "/agrume.html"
+      },
+      {
+        "source": "/iris",
+        "destination": "/iris.html"
       },
       {
         "source": "/layouts/podcast",
@@ -122,6 +197,18 @@
       {
         "source": "/layouts/video",
         "destination": "/layouts/video.html"
+      },
+      {
+        "source": "/layouts/catalogue",
+        "destination": "/layouts/catalogue.html"
+      },
+      {
+        "source": "/layouts/collection",
+        "destination": "/layouts/collection.html"
+      },
+      {
+        "source": "/chartes",
+        "destination": "/chartes.html"
       }
     ],
     "headers": [
@@ -144,7 +231,7 @@
         ]
       },
       {
-        "source": "/@(clap|conjugarium|surhumains|observatoire|commentsaiton)",
+        "source": "/@(defaut|bonbon|dragee|lagon|agrume|iris|chartes)",
         "headers": [
           {
             "key": "Cache-Control",
@@ -154,6 +241,15 @@
       },
       {
         "source": "/layouts/*",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/chartes.json",
         "headers": [
           {
             "key": "Cache-Control",

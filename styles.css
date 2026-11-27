@@ -1,8 +1,10 @@
-/* Point d'entrée du paquet : tokens, tous les thèmes, puis les composants.
-   Seul le thème nommé par data-theme s'applique. */
+/* Point d'entrée du paquet : tokens (avec la charte par défaut et ses
+   variantes), toutes les chartes, puis les composants.
+   Seule la charte nommée par data-theme s'applique ; sans data-theme,
+   c'est la charte par défaut. */
 @import './tokens.css';
-@import './themes/conjugarium.css';
-@import './themes/surhumains.css';
-@import './themes/observatoire.css';
-@import './themes/commentsaiton.css';
+@import './themes/dragee.css';
+@import './themes/lagon.css';
+@import './themes/agrume.css';
+@import './themes/iris.css';
 @import './components.css';

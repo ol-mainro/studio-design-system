@@ -18,11 +18,14 @@ d'usage documentés ici.
 
 - `design.md` — **à lire avant toute création** : principes, tokens, composants,
   comportements JS, layouts, accessibilité, thèmes. Fait foi en cas de doute.
-- `layouts/` — `podcast.html`, `minisite.html`, `musee.html`, `video.html`, `projet.html`,
-  `embed.html` : **point de départ** de tout nouveau support.
-- `tokens.css` (valeurs + dérivations) · `themes/*.css` (un thème par projet) ·
+- `layouts/` — `catalogue.html`, `collection.html`, `podcast.html`, `minisite.html`,
+  `musee.html`, `video.html`, `projet.html`, `embed.html` : **point de départ** de tout
+  nouveau support.
+- `chartes.json` — quelle charte pour quel projet / contenu du flux (édité via `/chartes`).
+- `tokens.css` (socle, dérivations, charte par défaut et variantes) · `themes/*.css` (une
+  charte par fichier, noms abstraits) ·
   `components.css` (classes `.cl-*`) · `components.js` (comportements `data-cl-*`).
-- `index.html`, `<thème>.html` — styleguides vivants, publiés sur
+- `index.html` (`/defaut`), `<charte>.html` (`/<charte>`) — styleguides vivants, publiés sur
   <https://clap-design-system.web.app> (Firebase Hosting, `firebase.json`). Le dossier
   `styleguide/` est leur chrome, **hors** design system.
 
@@ -37,13 +40,14 @@ d'usage documentés ici.
    passent par les tokens. Les composants ne lisent jamais les primitives (`--clap-*`,
    `--cjg-*`, `--shm-*`, `--obs-*`, `--cso-*`).
 4. **Respecter les principes** (§ 1) : un seul bouton d'accent plein par zone, une seule
-   bande `.cl-section-invert` par page, une `.cl-wave` à chaque changement de fond (pied de
+   bande `.cl-section-invert` par page (sauf l'accueil du studio), une `.cl-wave` à chaque changement de fond (pied de
    page compris), un seul point de rupture mobile (`max-width: 600px`), `--accent-ink` pour
    l'accent en texte sur fond clair.
-5. **Thème = identité du projet.** Charger `tokens.css`, puis le thème, puis
-   `components.css`, et poser `data-theme` sur `<html>`. Nouveau projet : créer
-   `themes/<projet>.css` selon § 9 (rôles nommés + 3 triplets RGB) sans toucher aux
-   composants.
+5. **Charte = identité du projet.** La charte d'un projet se lit dans `chartes.json`
+   (contenu par slug, puis projet, sinon `defaut`). Charger `tokens.css`, puis la charte,
+   puis `components.css`, et poser `data-theme` sur `<html>` (rien pour `defaut`). Nouvelle
+   charte : nom abstrait, `themes/<nom>.css` selon § 9 (rôles nommés + 3 triplets RGB) sans
+   toucher aux composants, puis la relier dans `chartes.json`.
 6. **Icônes** : le sprite de `components.js` (`<use href="#cl-i-…">`), jamais de glyphes
    Unicode.
 7. **Accessibilité non négociable** : § 8.
@@ -55,11 +59,14 @@ d'usage documentés ici.
   version »).
 - Toute modification de composant, token, comportement ou thème se répercute dans
   `design.md` **et** dans les styleguides et layouts concernés, dans le même changement.
-- Les cinq styleguides partagent le même corps : une modification structurelle se fait
-  dans les cinq fichiers.
-- Un nouveau thème ajoute : son fichier CSS, son styleguide `<thème>.html` avec meta de
-  partage statiques, ses routes dans `firebase.json`, sa colonne dans les tableaux de
+- Les six styleguides partagent le même corps : une modification structurelle se fait
+  dans les six fichiers.
+- La barre du haut (styleguides, layouts, `/chartes`) vient de `styleguide/nav.js` : la
+  modifier là, jamais dans les pages.
+- Une nouvelle charte ajoute : son fichier CSS (nom abstrait), son styleguide
+  `<charte>.html` avec meta de partage statiques, ses routes `/<charte>` dans
+  `firebase.json`, son entrée dans `chartes.json`, sa colonne dans les tableaux de
   `design.md` § 2.
 - Vérifier le rendu (desktop et 375px) de chaque styleguide et layout touché avant de
-  livrer : `python3 -m http.server` à la racine, puis `/index.html`,
-  `/layouts/<x>.html?theme=…`.
+  livrer : `npm run dev` à la racine (URL propres de `firebase.json`), puis `/defaut`,
+  `/<charte>#<partie>`, `/layouts/<x>?theme=…`.

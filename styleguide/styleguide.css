@@ -1,17 +1,9 @@
 /* ==========================================================================
    Chrome des pages de styleguide — HORS design system.
    Ne pas réutiliser dans un support : seules les classes .cl-* font foi.
+   La barre du haut (.sg-nav) vit dans nav.css, dessinée par nav.js.
    ========================================================================== */
 body { background: #f6f7f9; }
-.sg-nav {
-  position: sticky; top: 0; z-index: 200;
-  background: #0D1B2E; color: #fff;
-  padding: 1rem 1.5rem;
-  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
-}
-.sg-nav strong { font-family: 'Avenir Heavy','Lexend',sans-serif; letter-spacing: -0.02em; }
-.sg-nav a { color: rgba(255,255,255,.7); text-decoration: none; font-size: .8rem; }
-.sg-nav a:hover { color: #FFD100; }
 .sg-wrap { max-width: 980px; margin: 0 auto; padding: 2.5rem 1.5rem 6rem; }
 .sg-sec { margin-bottom: 3.5rem; }
 .sg-sec > h2 {
@@ -44,15 +36,20 @@ body { background: #f6f7f9; }
 .sg-scale-row { display: flex; align-items: baseline; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid #e9ecf1; }
 .sg-scale-row code { font-size: .72rem; color: #7a8595; width: 170px; flex-shrink: 0; font-family: ui-monospace, monospace; }
 .sg-bar { height: 22px; background: var(--accent); border-radius: 4px; }
-.sg-theme { margin-left: auto; display: flex; gap: .35rem; background: rgba(255,255,255,.08); padding: 3px; border-radius: 50px; }
-.sg-theme__btn {
-  border: none; background: transparent; color: rgba(255,255,255,.65);
-  font: inherit; font-size: .75rem; padding: .3rem .8rem; border-radius: 50px;
-  cursor: pointer; text-decoration: none; display: inline-block;
-}
-.sg-nav .sg-theme__btn--on { background: #fff; color: #0D1B2E; font-weight: 600; }
-@media (max-width: 600px) { .sg-demo { padding: 1.25rem; } .sg-theme { margin-left: 0; flex-wrap: wrap; border-radius: 16px; } }
+@media (max-width: 600px) { .sg-demo { padding: 1.25rem; } }
 .sg-h3 { font-family: 'Avenir Heavy','Lexend',sans-serif; font-size: 1rem; color: #0D1B2E; margin: 1.5rem 0 .75rem; }
+/* Ancres : chaque section et sous-partie s'ouvre par l'URL (#galerie, #page-protegee…),
+   sous la barre de navigation collante. */
+.sg-sec, .sg-sec > h2, .sg-h3 { scroll-margin-top: var(--sg-nav-h, 7rem); }
+.sg-sec > h2:hover .sg-anchor { opacity: 1; }
+.sg-sec > h2:target { outline: 2px solid #A08FF9; outline-offset: 4px; border-radius: 4px; }
+/* Saut direct : un défilement animé sur une page aussi longue se perd
+   quand les images différées décalent le contenu en route. */
+html { scroll-behavior: auto; }
+.sg-anchor { margin-left: .35rem; color: #9aa3af; text-decoration: none; font-weight: 400; opacity: 0; transition: opacity .15s; }
+.sg-h3:hover .sg-anchor, .sg-anchor:focus-visible { opacity: 1; }
+.sg-anchor:hover { color: #0D1B2E; }
+.sg-h3:target { outline: 2px solid #A08FF9; outline-offset: 4px; border-radius: 4px; }
 .sg-layouts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
 .sg-layouts .cl-card { display: flex; flex-direction: column; gap: .6rem; padding: 1.5rem; }
 .sg-layouts .cl-card .cl-banner__title { margin: 0; }

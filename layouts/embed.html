@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="fr" data-theme="surhumains">
+<html lang="fr" data-theme="lagon">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
 <script>
-  // Thème du projet par défaut ; ?theme=clap|conjugarium|surhumains|observatoire|commentsaiton pour comparer.
+  // Charte du layout ; ?theme=defaut|dragee|lagon|agrume|iris (ou une variante) pour comparer.
   (function () {
     var t = (location.search.match(/[?&]theme=([\w-]+)/) || [])[1];
-    if (t === 'clap') document.documentElement.removeAttribute('data-theme');
+    if (t === 'clap' || t === 'defaut') document.documentElement.removeAttribute('data-theme');
     else if (t) document.documentElement.setAttribute('data-theme', t);
   })();
 </script>
@@ -29,10 +29,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Gaegu:wght@700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../tokens.css" />
-<link rel="stylesheet" href="../themes/conjugarium.css" />
-<link rel="stylesheet" href="../themes/surhumains.css" />
-<link rel="stylesheet" href="../themes/observatoire.css" />
-<link rel="stylesheet" href="../themes/commentsaiton.css" />
+<link rel="stylesheet" href="../themes/dragee.css" />
+<link rel="stylesheet" href="../themes/lagon.css" />
+<link rel="stylesheet" href="../themes/agrume.css" />
+<link rel="stylesheet" href="../themes/iris.css" />
 <link rel="stylesheet" href="../components.css" />
 </head>
 <body class="cl-embed-body">

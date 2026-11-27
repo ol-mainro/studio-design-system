@@ -14,6 +14,8 @@
  *   ClapVideo     lecteur vidéo à contrôles intégrés
  *   ClapMenu      menu plein écran
  *   ClapVideoMini mini-fenêtre vidéo qui suit le défilement
+ *   ClapReadMore  texte replié « Lire plus » sous 600px
+ *   ClapCharte    charte d'un projet ou d'un contenu (chartes.json)
  *   (et la règle « un seul son à la fois » entre audio et vidéo)
  *   ClapQR        QR code de partage (rendu, carte PNG, impression…)
  *   Clap.icons    sprite d'icônes SVG (<use href="#cl-i-play">)
@@ -135,6 +137,13 @@
       copy: [S, '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'],
       printer: [S, '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>'],
       music: [S, '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'],
+      youtube: [F, '<path fill-rule="evenodd" d="M2.5 8.2A3.2 3.2 0 0 1 5.5 5c2-.2 4.2-.3 6.5-.3s4.5.1 6.5.3a3.2 3.2 0 0 1 3 3.2c.1 1.2.2 2.5.2 3.8s-.1 2.6-.2 3.8a3.2 3.2 0 0 1-3 3.2c-2 .2-4.2.3-6.5.3s-4.5-.1-6.5-.3a3.2 3.2 0 0 1-3-3.2C2.4 14.6 2.3 13.3 2.3 12s.1-2.6.2-3.8zM10 8.8v6.4l5.5-3.2z"/>'],
+      facebook: [F, '<path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/>'],
+      instagram: [S, '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><line x1="17.2" y1="6.8" x2="17.21" y2="6.8"/>'],
+      spotify: [S, '<path d="M6.5 9.2c3.8-1.1 7.8-.8 11 1"/><path d="M7.2 12.6c3.1-.8 6.2-.5 8.8.9"/><path d="M7.8 15.8c2.4-.6 4.8-.4 6.8.7"/>'],
+      deezer: [F, '<rect x="2" y="16" width="4" height="3" rx=".5"/><rect x="7" y="16" width="4" height="3" rx=".5"/><rect x="12" y="16" width="4" height="3" rx=".5"/><rect x="17" y="16" width="4" height="3" rx=".5"/><rect x="7" y="12" width="4" height="3" rx=".5"/><rect x="12" y="12" width="4" height="3" rx=".5"/><rect x="17" y="12" width="4" height="3" rx=".5"/><rect x="12" y="8" width="4" height="3" rx=".5"/><rect x="17" y="8" width="4" height="3" rx=".5"/><rect x="17" y="4" width="4" height="3" rx=".5"/>'],
+      'apple-music': [F, '<path d="M19 3.2v11.9a3 3 0 1 1-2-2.8V7.8l-7 1.5v7.9a3 3 0 1 1-2-2.8V5.6z"/>'],
+      amazon: [S, '<path d="M9 7.6c.9-.9 2-1.3 3.2-1.3 1.8 0 2.8.9 2.8 2.7V14"/><path d="M15 10c-3.6 0-5.8.8-5.8 2.6 0 1.2.9 1.9 2.1 1.9 1.5 0 2.8-1 3.7-2.6"/><path d="M4.5 17c4.6 2.8 10.5 2.8 15 0"/><path d="M17.3 16.3l2.2.7-.5 2.2"/>'],
       headphones: [S, '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>']
     };
 
@@ -496,6 +505,26 @@
   var Audio = (function () {
     var audio = null, tracks = [], index = -1, seeking = false, lastVolume = 1;
     var opts = { autoAdvance: true };
+    // Reprise de position d'une page à l'autre (data-cl-resume)
+    var RESUME_KEY = 'cl-audio-resume', resumeOn = false, dirty = false, lastSave = 0, pendingSeek = 0;
+
+    function saveResume(force) {
+      var t = current();
+      if (!resumeOn || !dirty || !t || !audio) return;
+      if (!force && Date.now() - lastSave < 2000) return;
+      lastSave = Date.now();
+      try {
+        localStorage.setItem(RESUME_KEY, JSON.stringify({
+          src: t.src, fallback: t.fallback || null, title: t.title || '', subtitle: t.subtitle || '',
+          image: t.image || '', time: pendingSeek || audio.currentTime || 0
+        }));
+      } catch (e) { /* stockage indisponible : pas de reprise */ }
+    }
+    function readResume() {
+      try { return JSON.parse(localStorage.getItem(RESUME_KEY) || 'null'); } catch (e) { return null; }
+    }
+    function clearResume() { try { localStorage.removeItem(RESUME_KEY); } catch (e) { /* rien */ } }
+    function isForeign(t) { return !!(t && t.__resumed); }
 
     function current() { return tracks[index] || null; }
     function isPlaying() { return !!audio && !audio.paused && !audio.ended; }
@@ -524,10 +553,14 @@
       if (typeof i === 'number' && i !== index) { play(i); return; }
       if (isPlaying()) pause(); else play();
     }
-    function next() { if (index < tracks.length - 1) play(index + 1); }
+    function next() {
+      // piste reprise d'une autre page : « suivante » ouvre la liste de cette page
+      if (isForeign(current())) { play(0); return; }
+      if (index < tracks.length - 1 && !isForeign(tracks[index + 1])) play(index + 1);
+    }
     function prev() {
       // au-delà de 3 s, « précédent » revient au début de la piste
-      if (audio.currentTime > 3 || index <= 0) { audio.currentTime = 0; return; }
+      if (audio.currentTime > 3 || index <= 0 || isForeign(current())) { audio.currentTime = 0; return; }
       play(index - 1);
     }
     function mute() {
@@ -555,8 +588,10 @@
       });
       $$('[data-cl-play-all], [data-cl-action="toggle"], .cl-player').forEach(function (el) { setPlaying(el, playing); });
       $$('[data-cl-action="toggle"]').forEach(function (el) { el.setAttribute('aria-label', playing ? 'Pause' : 'Lecture'); });
-      $$('[data-cl-action="prev"]').forEach(function (el) { el.disabled = index <= 0; });
-      $$('[data-cl-action="next"]').forEach(function (el) { el.disabled = index >= tracks.length - 1; });
+      var foreign = isForeign(current());
+      var hasNext = foreign || (index < tracks.length - 1 && !isForeign(tracks[index + 1]));
+      $$('[data-cl-action="prev"]').forEach(function (el) { el.disabled = index <= 0 || foreign; });
+      $$('[data-cl-action="next"]').forEach(function (el) { el.disabled = !hasNext; });
       $$('[data-cl-action="mute"]').forEach(function (el) {
         var muted = audio.volume === 0;
         el.setAttribute('aria-pressed', muted ? 'true' : 'false');
@@ -564,6 +599,10 @@
       });
       var t = current();
       $$('[data-cl-now="title"]').forEach(function (el) { el.textContent = t ? t.title : ''; });
+      $$('[data-cl-now="subtitle"]').forEach(function (el) { el.textContent = t && t.subtitle ? t.subtitle : ''; });
+      $$('[data-cl-now="image"]').forEach(function (el) {
+        if (t && t.image) el.setAttribute('src', t.image); else el.removeAttribute('src');
+      });
       $$('[data-cl-volume]').forEach(function (el) { el.value = audio.volume; fillRange(el); });
     }
 
@@ -591,7 +630,7 @@
       document.addEventListener('click', function (e) {
         var el;
         if ((el = e.target.closest('[data-cl-play]'))) { e.preventDefault(); e.stopPropagation(); toggle(+el.getAttribute('data-cl-play')); return; }
-        if ((el = e.target.closest('[data-cl-play-all]'))) { e.preventDefault(); toggle(); return; }
+        if ((el = e.target.closest('[data-cl-play-all]'))) { e.preventDefault(); if (isForeign(current())) play(0); else toggle(); return; }
         if ((el = e.target.closest('[data-cl-action]'))) {
           var a = el.getAttribute('data-cl-action');
           if (a === 'toggle') toggle(); else if (a === 'next') next(); else if (a === 'prev') prev(); else if (a === 'mute') { mute(); sync(); }
@@ -624,29 +663,55 @@
         if (!el.hasAttribute('tabindex') && !/^(A|BUTTON)$/.test(el.tagName)) el.setAttribute('tabindex', '0');
       });
 
-      audio.addEventListener('play', function () { sync(); emit('cl:play', { index: index, track: current() }); });
-      audio.addEventListener('pause', function () { sync(); emit('cl:pause', { index: index, track: current() }); });
-      audio.addEventListener('timeupdate', syncTime);
+      audio.addEventListener('play', function () { dirty = true; sync(); emit('cl:play', { index: index, track: current() }); });
+      audio.addEventListener('pause', function () { saveResume(true); sync(); emit('cl:pause', { index: index, track: current() }); });
+      audio.addEventListener('timeupdate', function () { syncTime(); saveResume(false); });
+      window.addEventListener('pagehide', function () { saveResume(true); });
       audio.addEventListener('loadedmetadata', syncTime);
       audio.addEventListener('volumechange', function () { $$('[data-cl-volume]').forEach(function (el) { el.value = audio.volume; fillRange(el); }); });
       audio.addEventListener('error', onError);
       audio.addEventListener('ended', function () {
-        if (opts.autoAdvance && index < tracks.length - 1) play(index + 1); else sync();
+        if (opts.autoAdvance && index < tracks.length - 1 && !isForeign(tracks[index + 1])) { play(index + 1); return; }
+        if (resumeOn) { dirty = false; clearResume(); }
+        sync();
       });
     }
 
     function init(options) {
       options = options || {};
       opts.autoAdvance = options.autoAdvance !== false;
-      tracks = options.tracks || readJSON('[data-cl-tracks]') || [];
+      tracks = (options.tracks || readJSON('[data-cl-tracks]') || []).slice();
       if (!tracks.length) return null;
+      resumeOn = options.resume != null ? !!options.resume : !!$('[data-cl-resume]');
+      var start = typeof options.start === 'number' ? options.start : 0;
+      var saved = resumeOn && readResume();
+      if (saved && saved.src) {
+        var found = -1;
+        for (var i = 0; i < tracks.length; i++) if (tracks[i].src === saved.src) { found = i; break; }
+        if (found < 0) {
+          // piste d'une autre page : ajoutée en fin de liste, hors playlist
+          tracks.push({ title: saved.title, subtitle: saved.subtitle, image: saved.image, src: saved.src, fallback: saved.fallback, __resumed: true });
+          found = tracks.length - 1;
+        }
+        start = found;
+        pendingSeek = +saved.time || 0;
+        dirty = true;   // la reprise reste mémorisée même sans nouvelle lecture
+      }
       if (!audio) {
         audio = document.createElement('audio');
         audio.preload = 'metadata';
         document.body.appendChild(audio);
         bind();
       }
-      load(typeof options.start === 'number' ? options.start : 0);
+      load(start);
+      if (pendingSeek > 0) {
+        audio.addEventListener('loadedmetadata', function seekOnce() {
+          audio.removeEventListener('loadedmetadata', seekOnce);
+          audio.currentTime = audio.duration ? Math.min(pendingSeek, audio.duration - 1) : pendingSeek;
+          pendingSeek = 0;
+          syncTime();
+        });
+      }
       syncTime();
       return api;
     }
@@ -1121,7 +1186,7 @@
       menu.removeAttribute('inert');
       menu.classList.add('cl-menu--open');
       button.setAttribute('aria-expanded', 'true');
-      button.setAttribute('data-theme', 'clap');
+      button.setAttribute('data-theme', 'defaut');
       document.body.classList.add('cl-menu-open');
       // le menu vient de redevenir visible : focus à l'image suivante
       setTimeout(function () {
@@ -1203,6 +1268,79 @@
   })();
 
   /* ════════════════════════════════════════════════════════════════════
+     ClapReadMore — texte replié sous 600px.
+       <div data-cl-readmore class="cl-readmore">
+         <div class="cl-readmore__body">…</div>
+         <button type="button" class="cl-readmore__toggle" aria-expanded="false">Lire plus</button>
+       </div>
+     data-label-open / data-label-closed sur le bouton changent les libellés.
+     ════════════════════════════════════════════════════════════════════ */
+
+  var ReadMore = (function () {
+    function toggle(box, open) {
+      var btn = $('.cl-readmore__toggle', box);
+      open = typeof open === 'boolean' ? open : !box.classList.contains('cl-readmore--open');
+      box.classList.toggle('cl-readmore--open', open);
+      if (btn) {
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.textContent = open ? (btn.getAttribute('data-label-open') || 'Lire moins') : (btn.getAttribute('data-label-closed') || 'Lire plus');
+      }
+    }
+    function init() {
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.cl-readmore__toggle');
+        var box = btn && btn.closest('[data-cl-readmore]');
+        if (box) { e.preventDefault(); toggle(box); }
+      });
+    }
+    return { init: init, toggle: function (b, o) { b = resolve(b); if (b) toggle(b, o); } };
+  })();
+
+  /* ════════════════════════════════════════════════════════════════════
+     ClapCharte — quelle charte pour quel projet ou contenu.
+     Lit chartes.json (projets et contenus du flux → nom de charte) :
+       ClapCharte.load('…/chartes.json').then(function (map) {
+         var nom = ClapCharte.resolve({ slug: 'surhumains', projects: [] }, map);
+         ClapCharte.apply(document.documentElement, nom);
+       });
+     Ordre : contenu (slug), puis projet (id), puis charte par défaut.
+     La feuille de la charte doit être chargée (styles.css les charge toutes).
+     ════════════════════════════════════════════════════════════════════ */
+
+  var Charte = (function () {
+    var cache = {};
+    function load(url) {
+      url = url || 'chartes.json';
+      if (!cache[url]) {
+        cache[url] = fetch(url).then(function (r) {
+          if (!r.ok) throw new Error('chartes.json : HTTP ' + r.status);
+          return r.json();
+        });
+      }
+      return cache[url];
+    }
+    function nameOf(entry) { return typeof entry === 'string' ? entry : entry && entry.charte; }
+    /** item : slug (chaîne), contenu du flux ({ slug, projects }) ou projet ({ id }). */
+    function resolveName(item, map) {
+      map = map || {};
+      var def = map.defaut || 'defaut', contenus = map.contenus || {}, projets = map.projets || {};
+      if (!item) return def;
+      if (typeof item === 'string') item = { slug: item };
+      if (item.slug && contenus[item.slug]) return nameOf(contenus[item.slug]);
+      var ids = (item.projects || []).concat(item.project ? [item.project] : [], item.id ? [item.id] : []);
+      for (var i = 0; i < ids.length; i++) if (projets[ids[i]]) return nameOf(projets[ids[i]]);
+      return def;
+    }
+    function apply(el, name) {
+      el = resolve(el) || document.documentElement;
+      if (!name || (name === 'defaut' && el === document.documentElement)) el.removeAttribute('data-theme');
+      else el.setAttribute('data-theme', name);
+      return name || 'defaut';
+    }
+    return { load: load, resolve: resolveName, apply: apply };
+  })();
+
+  /* ════════════════════════════════════════════════════════════════════
      Exports & initialisation
      ════════════════════════════════════════════════════════════════════ */
 
@@ -1217,9 +1355,12 @@
   window.ClapQR = QR;
   window.ClapMenu = Menu;
   window.ClapVideoMini = VideoMini;
+  window.ClapReadMore = ReadMore;
+  window.ClapCharte = Charte;
   window.Clap = {
     lightbox: Lightbox, modal: Modal, toast: Toast, tabs: Tabs, audio: Audio, viewer: Viewer,
     fullscreen: Fullscreen, video: Video, qr: QR, icons: Icons, menu: Menu, videoMini: VideoMini,
+    readMore: ReadMore, charte: Charte,
     util: { formatTime: formatTime, escapeHTML: escapeHTML, richText: richText, readJSON: readJSON }
   };
 
@@ -1234,6 +1375,7 @@
     Video.init();
     Menu.init();
     VideoMini.init();
+    ReadMore.init();
     exclusivePlayback();
     if ($('[data-cl-tracks]')) Audio.init();
     if ($('[data-cl-viewer]') && Audio.tracks.length) Viewer.init();

@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Charte « dragee » (Dragée) — créée pour Bienvenue au Conjugarium
+   Alias historique : data-theme="conjugarium", fichier themes/conjugarium.css.
+   Dérivé de clapeditions.fr/bienvenueauconjugarium-audio.
+   Ne déclare que ses rôles nommés et ses trois triplets RGB : rampe de
+   texte, bordures, voiles, déclinaisons d'accent et ombres sont dérivés
+   dans tokens.css § 2.
+
+   Activation : charger ce fichier après tokens.css, puis
+     <html data-theme="dragee">  (ou sur un sous-arbre)
+
+   Titres en Avenir Heavy, comme lagon, agrume et iris : aucune police
+   propre à la charte.
+   ========================================================================== */
+
+/* ══════════════════════════════════════════════════════════════════════
+   1. PRIMITIVES — palette Conjugarium
+   ══════════════════════════════════════════════════════════════════════ */
+:root {
+  --cjg-navy: #0E172A;
+  --cjg-navy-light: #1B2540;
+  --cjg-pink: #F4B0CF;
+  --cjg-pink-hover: #F8C5DC;
+  --cjg-periwinkle: #C9C8FB;
+  --cjg-lavender: #EFEEFA;
+  --cjg-white: #FFFFFF;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   2. APPLICATION — tokens propres (le reste est dérivé dans tokens.css § 2)
+   ══════════════════════════════════════════════════════════════════════ */
+:root:is([data-theme="dragee"], [data-theme="conjugarium"]),
+:is([data-theme="dragee"], [data-theme="conjugarium"]) {
+  /* ── Triplets RGB pour les dérivations de tokens.css § 2 ── */
+  --_ink-rgb: 14, 23, 42;
+  --_accent-rgb: 244, 176, 207;
+  --_shadow-rgb: 14, 23, 42;
+
+  /* ── Couleur principale ── */
+  --primary: var(--cjg-navy);
+  --primary-hover: #1B2540;
+  --on-primary: var(--cjg-lavender);
+
+  /* ── Surfaces ── */
+  --surface: var(--cjg-lavender);
+  --surface-raised: var(--cjg-white);
+  --surface-sunken: var(--cjg-white);
+  --surface-invert: var(--cjg-navy);
+  --surface-invert-raised: #1B2540;
+  --surface-alt: var(--cjg-periwinkle);      /* seconde bande claire */
+
+  /* ── Accent ── */
+  --accent: var(--cjg-pink);
+  --accent-hover: var(--cjg-pink-hover);
+  --on-accent: var(--cjg-navy);
+  --accent-ink: #A62A60;
+
+  /* ── Typographie : Avenir Heavy pour les deux registres ── */
+  --font-heading: 'Avenir Heavy', 'Lexend', sans-serif;
+  --font-display: 'Avenir Heavy', 'Lexend', sans-serif;
+  --heading-lh: 1.05;
+  --heading-ls: -0.01em;
+
+  /* ── Séparateur ── */
+  --divider-shape: var(--shape-clouds);
+  --divider-ratio: 7.11;   /* 640px pour 90px ; même forme sur mobile et sur carte */
+  --wave-h: 90px;
+  --wave-h-mobile: 60px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   3. AJUSTEMENTS DE THÈME
+   ══════════════════════════════════════════════════════════════════════ */
+/* Rose trop pâle sur la pervenche : le guillemet passe à sa version encre. */
+:is([data-theme="dragee"], [data-theme="conjugarium"]) .cl-section-light--alt .cl-quote--story { --quote-mark: var(--accent-ink); }
+
+/* ══════════════════════════════════════════════════════════════════════
+   4. UTILITAIRE PROPRE AU THÈME
+   ══════════════════════════════════════════════════════════════════════ */
+/* Alias historique de .cl-section-light--alt */
+.cjg-section-periwinkle {
+  background: var(--surface-alt);
+}

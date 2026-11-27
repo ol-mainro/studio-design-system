@@ -4,6 +4,57 @@ Numérotation `majeur.mineur.correctif`. Tant que la version commence par `0.`, 
 changement incompatible (classe, token ou attribut renommé ou supprimé) incrémente le
 mineur ; tout le reste incrémente le correctif.
 
+## 0.2.0
+
+Adaptations 2026-12 : site du studio et chartes abstraites. Voir `design.md` § 9 et § 11.
+
+- **Charte par défaut refaite** d'après les maquettes : noir `#1A1A1B`, violet `#A08FF9`,
+  Lexend partout, titres de section en capitales, séparateur en arches. Une page sans
+  `data-theme` change donc d'aspect.
+- Chartes renommées : `defaut` (alias `clap`), `dragee` (`conjugarium`), `lagon`
+  (`surhumains`), `agrume` (`observatoire`), `iris` (`commentsaiton`). Les anciens noms et
+  fichiers restent des alias ; le rendu des chartes historiques est inchangé (vérifié token
+  par token contre `v1`).
+- Variantes de la charte par défaut : `ocean`, `braise`, `menthe`, `bonbon` (maquette
+  « produit »), `soleil`. Nouveau rôle `--collection` (et `--on-collection*`).
+- `chartes.json` (projet / contenu du flux → charte), page `/chartes` pour l'éditer,
+  `ClapCharte` pour la résoudre.
+- Composants : `.cl-header--site`, `.cl-nav`, `.cl-burger--inline`, `.cl-tile--arch`,
+  `.cl-team`, `.cl-section-collection`, `.cl-product`, `.cl-btn--listen`,
+  `.cl-playlist--simple`, `.cl-readmore`, `.cl-testimonial`, `.cl-platforms`, `.cl-social`,
+  `.cl-more`, `.cl-rule`, `.cl-footer--collection`, `.cl-player--dock`.
+- `ClapAudio` : `subtitle` / `image` des pistes, reprise de position (`data-cl-resume`).
+  `ClapReadMore`. Icônes de marques.
+- Layouts `catalogue.html` et `collection.html`.
+- Styleguides servis au nom de leur charte : `/defaut`, `/bonbon` (nouveau), `/dragee`, `/lagon`, `/agrume`, `/iris`
+  (fichiers renommés) ; les anciennes adresses redirigent en 301. Chaque sous-partie a son
+  ancre (`/lagon#page-protegee`). `npm run dev` : serveur local avec les URL propres.
+
+- Charte `dragee` : Simply Olive (police de démonstration, non licenciée pour le web)
+  retirée ; titres en Avenir Heavy comme lagon, agrume et iris. Fichier
+  `assets/fonts/simply-olive.woff2` supprimé.
+
+- Séparateurs : `--divider-repeat`, `--divider-repeat-mobile` et `--divider-repeat-card`
+  remplacés par `--divider-ratio` (largeur d'un motif ÷ hauteur). La forme garde ses
+  proportions partout ; sur mobile et dans les cartes, certaines chartes changent donc
+  légèrement de densité (agrume et lagon sur mobile surtout).
+- Styleguides : ancres lisibles sur chaque section (`#site-du-studio`, `#bande-inversee`…),
+  en plus des ancres courtes.
+
+- Barre de navigation du design system en composant unique (`styleguide/nav.js`) : sur
+  les styleguides, les layouts et `/chartes` ; compacte sur mobile.
+
+- Entête du site (`.cl-header--site`, menu `#menu-site`) sur tous les layouts, à la place de
+  l'ancien entête (logo rond + tagline) et de la barre `.cl-topbar` de la playlist vidéo ;
+  section « Entête » (`#entete`) dans les styleguides. Logo mobile ramené à la taille de la
+  maquette (`--logo-h-mobile` 4rem).
+
+### Pour un projet qui utilisait le thème par défaut
+
+- Il passe en noir / violet. Pour garder l'ancien rendu navy / jaune, rester en `v0.1.0`.
+- `themes/conjugarium.css` & co. fonctionnent toujours ; préférer les nouveaux noms.
+- Une charte maison qui déclarait `--divider-repeat` doit passer à `--divider-ratio`.
+
 ## 0.1.0
 
 Première version installable en paquet.
