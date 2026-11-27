@@ -58,6 +58,8 @@ d'usage documentés ici.
 - Le dépôt est un paquet versionné (`@clap-studio/design-system`) : un changement livré
   monte la version, complète `CHANGELOG.md` et passe `npm test` (`design.md`, « Publier une
   version »).
+- Le site publié est versionné (`/v0.1`, `/v0.2`…, une étiquette `vX.Y` par version) :
+  publier avec `npm run deploy`, jamais `firebase deploy` à la racine.
 - Toute modification de composant, token, comportement ou thème se répercute dans
   `design.md` **et** dans les styleguides et layouts concernés, dans le même changement.
 - Les six styleguides partagent le même corps : une modification structurelle se fait

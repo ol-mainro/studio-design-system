@@ -1,6 +1,6 @@
 {
   "name": "@clap-studio/design-system",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Tokens, thèmes, composants CSS et comportements du studio Clap !",
   "private": true,
   "license": "UNLICENSED",
@@ -43,6 +43,8 @@
   ],
   "scripts": {
     "test": "node scripts/check-package.mjs",
-    "dev": "node scripts/serve.mjs"
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build-site.mjs",
+    "deploy": "node scripts/build-site.mjs --deploy"
   }
 }

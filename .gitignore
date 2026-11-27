@@ -17,3 +17,6 @@ node_modules/
 
 # Logs
 *.log
+
+# Site versionné construit (npm run build)
+dist/

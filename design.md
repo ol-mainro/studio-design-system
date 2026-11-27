@@ -99,10 +99,34 @@ Les polices suivent : le bundler résout les chemins des `@font-face`, rien à c
 
 1. Monter `version` dans `package.json` et ajouter l'entrée dans `CHANGELOG.md`.
 2. `npm test` (cohérence du paquet).
-3. Sur `main` : commit, `git tag vX.Y.Z`, `git push --follow-tags` (étiquette annotée :
-   `git tag -a`).
+3. Commit, puis étiquette annotée : `git tag -a vX.Y.Z` (paquet) et, pour publier le site,
+   `git tag -a vX.Y` (une par version mineure ; le message de l'étiquette s'affiche sur la
+   page des versions). Pour mettre à jour une version déjà publiée : `git tag -fa vX.Y`.
+4. `git push --follow-tags` (et `git push -f origin vX.Y` pour une étiquette déplacée).
+5. `npm run deploy` : construit le site versionné (`dist/`) et le publie.
+
+### Site versionné
+
+Chaque étiquette `vX.Y` est publiée telle quelle à son adresse :
+<https://clap-design-system.web.app/v0.1>, <https://clap-design-system.web.app/v0.2>… La
+racine <https://clap-design-system.web.app> liste les versions, la plus récente en tête. Les
+anciennes adresses sans numéro (`/defaut`, `/lagon`, `/layouts/…`, `/embed.js`, `/tokens.css`…)
+redirigent vers la dernière version : les liens partagés et les lecteurs intégrés chez des
+tiers continuent de marcher. Dans la barre du design system, le numéro de version ramène à
+la liste.
+
+- `npm run build` : construit `dist/` (une copie `git archive` par étiquette, chemins
+  absolus préfixés, routes de `firebase.json` de chaque version préfixées, page des versions,
+  `dist/firebase.json`). Aperçu : `npm run dev -- --dir dist`.
+- `npm run deploy` : build puis `firebase deploy` de `dist/`. **Ne pas lancer
+  `firebase deploy` à la racine** : il publierait le dépôt sans versions (il est refusé).
+- Le `firebase.json` de la racine décrit les routes **d'une** version (celle du dépôt) ; il
+  sert à `npm run dev` et est repris, préfixé, par chaque version publiée.
 
 ### Le styleguide publié
+
+Les adresses ci-dessous sont celles d'une version : préfixer par `/vX.Y`
+(<https://clap-design-system.web.app/v0.2/defaut>) ; sans préfixe, la dernière version.
 
 Un fichier HTML **par thème** — pas une page qui bascule par script. Les métadonnées de
 partage (titre, description, Open Graph, Twitter Card) doivent être dans le HTML statique :
@@ -127,7 +151,7 @@ les robots qui génèrent les aperçus de lien ne l'exécutent pas.
 | <https://clap-design-system.web.app/layouts/projet> | `layouts/projet.html` | Surhumains |
 | <https://clap-design-system.web.app/layouts/embed> | `layouts/embed.html` | Surhumains |
 
-La racine `/` redirige vers `/defaut`. Les anciennes adresses (`/clap`, `/conjugarium`,
+Dans une version, `/vX.Y` redirige vers son styleguide par défaut (`/v0.2/defaut`) ; la racine du site liste les versions. Les anciennes adresses (`/clap`, `/conjugarium`,
 `/surhumains`, `/observatoire`, `/commentsaiton`) redirigent en 301 vers leur charte. Chaque chemin est servi par un *rewrite* Firebase
 vers son fichier ; la variante à barre oblique finale est redirigée en 301 vers la version
 sans barre, sans quoi les chemins relatifs ne résoudraient plus.

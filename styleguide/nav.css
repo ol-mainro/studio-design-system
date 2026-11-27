@@ -26,6 +26,8 @@
 /* Sur un layout : la barre défile avec la page (le layout a ses propres
    éléments fixes : burger, lecteur, barre collante). */
 .sg-nav--layout { position: relative; }
+.sg-nav .sg-nav__version { padding: .1rem .55rem; border-radius: 50px; background: rgba(255,255,255,.12); color: #fff; font-size: .72rem; font-weight: 600; }
+.sg-nav .sg-nav__version:hover { background: #A08FF9; color: #0D1B2E; }
 .sg-nav__where { color: #A08FF9; font-size: .8rem; font-weight: 600; }
 /* Le burger flottant d'un layout passe sous la barre tant qu'elle est visible. */
 body.sg-has-nav .cl-burger:not(.cl-burger--inline) { top: calc(var(--sg-bar-h, 0px) + 1rem); }

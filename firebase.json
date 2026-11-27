@@ -266,6 +266,9 @@
           }
         ]
       }
+    ],
+    "predeploy": [
+      "node -e \"console.error('Déploiement direct refusé : le site publié est versionné. Lancer npm run deploy (construit dist/ depuis les étiquettes vX.Y).'); process.exit(1)\""
     ]
   }
 }

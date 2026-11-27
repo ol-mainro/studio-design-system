@@ -59,13 +59,17 @@
   }).join('\n    ');
 
   // Nom du layout (jamais un nom de projet) ; charte affichée si elle n'a pas de styleguide.
+  // Site versionné (/v0.2/…) : numéro de version, lien vers la liste des versions.
+  var version = (root.match(/\/(v\d+\.\d+)\/$/) || [])[1];
+  var versionLink = version ? '<a class="sg-nav__version" href="' + esc(root.replace(/v\d+\.\d+\/$/, '')) + '" title="Toutes les versions">' + esc(version) + '</a>\n  ' : '';
+
   var where = page ? '' : '<span class="sg-nav__where">' + (layout ? 'Layout : ' + esc(layout) : esc(html.dataset.navLabel || 'Outil')) +
     (layout && !hasGuide ? ' · charte ' + esc(current) : '') + '</span>';
 
   var nav = document.createElement('nav');
   nav.className = 'sg-nav' + (page ? '' : ' sg-nav--layout');
   nav.setAttribute('aria-label', 'Design system');
-  nav.innerHTML = '<a class="sg-nav__brand" href="' + esc(guide) + '">Clap ! Design System</a>\n  ' + where + '\n  <div class="sg-nav__links">' + sections + '</div>' +
+  nav.innerHTML = '<a class="sg-nav__brand" href="' + esc(guide) + '">Clap ! Design System</a>\n  ' + versionLink + where + '\n  <div class="sg-nav__links">' + sections + '</div>' +
     '\n  <div class="sg-theme" role="group" aria-label="Charte">\n    ' + chartes + '\n  </div>';
   script.parentNode.insertBefore(nav, script);
   document.body.classList.add('sg-has-nav');
