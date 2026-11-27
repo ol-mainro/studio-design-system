@@ -417,7 +417,9 @@ Formes livrées : `--shape-arches` (arches alternées haute / basse, charte par 
 motif = deux arches, SVG de 200 unités), `--shape-drips` (coulures, agrume),
 `--shape-clouds` (nuages, dragee), `--shape-flames` (flammes, lagon), `--shape-blobs`
 (gouttes, iris). Convention : un SVG de 1920 unités de large (sauf les arches), calé sur
-son bord bas, sans couleur propre. **La forme n'est jamais étirée** : la largeur d'*un*
+son bord bas, sans couleur propre, avec une **marge vide au-dessus de son point le plus haut**
+(~2 % de la hauteur : le masque déborde d'1px vers le haut, un sommet collé au bord serait
+aplati). **La forme n'est jamais étirée** : la largeur d'*un*
 motif vaut la hauteur réelle du séparateur × `--divider-ratio` (propre à chaque forme). Un
 séparateur plus bas (mobile `--wave-h-mobile`, tuile 34px, carte 44px) garde donc les mêmes
 proportions, à plus petite échelle ; l'espacement ne dépend pas de la largeur d'écran.
