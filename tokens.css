@@ -64,6 +64,7 @@
   --tile-cap: #FFFFFF;                 /* haut blanc des tuiles en arche */
   --accent-on-invert: var(--accent);   /* accent en texte dans une zone inversée */
   --on-primary-invert: var(--clap-navy);   /* texte d'un bouton plein en zone inversée */
+  --accent-ink-raised: var(--accent-ink);  /* accent en texte sur une carte blanche, même posée dans une zone inversée */
 
   --danger: #D92D20;
   --success: #067647;

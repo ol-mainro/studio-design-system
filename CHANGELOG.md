@@ -4,6 +4,16 @@ Numérotation `majeur.mineur.correctif`. Tant que la version commence par `0.`, 
 changement incompatible (classe, token ou attribut renommé ou supprimé) incrémente le
 mineur ; tout le reste incrémente le correctif.
 
+## 0.2.1
+
+- **Cartes de renvoi** `.cl-more` sorties de la fiche de collection : composant autonome
+  (section `#cartes-de-renvoi` des styleguides, `design.md` § 3). Grille `auto-fill` (1 à n
+  cartes, `--more-min` 300px), fond `--surface-raised` sur la page et blanc (`--tile-cap`) dans une
+  bande inversée ou de collection. Rendu de la fiche de collection inchangé.
+- Libellé des cartes en `--accent-ink-raised` (nouveau rôle du socle : l'encre d'accent des
+  fonds clairs, conservée dans une zone inversée) : lisible aussi sur la bande claire d'iris
+  (1,6:1 → 10,7:1).
+
 ## 0.2.0
 
 Adaptations 2026-12 : site du studio et chartes abstraites. Voir `design.md` § 9 et § 11.

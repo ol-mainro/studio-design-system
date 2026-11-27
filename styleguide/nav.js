@@ -17,7 +17,7 @@
     ['couleurs', 'Couleurs'], ['typo', 'Typo'], ['espacement', 'Espacement'], ['boutons', 'Boutons'],
     ['badges', 'Badges'], ['cartes', 'Cartes'], ['formulaires', 'Formulaires'], ['playlist', 'Playlist'],
     ['player', 'Lecteur'], ['video', 'Vidéo'], ['planches', 'Planches & BD'], ['wave', 'Séparateurs'],
-    ['catalogue', 'Catalogue'], ['entete', 'Entête'], ['site', 'Site studio'], ['pages', 'Pages'], ['invert', 'Inversé'],
+    ['catalogue', 'Catalogue'], ['entete', 'Entête'], ['site', 'Site studio'], ['renvois', 'Renvois'], ['pages', 'Pages'], ['invert', 'Inversé'],
     ['layouts', 'Layouts'], ['themes', 'Thèmes']
   ];
   // Chartes qui ont un styleguide, dans l'ordre du sélecteur.

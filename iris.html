@@ -50,7 +50,7 @@
 <!-- ══════════ TYPOGRAPHIE ══════════ -->
 <section class="sg-sec" id="typo">
   <h2 id="typographie">Typographie <a class="sg-anchor" href="#typographie" aria-label="Lien vers cette section">#</a></h2>
-  <p class="sg-note">Deux familles de titres selon le registre : <code>--font-heading</code> pour les pages publiques destinées aux enfants, <code>--font-display</code> pour les pages pro / à accès protégé. Chez Clap ! Studio, Gaegu et Avenir Heavy ; ici, <strong>Avenir Heavy tient les deux rôles</strong> — le site de référence est sobre et littéraire, pas conté. <strong>Lexend</strong> reste le corps de texte dans tous les thèmes — choisie pour sa lisibilité chez les lecteurs débutants, elle n'est jamais remplacée.</p>
+  <p class="sg-note">Deux familles de titres selon le registre : <code>--font-heading</code> pour les pages publiques destinées aux enfants, <code>--font-display</code> pour les pages pro / à accès protégé. Dans la charte par défaut, Lexend tient tous les rôles ; ici, <strong>Avenir Heavy tient les deux rôles</strong> — le site de référence est sobre et littéraire, pas conté. <strong>Lexend</strong> reste le corps de texte dans tous les thèmes — choisie pour sa lisibilité chez les lecteurs débutants, elle n'est jamais remplacée.</p>
   <div class="sg-demo">
     <h1 class="cl-title-fun">Comment sait-on ?</h1>
     <p class="cl-desc" style="margin-top:.5rem"><span data-font-of=".cl-title-fun">—</span> · <code>--fs-title-fun</code> · <code>.cl-title-fun</code></p>
@@ -814,7 +814,7 @@
 &lt;/a&gt;</div>
 
   <h3 class="sg-h3" id="fiche-de-collection">Fiche de collection <a class="sg-anchor" href="#fiche-de-collection" aria-label="Lien vers cette partie">#</a></h3>
-  <p class="sg-note">Fiche de collection : <code>.cl-section-collection</code> (toute la bande à la couleur de collection, <code>--collection</code>), <code>.cl-product</code> en deux colonnes, réordonnée sous 600px. Bouton d'écoute <code>.cl-btn--listen</code>, playlist <code>.cl-playlist--simple</code>, récit replié <code>.cl-readmore</code>, témoignage <code>.cl-testimonial</code>, plateformes <code>.cl-platforms</code> + <code>.cl-social</code>, autres supports <code>.cl-more</code>, filet <code>.cl-rule</code>.</p>
+  <p class="sg-note">Fiche de collection : <code>.cl-section-collection</code> (toute la bande à la couleur de collection, <code>--collection</code>), <code>.cl-product</code> en deux colonnes, réordonnée sous 600px. Bouton d'écoute <code>.cl-btn--listen</code>, playlist <code>.cl-playlist--simple</code>, récit replié <code>.cl-readmore</code>, témoignage <code>.cl-testimonial</code>, plateformes <code>.cl-platforms</code> + <code>.cl-social</code>, autres supports <code>.cl-more</code> (<a href="#cartes-de-renvoi">cartes de renvoi</a>), filet <code>.cl-rule</code>.</p>
   <div class="sg-demo sg-demo--pad0">
     <div class="cl-section-collection" style="padding:2rem 1.5rem">
       <div class="cl-product">
@@ -862,6 +862,46 @@
       </div>
     </div>
   </div>
+</section>
+
+<!-- ══════════ CARTES DE RENVOI ══════════ -->
+<section class="sg-sec" id="renvois">
+  <h2 id="cartes-de-renvoi">Cartes de renvoi <a class="sg-anchor" href="#cartes-de-renvoi" aria-label="Lien vers cette section">#</a></h2>
+  <p class="sg-note">Renvoyer vers d'autres supports d'une œuvre (karaokés, extras à imprimer, application), une page projet ou un site externe : <code>ul.cl-more</code> &gt; <code>li</code> &gt; <code>a.cl-more__card</code>, avec un visuel <code>.cl-more__img</code> et un libellé <code>.cl-more__label</code>. <code>.cl-more__card--outline</code> (contour + flèche <code>.cl-more__arrow</code>) clôt la liste par un renvoi plus large, souvent externe. Le composant ne dépend d'aucun parent : grille de 1 à n cartes (<code>--more-min</code>, 300px), une colonne sous 600px, fond qui se détache seul de la page, d'une bande inversée ou d'une bande de collection.</p>
+
+  <h3 class="sg-h3" id="renvois-sur-la-page">Sur la page <a class="sg-anchor" href="#renvois-sur-la-page" aria-label="Lien vers cette partie">#</a></h3>
+  <div class="sg-demo">
+    <ul class="cl-more">
+      <li><a class="cl-more__card" href="#renvois"><img class="cl-more__img" src="./assets/conjugarium-cover.jpg" alt="" loading="lazy" /><span class="cl-more__label">Les karaokés endiablés</span></a></li>
+      <li><a class="cl-more__card" href="#renvois"><img class="cl-more__img" src="./assets/planche-bd-1.svg" alt="" loading="lazy" /><span class="cl-more__label">Les extras à imprimer</span></a></li>
+      <li><a class="cl-more__card cl-more__card--outline" href="#renvois"><span class="cl-more__label">Découvre tous les supports de la collection sur clapeditions.fr</span><svg class="cl-ico cl-more__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a></li>
+    </ul>
+  </div>
+
+  <h3 class="sg-h3" id="renvois-en-bande">Dans une bande inversée ou de collection <a class="sg-anchor" href="#renvois-en-bande" aria-label="Lien vers cette partie">#</a></h3>
+  <div class="sg-demo sg-demo--pad0">
+    <div class="cl-section-invert" style="padding:2rem 1.5rem">
+      <ul class="cl-more">
+        <li><a class="cl-more__card" href="#renvois"><img class="cl-more__img" src="./assets/planche-bd-1.svg" alt="" loading="lazy" /><span class="cl-more__label">Les extras à imprimer</span></a></li>
+        <li><a class="cl-more__card cl-more__card--outline" href="#renvois"><span class="cl-more__label">Tous les supports sur clapeditions.fr</span><svg class="cl-ico cl-more__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="cl-section-collection" style="padding:2rem 1.5rem">
+      <ul class="cl-more">
+        <li><a class="cl-more__card" href="#renvois"><img class="cl-more__img" src="./assets/conjugarium-cover.jpg" alt="" loading="lazy" /><span class="cl-more__label">Les karaokés endiablés</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sg-code">&lt;ul class="cl-more"&gt;
+  &lt;li&gt;&lt;a class="cl-more__card" href="…"&gt;
+    &lt;img class="cl-more__img" src="…" alt=""&gt;
+    &lt;span class="cl-more__label"&gt;Les extras à imprimer&lt;/span&gt;
+  &lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a class="cl-more__card cl-more__card--outline" href="https://clapeditions.fr"&gt;
+    &lt;span class="cl-more__label"&gt;Découvre tous les supports…&lt;/span&gt;
+    &lt;svg class="cl-ico cl-more__arrow"&gt;&lt;use href="#cl-i-arrow-right"/&gt;&lt;/svg&gt;
+  &lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</div>
 </section>
 
 <!-- ══════════ LAYOUTS ══════════ -->

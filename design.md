@@ -149,7 +149,7 @@ rien d'autre.
 **Ancres.** Chaque section (`#site-du-studio`, `#bande-inversee`, `#separateurs-de-section`… ;
 les ancres courtes historiques `#site`, `#invert`, `#wave` restent valables) et chaque sous-partie
 (`h3.sg-h3` : `#galerie`, `#selecteur`, `#page-publique`, `#page-protegee`,
-`#fiche-de-collection`…) a un `id` stable, tiré de son titre, écrit en dur dans le HTML :
+`#fiche-de-collection`, `#cartes-de-renvoi`…) a un `id` stable, tiré de son titre, écrit en dur dans le HTML :
 `/lagon#page-protegee` ouvre directement la partie. **L'adresse suit la lecture** : en
 défilant, l'ancre devient la section ou sous-partie sous la barre (sans entrée d'historique),
 et le sélecteur de charte la garde : changer de charte rouvre la page au même endroit.
@@ -251,7 +251,9 @@ Rôles ajoutés pour le site du studio (valeur du socle entre parenthèses) : `-
 `--on-collection-track`, `--tile-ink` texte des tuiles (`--on-collection` ; blanc dans la
 charte par défaut, comme les maquettes), `--tile-cap` haut blanc des tuiles,
 `--title-transform` casse des titres de section (`none` ; capitales dans la charte par
-défaut), `--accent-on-invert` accent en texte dans une zone inversée, `--on-primary-invert`.
+défaut), `--accent-on-invert` accent en texte dans une zone inversée, `--on-primary-invert`,
+`--accent-ink-raised` (accent en texte sur une carte blanche, même posée dans une zone
+inversée : `.cl-more__card`).
 
 Réglages qu'un thème peut surcharger : `--heading-scale` (1, appliqué aux
 petits titres en police de titre), `--divider-ratio` (largeur d'un motif de
@@ -625,6 +627,35 @@ Dans une `.cl-modal__dialog--wide.cl-viewer` : `.cl-viewer__split` = `.cl-viewer
   (`__thumb`, `__body` = `__kind` / `__title` / `__hook` sur 2 lignes, `__go`) ;
   `.cl-ccard--soon` + `__soon`.
 
+### Cartes de renvoi — `.cl-more`
+
+Renvoyer vers d'autres supports d'une œuvre (karaokés, extras à imprimer, application,
+livre), une page projet ou un site externe. Composant autonome : fiche de collection,
+page projet, fin de page de podcast ou de vidéo, bande inversée…
+
+```html
+<ul class="cl-more">
+  <li><a class="cl-more__card" href="…"><img class="cl-more__img" src="…" alt="" />
+    <span class="cl-more__label">Les extras à imprimer</span></a></li>
+  <li><a class="cl-more__card cl-more__card--outline" href="https://clapeditions.fr">
+    <span class="cl-more__label">Découvre tous les supports de la collection</span>
+    <svg class="cl-ico cl-more__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a></li>
+</ul>
+```
+
+- `a.cl-more__card` : visuel `.cl-more__img` (carré, `contain` : pochette, planche,
+  illustration ; facultatif) + libellé `.cl-more__label`. Libellé court et explicite : c'est
+  le nom accessible du lien.
+- `.cl-more__card--outline` : contour et flèche `.cl-more__arrow`, sans visuel. Une seule,
+  en dernier : le renvoi le plus large (souvent clapeditions.fr, `target="_blank"`).
+- Grille `repeat(auto-fill, minmax(--more-min, 1fr))` : 1 à n cartes, 3 par rangée dans
+  `.cl-container--wide`, 2 dans `.cl-container` (`--more-min` 300px, réglable par instance),
+  une colonne sous 600px ; une carte seule garde sa largeur.
+- Fond : `--surface-raised` sur la page ; `--tile-cap` (blanc) dans `.cl-invert`,
+  `.cl-section-invert` et `.cl-section-collection`. Texte en `--accent-ink` (`--surface-invert` sur carte blanche en zone inversée). Une carte peut
+  vivre seule hors de `ul.cl-more`.
+- Ce ne sont pas des boutons d'accent : elles cohabitent avec le `.cl-btn` de la zone.
+
 ### Site du studio — accueil et fiches de collection
 
 D'après les maquettes 2026-12. Voir `layouts/catalogue.html` et `layouts/collection.html`.
@@ -662,8 +693,7 @@ D'après les maquettes 2026-12. Voir `layouts/catalogue.html` et `layouts/collec
 - **Plateformes** `.cl-platforms` (encadré, `.cl-platforms__title`) > `ul.cl-social`
   (`.cl-social--lg`) > `a.cl-social__link[aria-label]` : pastilles rondes `--primary`,
   icônes de marques du sprite. `.cl-social` sert aussi au pied de page.
-- **Autres supports** `ul.cl-more` > `a.cl-more__card` (fond blanc, `.cl-more__img`,
-  `.cl-more__label`) ou `.cl-more__card--outline` (contour, `.cl-more__arrow`).
+- **Autres supports** : « Prolonge l'aventure… » = cartes de renvoi `.cl-more` (ci-dessous).
 - **Lecteur ancré** `.cl-player.cl-player--dock.cl-invert` : barre noire pleine largeur collée
   en bas, progression sur le bord haut (trait de 6px, zone tactile de 32px), `.cl-player__play`
   à gauche, `img.cl-player__thumb[data-cl-now="image"]`, titre et
