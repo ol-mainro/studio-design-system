@@ -1,0 +1,44 @@
+{
+  "name": "@clap-studio/design-system",
+  "version": "0.1.0",
+  "description": "Tokens, thèmes, composants CSS et comportements du studio Clap !",
+  "private": true,
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/ol-mainro/studio-design-system.git"
+  },
+  "style": "./styles.css",
+  "exports": {
+    ".": "./styles.css",
+    "./styles.css": "./styles.css",
+    "./tokens.css": "./tokens.css",
+    "./components.css": "./components.css",
+    "./themes/*": "./themes/*",
+    "./components.js": "./components.js",
+    "./embed.js": "./embed.js",
+    "./assets/*": "./assets/*",
+    "./design.md": "./design.md",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "styles.css",
+    "tokens.css",
+    "components.css",
+    "components.js",
+    "embed.js",
+    "themes/",
+    "assets/fonts/",
+    "assets/clap-logo.png",
+    "design.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "*.css",
+    "./components.js",
+    "./embed.js"
+  ],
+  "scripts": {
+    "test": "node scripts/check-package.mjs"
+  }
+}

@@ -1,0 +1,8 @@
+/* Point d'entrée du paquet : tokens, tous les thèmes, puis les composants.
+   Seul le thème nommé par data-theme s'applique. */
+@import './tokens.css';
+@import './themes/conjugarium.css';
+@import './themes/surhumains.css';
+@import './themes/observatoire.css';
+@import './themes/commentsaiton.css';
+@import './components.css';

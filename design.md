@@ -26,6 +26,8 @@ séparateurs sans qu'aucun composant ne change. Cinq thèmes sont livrés — Cl
 | `components.css` | Composants préfixés `.cl-`, dépend de `tokens.css` |
 | `components.js` | Comportements (audio, vidéo, mini-fenêtre, menu, modale, visionneuse, lightbox, QR, onglets…), zéro dépendance |
 | `layouts/` | Pages complètes prêtes à dupliquer : `podcast.html`, `minisite.html`, `musee.html`, `video.html`, `projet.html`, `embed.html` |
+| `package.json` · `styles.css` · `CHANGELOG.md` | Paquet `@clap-studio/design-system` : version, point d'entrée CSS, journal |
+| `scripts/` | Vérification du paquet (`npm test`) — **hors** design system |
 | `embed.js` | À charger sur le site hôte : ajuste la hauteur du lecteur intégré en iframe |
 | `index.html` | Styleguide, thème Clap ! Studio — sert `/clap` |
 | `conjugarium.html` · `surhumains.html` · `observatoire.html` · `commentsaiton.html` | Styleguide de chaque thème, avec ses propres meta de partage |
@@ -58,10 +60,43 @@ que nomme `data-theme` s'applique.
 **Le plus rapide est de partir d'un layout** (§ 6) : copier la page la plus proche du
 besoin, remplacer le bloc de données JSON et les textes, ajuster les chemins `../`.
 
-Pour un projet Vite/React, copier `tokens.css`, `themes/` et `components.css` dans
-`src/styles/`, les importer dans `main.tsx` dans cet ordre, et déplacer `assets/fonts/` dans
-`public/fonts/` (ajuster les chemins des `@font-face`). `components.js` reste utilisable tel
-quel (il s'accroche au DOM par attributs `data-cl-*`) ou sert de référence de comportement.
+### Dans un projet avec bundler (Vite, React…)
+
+Le système s'installe comme un paquet, **sans copier les fichiers**, à une version fixée par
+une étiquette git :
+
+```sh
+npm install "git+ssh://git@github.com/ol-mainro/studio-design-system.git#v0.1.0"
+```
+
+```ts
+// main.tsx — tout le système (tous les thèmes)
+import '@clap-studio/design-system/styles.css';
+
+// ou à la carte, dans cet ordre : tokens, thèmes, composants
+import '@clap-studio/design-system/tokens.css';
+import '@clap-studio/design-system/themes/conjugarium.css';
+import '@clap-studio/design-system/components.css';
+```
+
+Les polices suivent : le bundler résout les chemins des `@font-face`, rien à copier dans
+`public/`. `design.md` est livré avec le paquet
+(`node_modules/@clap-studio/design-system/design.md`).
+
+- `import '@clap-studio/design-system/components.js'` est facultatif. Il s'initialise au
+  chargement et s'accroche au DOM présent à ce moment : dans une application qui rend ses
+  vues ensuite (React), il sert surtout de référence de comportement.
+- `components.css` commence par une remise à zéro (`margin`, `padding`) hors `@layer` :
+  elle l'emporte sur les utilitaires Tailwind de même propriété.
+- Ne jamais modifier les fichiers installés : un correctif se fait dans ce dépôt, puis une
+  nouvelle version.
+
+### Publier une version
+
+1. Monter `version` dans `package.json` et ajouter l'entrée dans `CHANGELOG.md`.
+2. `npm test` (cohérence du paquet).
+3. Sur `main` : commit, `git tag vX.Y.Z`, `git push --follow-tags` (étiquette annotée :
+   `git tag -a`).
 
 ### Le styleguide publié
 

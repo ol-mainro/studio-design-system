@@ -11,5 +11,9 @@
 # Sources de travail temporaires
 temporary-sources/
 
+# Paquet
+node_modules/
+*.tgz
+
 # Logs
 *.log

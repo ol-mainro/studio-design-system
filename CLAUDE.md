@@ -50,6 +50,9 @@ d'usage documentés ici.
 
 ## Faire évoluer le design system
 
+- Le dépôt est un paquet versionné (`@clap-studio/design-system`) : un changement livré
+  monte la version, complète `CHANGELOG.md` et passe `npm test` (`design.md`, « Publier une
+  version »).
 - Toute modification de composant, token, comportement ou thème se répercute dans
   `design.md` **et** dans les styleguides et layouts concernés, dans le même changement.
 - Les cinq styleguides partagent le même corps : une modification structurelle se fait
