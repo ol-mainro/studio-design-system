@@ -147,6 +147,11 @@
         "source": "/chartes/",
         "destination": "/chartes",
         "type": 301
+      },
+      {
+        "source": "/layouts/video-youtube/",
+        "destination": "/layouts/video-youtube",
+        "type": 301
       }
     ],
     "rewrites": [
@@ -209,6 +214,10 @@
       {
         "source": "/chartes",
         "destination": "/chartes.html"
+      },
+      {
+        "source": "/layouts/video-youtube",
+        "destination": "/layouts/video-youtube.html"
       }
     ],
     "headers": [

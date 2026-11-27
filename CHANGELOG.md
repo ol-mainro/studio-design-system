@@ -4,6 +4,19 @@ Numérotation `majeur.mineur.correctif`. Tant que la version commence par `0.`, 
 changement incompatible (classe, token ou attribut renommé ou supprimé) incrémente le
 mineur ; tout le reste incrémente le correctif.
 
+## 0.2.2
+
+- **Lecteur vidéo et playlist vidéo sur YouTube** : `ClapVideo` pilote une vidéo YouTube par
+  l'API IFrame (`youtube-nocookie.com`) avec les mêmes commandes qu'une vidéo auto-hébergée
+  (lecture, temps, volume, vitesse, plein écran, fin de vidéo → suivante, mini-fenêtre,
+  « un seul son à la fois »). Les deux sources se mélangent dans une même playlist ; repli
+  sur le lecteur YouTube intégré si l'API ne charge pas. Nouvelle API : `.play()`, `.pause()`,
+  `.paused`, `.source`, `.on()`, `ClapVideo.youtubeId()`, `.youtubeThumb()` ; événement
+  `cl:mediaplay`.
+- Layout `layouts/video-youtube.html` : les dix karaokés d'Affabulapolis (playlist YouTube).
+- Boutons du lecteur vidéo agrandis : `--vplayer-big` (96px), `--vplayer-play` (52px), autres
+  boutons à `--icon-btn` (44px).
+
 ## 0.2.1
 
 - **Cartes de renvoi** `.cl-more` sorties de la fiche de collection : composant autonome

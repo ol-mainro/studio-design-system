@@ -29,7 +29,7 @@ relie chaque projet ou contenu du flux à sa charte. Voir § 9.
 | `chartes.json` | Correspondance projet / contenu du flux → charte (§ 9) ; s'édite sur `chartes.html` |
 | `components.css` | Composants préfixés `.cl-`, dépend de `tokens.css` |
 | `components.js` | Comportements (audio, vidéo, mini-fenêtre, menu, modale, visionneuse, lightbox, QR, onglets…), zéro dépendance |
-| `layouts/` | Pages complètes prêtes à dupliquer : `catalogue.html`, `collection.html`, `podcast.html`, `minisite.html`, `musee.html`, `video.html`, `projet.html`, `embed.html` |
+| `layouts/` | Pages complètes prêtes à dupliquer : `catalogue.html`, `collection.html`, `podcast.html`, `minisite.html`, `musee.html`, `video.html`, `video-youtube.html`, `projet.html`, `embed.html` |
 | `package.json` · `styles.css` · `CHANGELOG.md` | Paquet `@clap-studio/design-system` : version, point d'entrée CSS, journal |
 | `scripts/` | Vérification du paquet (`npm test`) — **hors** design system |
 | `embed.js` | À charger sur le site hôte : ajuste la hauteur du lecteur intégré en iframe |
@@ -123,6 +123,7 @@ les robots qui génèrent les aperçus de lien ne l'exécutent pas.
 | <https://clap-design-system.web.app/layouts/minisite> | `layouts/minisite.html` | Surhumains |
 | <https://clap-design-system.web.app/layouts/musee> | `layouts/musee.html` | Conjugarium |
 | <https://clap-design-system.web.app/layouts/video> | `layouts/video.html` | Conjugarium |
+| <https://clap-design-system.web.app/layouts/video-youtube> | `layouts/video-youtube.html` | braise (vidéos YouTube) |
 | <https://clap-design-system.web.app/layouts/projet> | `layouts/projet.html` | Surhumains |
 | <https://clap-design-system.web.app/layouts/embed> | `layouts/embed.html` | Surhumains |
 
@@ -373,7 +374,7 @@ compact est en pill.
 
 `--content-max` 820px (colonne principale) · `--wide-max` 1100px (grilles de chapitres,
 pages vidéo) · `--prose-max` 620px (texte long) · `--card-max` 520px · `--player-max` 760px ·
-`--player-h` 132px, 116 sous 600px (spacer) · `--dock-h` 76px (lecteur ancré) · `--logo-h` /
+`--player-h` 132px, 116 sous 600px (spacer) · `--vplayer-big` / `--vplayer-play` (boutons du lecteur vidéo : 96 / 52px, 72 / 48 sous 600px) · `--dock-h` 76px (lecteur ancré) · `--logo-h` /
 `--logo-h-mobile` (logo de l'entête) · `--tile-max` 20rem (tuile, portrait, carte en colonne
 sous 600px) · `--player-btn` 72/64px · `--player-track`
 14px · `--player-thumb` 34px · `--wave-h` / `--wave-h-mobile` (75/50px, montés par les
@@ -569,7 +570,16 @@ Dans une `.cl-modal__dialog--wide.cl-viewer` : `.cl-viewer__split` = `.cl-viewer
 - `.cl-vplayer` (avec `.cl-video`) : contrôles intégrés — `.cl-vplayer__big` (lecture
   centrale), `.cl-vplayer__bar` (dégradé, `.cl-vplayer__btn`, `.cl-vplayer__time`,
   `.cl-range--media`), `.cl-vplayer__spinner`, `.cl-vplayer__error`. États :
-  `--idle` (barre masquée), `--buffering`, `--error`, `--embed` (YouTube).
+  `--idle` (barre masquée), `--buffering`, `--error`, `--youtube` (source YouTube),
+  `--embed` (repli : lecteur YouTube intégré, ses propres commandes).
+  **Deux sources, mêmes commandes** : vidéo auto-hébergée (fichier) ou vidéo YouTube (lien
+  `youtube.com` / `youtu.be`), pilotée par l'API IFrame de YouTube (domaine
+  `youtube-nocookie.com`, chargée à la première vidéo YouTube). Lecture, temps, volume,
+  vitesse, plein écran, fin de vidéo, mini-fenêtre et « un seul son à la fois » marchent à
+  l'identique ; une même playlist peut mélanger les deux. Avant la première image, la
+  vignette `.cl-vplayer__poster` couvre le lecteur YouTube. **Grandes cibles** : bouton
+  central `--vplayer-big` (96px, 72 sous 600px), lecture / pause de la barre sur l'accent
+  `--vplayer-play` (52px, 48), autres boutons `--icon-btn` (44px).
 - `.cl-vdock[data-cl-vmini]` > `.cl-vmini.cl-invert` > lecteur + `.cl-vmini__bar`
   (`.cl-vmini__title` = `span` + `small`, `.cl-vmini__close[data-cl-vmini-close]`) :
   **mini-fenêtre** qui suit le défilement en bas à droite (au-dessus du lecteur audio),
@@ -723,7 +733,7 @@ pas au chargement.
 | `ClapModal` | `.cl-modal`, `[data-cl-modal-open="#id"]`, `[data-cl-modal-close]` | `open(el)`, `close(el)` ; Échap, focus piégé et rendu ; `cl:modalopen` / `cl:modalclose` |
 | `ClapTabs` | `[data-cl-tabs]` > `[data-cl-tab="#panneau"]` | `select(btn)` ; masque les autres panneaux (`hidden`) |
 | `ClapFullscreen` | `[data-cl-fullscreen]` (`data-label-on/off` facultatifs) | `toggle()` ; `body.cl-kiosk` pendant le plein écran |
-| `ClapVideo` | `[data-cl-vplayer]` contenant `<video>`, `[data-cl-v="play\|mute\|rate\|fullscreen"]`, `[data-cl-v-seek]`, `[data-cl-v-volume]`, `[data-cl-v-time]` | `ClapVideo.get(el).load({src, poster, autoplay})` ; Espace/K, F, M, ← / → ±5 s ; `cl:videoended` ; lien YouTube → iframe |
+| `ClapVideo` | `[data-cl-vplayer]` (avec ou sans `<video>`), `[data-cl-v="play\|mute\|rate\|fullscreen"]`, `[data-cl-v-seek]`, `[data-cl-v-volume]`, `[data-cl-v-time]` | `ClapVideo.get(el)` → `.load({src \| youtube, poster, title, autoplay})`, `.play()`, `.pause()`, `.toggle()`, `.paused`, `.source` (`native` \| `youtube`), `.on(événement, fn)` ; `ClapVideo.youtubeId(url)`, `.youtubeThumb(id)` ; Espace/K, F, M, ← / → ±5 s ; `cl:videoended` ; `cl:mediaplay` (une vidéo YouTube démarre) |
 | `ClapMenu` | `[data-cl-menu-toggle="#id"]` + `.cl-menu` | `open(bouton)`, `close()` ; Échap, focus piégé et rendu ; `cl:menuopen` / `cl:menuclose` |
 | `ClapVideoMini` | `[data-cl-vmini]` autour d'un `ClapVideo`, `[data-cl-vmini-close]` | automatique : flotte quand le lecteur sort de l'écran pendant la lecture |
 | `ClapQR` | — (charger QRious : `cdnjs…/qrious/4.0.2/qrious.min.js`) | `render(el, url)`, `downloadCard({url, title, subtitle, brand})`, `downloadRaw(url)`, `print(o)`, `share(o)`, `copy(url)` — couleurs lues dans les tokens |
@@ -801,7 +811,7 @@ de ressources → contrôles → playlist. La porte d'accès affiche `.cl-card--
 
 ## 6. Layouts
 
-Huit pages complètes dans `layouts/`, chacune issue d'un prototype ou d'une maquette réels et
+Neuf pages complètes dans `layouts/`, chacune issue d'un prototype ou d'une maquette réels et
 réécrite avec les seuls composants du système. Elles chargent `../tokens.css`, les quatre
 chartes de `themes/`, `../components.css` et `../components.js` ; `?theme=<charte>` (nom
 abstrait ou ancien alias ; `defaut` retire l'attribut) les rejoue dans une autre charte. Les médias sont des URLs distantes (Firebase Storage).
@@ -868,7 +878,7 @@ vague → prose → vague → footer. Lecteur flottant avec lien « Voir ». Vis
 
 ### `video.html` — playlist vidéo (thème Conjugarium)
 
-`.cl-topbar` → **catalogue** (`.cl-pagehead`, `.cl-vgallery`) ou **lecteur** (fil
+Entête du site → **catalogue** (`.cl-pagehead`, `.cl-vgallery`) ou **lecteur** (fil
 d'Ariane, `.cl-pagehead`, `.cl-vplayer` dans sa mini-fenêtre `.cl-vdock`, `.cl-track-nav`, `.cl-vswitcher`, `.cl-memo`,
 `.cl-qr`), routés par l'ancre (`#track-N`) → vague → footer. Fin de vidéo → suivante. Le QR
 pointe vers l'ancre de la vidéo.
@@ -882,6 +892,20 @@ pointe vers l'ancre de la vidéo.
 
 > Dans les données de démo, les pistes 4 à 7 réutilisent les vidéos 1 à 3 en attendant
 > les montages définitifs.
+
+### `video-youtube.html` — playlist vidéo YouTube (charte braise)
+
+La même page que `video.html` (même structure, même script), sur les dix karaokés
+d'Affabulapolis publiés sur YouTube (playlist `PLHD_Y3fBZeqE`) : `src` est un lien YouTube,
+`poster` la vignette YouTube (`i.ytimg.com/vi/<id>/maxresdefault.jpg`). Les vidéos YouTube et
+les fichiers se mélangent dans une même liste. Fiche mémo : la table de multiplication.
+
+```json
+[{ "id": "table-1", "title": "Marre des devoirs", "short": "Table de 1", "group": "Table de 1",
+   "duration": "1:39", "src": "https://www.youtube.com/watch?v=mmvLGfkGFF8",
+   "poster": "https://i.ytimg.com/vi/mmvLGfkGFF8/maxresdefault.jpg", "description": "…",
+   "memo": { "rule": "La table de 1", "endings": ["1 × 1 = 1", "…"], "example": "…", "tip": "…" } }]
+```
 
 ### `projet.html` — page projet (thème Surhumains)
 

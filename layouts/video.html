@@ -495,7 +495,7 @@
     var player = ClapVideo.get('[data-cl-vplayer]');
     var current = -1;
     var all = function (k) { return Array.prototype.slice.call(document.querySelectorAll('[data-v="' + k + '"]')); };
-    var set = function (k, text) { all(k).forEach(function (el) { el.textContent = text; }); };
+    var set = function (k, text) { all(k).forEach(function (el) { el.textContent = text == null ? '' : text; }); };
     var shareUrl = function (t) { return location.href.split('#')[0] + '#' + t.id; };
 
     function show(i) {
@@ -534,7 +534,7 @@
       if (i >= 0) { if (i !== current) show(i); return; }
       if (location.hash === '#partage') return;
       current = -1;
-      player.element.pause();
+      player.pause();
       lecteur.hidden = true; catalogue.hidden = false;
       var back2 = document.querySelector('[data-show="player"]'); if (back2) back2.hidden = true;
       document.title = 'Le Karaoké du Conjugarium — Playlist vidéo';

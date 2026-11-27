@@ -301,7 +301,7 @@
 <!-- ══════════ VIDÉO ══════════ -->
 <section class="sg-sec" id="video">
   <h2 id="playlist-video">Playlist vidéo <a class="sg-anchor" href="#playlist-video" aria-label="Lien vers cette section">#</a></h2>
-  <p class="sg-note">Le pendant vidéo de la playlist audio. Trois briques : <code>.cl-vgallery</code> pour choisir une vidéo, <code>.cl-video</code> pour le lecteur 16:9, <code>.cl-vswitcher</code> pour changer d'épisode sans quitter la page. Comme la playlist audio, aucune couleur n'est écrite en dur : le thème seul décide.</p>
+  <p class="sg-note">Le pendant vidéo de la playlist audio. Trois briques : <code>.cl-vgallery</code> pour choisir une vidéo, <code>.cl-video</code> pour le lecteur 16:9, <code>.cl-vswitcher</code> pour changer d'épisode sans quitter la page. Comme la playlist audio, aucune couleur n'est écrite en dur : le thème seul décide. Le lecteur accepte <strong>deux sources</strong> avec les mêmes commandes : un fichier vidéo auto-hébergé ou un lien YouTube (piloté par l’API IFrame de YouTube) — voir le layout « Playlist vidéo YouTube ».</p>
 
   <h3 class="sg-h3" id="galerie">Galerie <a class="sg-anchor" href="#galerie" aria-label="Lien vers cette partie">#</a></h3>
   <p class="sg-note">La vignette est en <code>aspect-ratio:16/9</code>, donc jamais déformée. Au survol, quatre signaux partent ensemble : la carte se soulève, la vignette grandit d'un cheveu, le voile noir s'éclaircit et le bouton play s'inverse. Sous 600px la carte passe en colonne et le CTA se range à droite.</p>
@@ -948,6 +948,12 @@
       <h3 class="cl-banner__title">Playlist vidéo</h3>
       <p class="cl-desc">Catalogue, lecteur à contrôles intégrés, fiche mémo, QR code de partage.</p>
       <a class="cl-btn" href="./layouts/video.html?theme=surhumains">Ouvrir <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a>
+    </div>
+    <div class="cl-card">
+      <span class="cl-meta"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-youtube"/></svg> Vidéo YouTube</span>
+      <h3 class="cl-banner__title">Playlist vidéo YouTube</h3>
+      <p class="cl-desc">La playlist vidéo sur des vidéos YouTube : mêmes commandes, fiche mémo, QR code.</p>
+      <a class="cl-btn" href="./layouts/video-youtube.html">Ouvrir <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a>
     </div>
     <div class="cl-card">
       <span class="cl-meta"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-home"/></svg> Site du studio</span>

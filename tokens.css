@@ -332,6 +332,10 @@
   --player-track: 14px;        /* piste visible */
   --player-thumb: 34px;        /* tête de lecture */
 
+  /* ── Lecteur vidéo : grandes cibles, comme le lecteur audio ── */
+  --vplayer-big: 96px;         /* bouton lecture central */
+  --vplayer-play: 52px;        /* lecture / pause dans la barre */
+
   /* ── Lecteur ancré en bas de page (.cl-player--dock) ── */
   --dock-h: 76px;
 
@@ -344,6 +348,6 @@
 }
 
 @media (max-width: 600px) {
-  :root { --player-h: 116px; --player-btn: 64px; --fs-title-board: 1.6rem; }
+  :root { --player-h: 116px; --player-btn: 64px; --fs-title-board: 1.6rem; --vplayer-big: 72px; --vplayer-play: 48px; }
 }
 

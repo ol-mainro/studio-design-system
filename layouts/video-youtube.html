@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="fr" data-theme="braise">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<script>
+  // Charte du layout ; ?theme=defaut|dragee|lagon|agrume|iris (ou une variante) pour comparer.
+  (function () {
+    var t = (location.search.match(/[?&]theme=([\w-]+)/) || [])[1];
+    if (t === 'clap' || t === 'defaut') document.documentElement.removeAttribute('data-theme');
+    else if (t) document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<title>Affabulapolis, les tables en chanson — Playlist vidéo YouTube</title>
+<meta name="description" content="Layout « playlist vidéo » du design system Clap !, sur des vidéos YouTube : catalogue, lecteur à contrôles intégrés, fiche mémo et QR code de partage." />
+<link rel="canonical" href="https://clap-design-system.web.app/layouts/video-youtube" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Clap ! Studio — Design System" />
+<meta property="og:title" content="Affabulapolis, les tables en chanson — Playlist vidéo YouTube" />
+<meta property="og:description" content="Layout « playlist vidéo » du design system Clap !, sur des vidéos YouTube : catalogue, lecteur à contrôles intégrés, fiche mémo et QR code de partage." />
+<meta property="og:url" content="https://clap-design-system.web.app/layouts/video-youtube" />
+<meta property="og:image" content="https://i.ytimg.com/vi/mmvLGfkGFF8/maxresdefault.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Affabulapolis, les tables en chanson — Playlist vidéo YouTube" />
+<meta name="twitter:description" content="Layout « playlist vidéo » du design system Clap !, sur des vidéos YouTube : catalogue, lecteur à contrôles intégrés, fiche mémo et QR code de partage." />
+<meta name="twitter:image" content="https://i.ytimg.com/vi/mmvLGfkGFF8/maxresdefault.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Gaegu:wght@700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../tokens.css" />
+<link rel="stylesheet" href="../themes/dragee.css" />
+<link rel="stylesheet" href="../themes/lagon.css" />
+<link rel="stylesheet" href="../themes/agrume.css" />
+<link rel="stylesheet" href="../themes/iris.css" />
+<link rel="stylesheet" href="../components.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js" defer></script>
+</head>
+<body>
+<script src="../styleguide/nav.js"></script>
+<div class="cl-page">
+
+  <!-- ═══ Entête du site : logo, navigation ; burger + menu plein écran sous 600px ═══ -->
+  <header class="cl-header cl-header--site">
+    <a class="cl-logo" href="./catalogue"><img src="../assets/clap-logo-studio.png" alt="Clap ! — accueil" width="409" height="126" /></a>
+    <nav class="cl-nav" aria-label="Navigation principale"><ul class="cl-nav__list"><li><a class="cl-nav__link" href="./catalogue#collections">Nos créations audio</a></li><li><a class="cl-nav__link" href="./catalogue#apropos">À propos</a></li><li><a class="cl-nav__link" href="#contact">Contact</a></li></ul></nav>
+    <button type="button" class="cl-burger cl-burger--inline" data-cl-menu-toggle="#menu-site" aria-expanded="false" aria-controls="menu-site" aria-label="Menu"><svg class="cl-ico cl-when-closed" aria-hidden="true"><use href="#cl-i-menu"/></svg><svg class="cl-ico cl-when-open" aria-hidden="true"><use href="#cl-i-close"/></svg></button>
+  </header>
+  <div class="cl-menu cl-invert" id="menu-site" data-theme="defaut" role="dialog" aria-modal="true" aria-label="Menu" inert>
+    <div class="cl-menu__inner">
+      <div class="cl-menu__head"><a class="cl-menu__brand" href="./catalogue">Clap !<small>Créations audio pour les enfants</small></a></div>
+      <nav class="cl-menu__nav" aria-label="Navigation principale"><ul><li><a href="./catalogue#collections">Nos créations audio</a></li><li><a href="./catalogue#apropos">À propos</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+    </div>
+  </div>
+
+  <!-- ═══ Vue 1 : catalogue ═══ -->
+  <main class="cl-section cl-section--end" id="catalogue">
+    <div class="cl-container">
+      <div class="cl-pagehead" style="text-align:center; align-items:center">
+        <span class="cl-meta">Karaoké · vidéos YouTube</span>
+        <h1 class="cl-title-fun">Les tables d’<span class="cl-section-title__accent">Affabulapolis</span></h1>
+        <p class="cl-desc">Dix karaokés pour mémoriser les tables de multiplication en chanson, de 1 à 10.</p>
+        <a class="cl-btn cl-btn--soft" href="https://www.youtube.com/playlist?list=PLHD_Y3fBZeqE" target="_blank" rel="noopener"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-youtube"/></svg> La playlist sur YouTube</a>
+      </div>
+      <div class="cl-vgallery">
+        <a class="cl-vcard" href="#table-1">
+          <div class="cl-vcard__body">
+            <div class="cl-vcard__thumb">
+              <img src="https://i.ytimg.com/vi/mmvLGfkGFF8/maxresdefault.jpg" alt="" loading="lazy" />
+              <div class="cl-vcard__overlay"><span class="cl-vcard__play" aria-hidden="true"></span></div>
+              <span class="cl-vcard__duration">1:39</span>
+            </div>
+            <div class="cl-vcard__info">
+              <span class="cl-vcard__eyebrow">Table de 1</span>
+              <span class="cl-vcard__title">Marre des devoirs</span>
+              <span class="cl-vcard__sub">Karaoké · de 1 × 1 à 1 × 10</span>
+            </div>
+          </div>
+          <span class="cl-vcard__cta">Voir le karaoké <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></span>
+        </a>
+        <a class="cl-vcard" href="#table-2">
+          <div class="cl-vcard__body">
+            <div class="cl-vcard__thumb">
+              <img src="https://i.ytimg.com/vi/Wz9kz8gudTo/maxresdefault.jpg" alt="" loading="lazy" />
+              <div class="cl-vcard__overlay"><span class="cl-vcard__play" aria-hidden="true"></span></div>
+              <span class="cl-vcard__duration">3:05</span>
+            </div>
+            <div class="cl-vcard__info">
+              <span class="cl-vcard__eyebrow">Table de 2</span>
+              <span class="cl-vcard__title">Bienvenue à Affabulapolis</span>
+              <span class="cl-vcard__sub">Karaoké · de 2 × 1 à 2 × 10</span>
+            </div>
+          </div>
+          <span class="cl-vcard__cta">Voir le karaoké <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></span>
+        </a>
+        <a class="cl-vcard" href="#table-3">
+          <div class="cl-vcard__body">
+            <div class="cl-vcard__thumb">
+              <img src="https://i.ytimg.com/vi/Qg-_D6GZnF0/maxresdefault.jpg" alt="" loading="lazy" />
+              <div class="cl-vcard__overlay"><span class="cl-vcard__play" aria-hidden="true"></span></div>
+              <span class="cl-vcard__duration">3:28</span>
+            </div>
+            <div class="cl-vcard__info">
+              <span class="cl-vcard__eyebrow">Table de 3</span>
+              <span class="cl-vcard__title">Le château hanté</span>
+              <span class="cl-vcard__sub">Karaoké · de 3 × 1 à 3 × 10</span>
+            </div>
+          </div>
+          <span class="cl-vcard__cta">Voir le karaoké <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></span>
+        </a>
+        <a class="cl-vcard" href="#table-4">
+          <div class="cl-vcard__body">
+            <div class="cl-vcard__thumb">
+              <img src="https://i.ytimg.com/vi/1yjrGZH5cZg/maxresdefault.jpg" alt="" loading="lazy" />
+              <div class="cl-vcard__overlay"><span class="cl-vcard__play" aria-hidden="true"></span></div>
+              <span class="cl-vcard__duration">2:41</span>
+            </div>
+            <div class="cl-vcard__info">
+              <span class="cl-vcard__eyebrow">Table de 4</span>
+              <span class="cl-vcard__title">Le défi du squelette</span>
+              <span class="cl-vcard__sub">Karaoké · de 4 × 1 à 4 × 10</span>
+            </div>
+          </div>
+          <span class="cl-vcard__cta">Voir le karaoké <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></span>
+        </a>
+        <a class="cl-vcard" href="#table-5">
+          <div class="cl-vcard__body">
+            <div class="cl-vcard__thumb">
+              <img src="https://i.ytimg.com/vi/IBQEc0cKcPo/maxresdefault.jpg" alt="" loading="lazy" />
+              <div class="cl-vcard__overlay"><span class="cl-vcard__play" aria-hidden="true"></span></div>
+              <span class="cl-vcard__duration">2:46</span>
+            </div>
+            <div class="cl-vcard__info">
+              <span class="cl-vcard__eyebrow">Table de 5</span>
+              <span class="cl-vcard__title">La fête enchantée</span>
+              <span class="cl-vcard__sub">Karaoké · de 5 × 1 à 5 × 10</span>
+            </div>
+          </div>
+          <span class="cl-vcard__cta">Voir le karaoké <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></span>
+        </a>
+        <a class="cl-vcard" href="#table-6">
+          <div class="cl-vcard__body">
+            <div class="cl-vcard__thumb">
+              <img src="https://i.ytimg.com/vi/J-Y8PESCdO4/maxresdefault.jpg" alt="" loading="lazy" />
+              <div class="cl-vcard__overlay"><span class="cl-vcard__play" aria-hidden="true"></span></div>
+              <span class="cl-vcard__duration">2:31</span>
+            </div>
+            <div class="cl-vcard__info">
+              <span class="cl-vcard__eyebrow">Table de 6</span>
+              <span class="cl-vcard__title">Le dîner de l&#x27;ogre</span>
+              <span class="cl-vcard__sub">Karaoké · de 6 × 1 à 6 × 10</span>
+            </div>
+          </div>
+          <span class="cl-vcard__cta">Voir le karaoké <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></span>
+        </a>
+        <a class="cl-vcard" href="#table-7">
+          <div class="cl-vcard__body">
+            <div class="cl-vcard__thumb">
+              <img src="https://i.ytimg.com/vi/YtvbRwHzGVk/maxresdefault.jpg" alt="" loading="lazy" />
+              <div class="cl-vcard__overlay"><span class="cl-vcard__play" aria-hidden="true"></span></div>
+              <span class="cl-vcard__duration">2:37</span>
+            </div>
+            <div class="cl-vcard__info">
+              <span class="cl-vcard__eyebrow">Table de 7</span>
+              <span class="cl-vcard__title">La recette de Grabouilla</span>
+              <span class="cl-vcard__sub">Karaoké · de 7 × 1 à 7 × 10</span>
+            </div>
+          </div>
+          <span class="cl-vcard__cta">Voir le karaoké <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></span>
+        </a>
+        <a class="cl-vcard" href="#table-8">
+          <div class="cl-vcard__body">
+            <div class="cl-vcard__thumb">
+              <img src="https://i.ytimg.com/vi/TH5N3EN5BTo/maxresdefault.jpg" alt="" loading="lazy" />
+              <div class="cl-vcard__overlay"><span class="cl-vcard__play" aria-hidden="true"></span></div>
+              <span class="cl-vcard__duration">2:47</span>
+            </div>
+            <div class="cl-vcard__info">
+              <span class="cl-vcard__eyebrow">Table de 8</span>
+              <span class="cl-vcard__title">Les animaux incroyables</span>
+              <span class="cl-vcard__sub">Karaoké · de 8 × 1 à 8 × 10</span>
+            </div>
+          </div>
+          <span class="cl-vcard__cta">Voir le karaoké <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></span>
+        </a>
+        <a class="cl-vcard" href="#table-9">
+          <div class="cl-vcard__body">
+            <div class="cl-vcard__thumb">
+              <img src="https://i.ytimg.com/vi/jRX8YYwNxv0/maxresdefault.jpg" alt="" loading="lazy" />
+              <div class="cl-vcard__overlay"><span class="cl-vcard__play" aria-hidden="true"></span></div>
+              <span class="cl-vcard__duration">2:39</span>
+            </div>
+            <div class="cl-vcard__info">
+              <span class="cl-vcard__eyebrow">Table de 9</span>
+              <span class="cl-vcard__title">Le bal des vampires</span>
+              <span class="cl-vcard__sub">Karaoké · de 9 × 1 à 9 × 10</span>
+            </div>
+          </div>
+          <span class="cl-vcard__cta">Voir le karaoké <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></span>
+        </a>
+        <a class="cl-vcard" href="#table-10">
+          <div class="cl-vcard__body">
+            <div class="cl-vcard__thumb">
+              <img src="https://i.ytimg.com/vi/YVUwP3xLcNQ/maxresdefault.jpg" alt="" loading="lazy" />
+              <div class="cl-vcard__overlay"><span class="cl-vcard__play" aria-hidden="true"></span></div>
+              <span class="cl-vcard__duration">2:53</span>
+            </div>
+            <div class="cl-vcard__info">
+              <span class="cl-vcard__eyebrow">Table de 10</span>
+              <span class="cl-vcard__title">L&#x27;étoile filante</span>
+              <span class="cl-vcard__sub">Karaoké · de 10 × 1 à 10 × 10</span>
+            </div>
+          </div>
+          <span class="cl-vcard__cta">Voir le karaoké <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══ Vue 2 : lecteur ═══ -->
+  <main class="cl-section cl-section--end" id="lecteur" hidden>
+    <div class="cl-container cl-container--wide">
+
+      <nav class="cl-breadcrumb" aria-label="Fil d’Ariane" style="margin-bottom: var(--sp-5)">
+        <a href="#">Toutes les tables</a> <span aria-hidden="true">/</span> <span aria-current="page" data-v="title"></span>
+      </nav>
+
+      <div class="cl-pagehead">
+        <span class="cl-meta">Karaoké interactif · <span data-v="position"></span></span>
+        <div class="cl-pagehead__row">
+          <h1 class="cl-title-fun" data-v="title"></h1>
+          <a class="cl-btn cl-btn--soft" href="#partage" data-scroll><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-qr"/></svg> QR code</a>
+        </div>
+        <p class="cl-pagehead__sub"><span class="cl-chip cl-chip--accent" data-v="group"></span> Karaoké d’Affabulapolis</p>
+      </div>
+
+      <div class="cl-vdock" data-cl-vmini>
+        <div class="cl-vmini cl-invert">
+          <div class="cl-video cl-vplayer" data-cl-vplayer>
+            <div class="cl-video__frame">
+              <video playsinline preload="metadata"></video>
+              <div class="cl-vplayer__spinner" aria-hidden="true"></div>
+              <div class="cl-vplayer__error">Cette vidéo ne peut pas être lue pour le moment.</div>
+              <button type="button" class="cl-vplayer__big" data-cl-v="play" aria-label="Lecture"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-play"/></svg></button>
+              <div class="cl-vplayer__bar">
+                <button type="button" class="cl-vplayer__btn" data-cl-v="play" aria-label="Lecture"><svg class="cl-ico cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg></button>
+                <span class="cl-vplayer__time"><span data-cl-v-time="current">0:00</span> / <span data-cl-v-time="total">--:--</span></span>
+                <input class="cl-range cl-range--media" type="range" min="0" max="100" step="0.1" value="0" data-cl-v-seek aria-label="Progression" />
+                <button type="button" class="cl-vplayer__btn" data-cl-v="mute" aria-label="Couper le son" aria-pressed="false"><svg class="cl-ico cl-when-unpressed" aria-hidden="true"><use href="#cl-i-volume"/></svg><svg class="cl-ico cl-when-pressed" aria-hidden="true"><use href="#cl-i-mute"/></svg></button>
+                <input class="cl-range cl-range--media cl-range--volume" type="range" min="0" max="1" step="0.05" value="1" data-cl-v-volume aria-label="Volume" />
+                <button type="button" class="cl-vplayer__btn" data-cl-v="rate" aria-label="Vitesse de lecture">1×</button>
+                <button type="button" class="cl-vplayer__btn" data-cl-v="fullscreen" aria-label="Plein écran"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-expand"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="cl-vmini__bar">
+            <a class="cl-vmini__title" href="#video" data-scroll-player><span data-v="title"></span><small>Les tables d’Affabulapolis</small></a>
+            <button type="button" class="cl-vmini__close" data-cl-vmini-close aria-label="Fermer la vidéo"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-close"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="cl-track-nav" aria-label="Tables voisines">
+        <a class="cl-track-nav__btn" data-v="prev"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-chevron-left"/></svg><span class="cl-track-nav__label"></span></a>
+        <a class="cl-track-nav__btn cl-track-nav__btn--center" href="#"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-list"/></svg> Liste</a>
+        <a class="cl-track-nav__btn" data-v="next"><span class="cl-track-nav__label"></span><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-chevron-right"/></svg></a>
+      </nav>
+
+      <div class="cl-pagehead__row" style="margin-bottom: var(--sp-4)">
+        <h2 class="cl-section-title" style="margin:0">Changer de table</h2>
+      </div>
+      <div class="cl-vswitcher" style="margin-bottom: var(--sp-10)">
+        <a class="cl-vchip" href="#table-1" data-track="0">
+          <span class="cl-vchip__num">01</span>
+          <span class="cl-vchip__info">
+            <span class="cl-vchip__title">Table de 1</span>
+            <span class="cl-vchip__status" data-status>Marre des devoirs</span>
+          </span>
+        </a>
+        <a class="cl-vchip" href="#table-2" data-track="1">
+          <span class="cl-vchip__num">02</span>
+          <span class="cl-vchip__info">
+            <span class="cl-vchip__title">Table de 2</span>
+            <span class="cl-vchip__status" data-status>Bienvenue à Affabulapolis</span>
+          </span>
+        </a>
+        <a class="cl-vchip" href="#table-3" data-track="2">
+          <span class="cl-vchip__num">03</span>
+          <span class="cl-vchip__info">
+            <span class="cl-vchip__title">Table de 3</span>
+            <span class="cl-vchip__status" data-status>Le château hanté</span>
+          </span>
+        </a>
+        <a class="cl-vchip" href="#table-4" data-track="3">
+          <span class="cl-vchip__num">04</span>
+          <span class="cl-vchip__info">
+            <span class="cl-vchip__title">Table de 4</span>
+            <span class="cl-vchip__status" data-status>Le défi du squelette</span>
+          </span>
+        </a>
+        <a class="cl-vchip" href="#table-5" data-track="4">
+          <span class="cl-vchip__num">05</span>
+          <span class="cl-vchip__info">
+            <span class="cl-vchip__title">Table de 5</span>
+            <span class="cl-vchip__status" data-status>La fête enchantée</span>
+          </span>
+        </a>
+        <a class="cl-vchip" href="#table-6" data-track="5">
+          <span class="cl-vchip__num">06</span>
+          <span class="cl-vchip__info">
+            <span class="cl-vchip__title">Table de 6</span>
+            <span class="cl-vchip__status" data-status>Le dîner de l&#x27;ogre</span>
+          </span>
+        </a>
+        <a class="cl-vchip" href="#table-7" data-track="6">
+          <span class="cl-vchip__num">07</span>
+          <span class="cl-vchip__info">
+            <span class="cl-vchip__title">Table de 7</span>
+            <span class="cl-vchip__status" data-status>La recette de Grabouilla</span>
+          </span>
+        </a>
+        <a class="cl-vchip" href="#table-8" data-track="7">
+          <span class="cl-vchip__num">08</span>
+          <span class="cl-vchip__info">
+            <span class="cl-vchip__title">Table de 8</span>
+            <span class="cl-vchip__status" data-status>Les animaux incroyables</span>
+          </span>
+        </a>
+        <a class="cl-vchip" href="#table-9" data-track="8">
+          <span class="cl-vchip__num">09</span>
+          <span class="cl-vchip__info">
+            <span class="cl-vchip__title">Table de 9</span>
+            <span class="cl-vchip__status" data-status>Le bal des vampires</span>
+          </span>
+        </a>
+        <a class="cl-vchip" href="#table-10" data-track="9">
+          <span class="cl-vchip__num">10</span>
+          <span class="cl-vchip__info">
+            <span class="cl-vchip__title">Table de 10</span>
+            <span class="cl-vchip__status" data-status>L&#x27;étoile filante</span>
+          </span>
+        </a>
+      </div>
+
+      <section class="cl-card cl-memo" style="margin-bottom: var(--sp-10)" aria-labelledby="memo-title">
+        <div class="cl-memo__head">
+          <span class="cl-memo__icon"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-book"/></svg></span>
+          <h2 class="cl-memo__title" id="memo-title">Fiche mémo : <span data-v="memo-rule"></span></h2>
+        </div>
+        <p class="cl-memo__intro" data-v="description"></p>
+        <div class="cl-memo__grid">
+          <div class="cl-memo__box">
+            <h3 class="cl-memo__label"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-check"/></svg> Terminaisons &amp; repères</h3>
+            <ul class="cl-memo__list" data-v="memo-endings"></ul>
+          </div>
+          <div class="cl-memo__box cl-memo__box--accent">
+            <h3 class="cl-memo__label"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-sparkles"/></svg> Exemple</h3>
+            <p class="cl-memo__example" data-v="memo-example"></p>
+            <p class="cl-memo__tip" data-v="memo-tip"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cl-card cl-qr" id="partage" style="margin-bottom: var(--sp-12)" aria-labelledby="qr-title">
+        <div class="cl-qr__code" data-v="qr"></div>
+        <div class="cl-qr__info">
+          <span class="cl-meta">Partager en classe</span>
+          <h2 class="cl-banner__title" id="qr-title">Scannez pour lancer « <span data-v="title"></span> »</h2>
+          <p class="cl-desc">Affichez ou imprimez ce QR code : les élèves ouvrent directement la vidéo sur leur tablette.</p>
+          <div class="cl-qr__url" data-v="url"></div>
+          <div class="cl-qr__actions">
+            <button type="button" class="cl-btn" data-qr="card"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-download"/></svg> Carte à imprimer</button>
+            <button type="button" class="cl-btn cl-btn--soft" data-qr="raw"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-qr"/></svg> QR seul</button>
+            <button type="button" class="cl-btn cl-btn--soft" data-qr="print"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-printer"/></svg> Imprimer</button>
+            <button type="button" class="cl-btn cl-btn--soft" data-qr="share"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-share"/></svg> Partager</button>
+            <button type="button" class="cl-btn cl-btn--soft" data-qr="copy"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-copy"/></svg> Copier le lien</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="cl-wave" style="--wave-from: var(--surface); --wave-to: var(--accent)"></div>
+
+  <footer class="cl-footer">
+    <p class="cl-footer__tagline"><strong>Chante, retiens, multiplie&nbsp;!</strong></p>
+    <p class="cl-footer__legal">Voir ce layout dans le thème : <a class="cl-footer__link" href="./video-youtube?theme=defaut">defaut</a> · <a class="cl-footer__link" href="./video-youtube?theme=dragee">dragee</a> · <a class="cl-footer__link" href="./video-youtube?theme=lagon">lagon</a> · <a class="cl-footer__link" href="./video-youtube?theme=agrume">agrume</a> · <a class="cl-footer__link" href="./video-youtube?theme=iris">iris</a></p>
+    <p class="cl-footer__legal">© Clap ! Éditions — Affabulapolis</p>
+  </footer>
+</div>
+
+<!-- Données : une entrée par vidéo. src = lien YouTube (ou fichier vidéo : les deux sources se mélangent dans une même playlist). id (ancre), title, short, group, duration, poster, description, memo{rule, endings[], example, tip}. -->
+<script type="application/json" id="videos">
+[
+ {
+  "id": "table-1",
+  "title": "Marre des devoirs",
+  "short": "Table de 1",
+  "group": "Table de 1",
+  "duration": "1:39",
+  "src": "https://www.youtube.com/watch?v=mmvLGfkGFF8",
+  "poster": "https://i.ytimg.com/vi/mmvLGfkGFF8/maxresdefault.jpg",
+  "description": "Le karaoké de la table de 1 : chante avec les personnages d’Affabulapolis et retiens les résultats, de 1 × 1 à 1 × 10.",
+  "memo": {
+   "rule": "La table de 1",
+   "endings": [
+    "1 × 1 = 1",
+    "1 × 2 = 2",
+    "1 × 3 = 3",
+    "1 × 4 = 4",
+    "1 × 5 = 5",
+    "1 × 6 = 6",
+    "1 × 7 = 7",
+    "1 × 8 = 8",
+    "1 × 9 = 9",
+    "1 × 10 = 10"
+   ],
+   "example": "1 × 7 = 7 × 1 = 7 : l’ordre des nombres ne change pas le résultat.",
+   "tip": "Pour vérifier : 1 × 10 = 10, il suffit d’ajouter un zéro à 1."
+  }
+ },
+ {
+  "id": "table-2",
+  "title": "Bienvenue à Affabulapolis",
+  "short": "Table de 2",
+  "group": "Table de 2",
+  "duration": "3:05",
+  "src": "https://www.youtube.com/watch?v=Wz9kz8gudTo",
+  "poster": "https://i.ytimg.com/vi/Wz9kz8gudTo/maxresdefault.jpg",
+  "description": "Le karaoké de la table de 2 : chante avec les personnages d’Affabulapolis et retiens les résultats, de 2 × 1 à 2 × 10.",
+  "memo": {
+   "rule": "La table de 2",
+   "endings": [
+    "2 × 1 = 2",
+    "2 × 2 = 4",
+    "2 × 3 = 6",
+    "2 × 4 = 8",
+    "2 × 5 = 10",
+    "2 × 6 = 12",
+    "2 × 7 = 14",
+    "2 × 8 = 16",
+    "2 × 9 = 18",
+    "2 × 10 = 20"
+   ],
+   "example": "2 × 7 = 7 × 2 = 14 : l’ordre des nombres ne change pas le résultat.",
+   "tip": "Pour vérifier : 2 × 10 = 20, il suffit d’ajouter un zéro à 2."
+  }
+ },
+ {
+  "id": "table-3",
+  "title": "Le château hanté",
+  "short": "Table de 3",
+  "group": "Table de 3",
+  "duration": "3:28",
+  "src": "https://www.youtube.com/watch?v=Qg-_D6GZnF0",
+  "poster": "https://i.ytimg.com/vi/Qg-_D6GZnF0/maxresdefault.jpg",
+  "description": "Le karaoké de la table de 3 : chante avec les personnages d’Affabulapolis et retiens les résultats, de 3 × 1 à 3 × 10.",
+  "memo": {
+   "rule": "La table de 3",
+   "endings": [
+    "3 × 1 = 3",
+    "3 × 2 = 6",
+    "3 × 3 = 9",
+    "3 × 4 = 12",
+    "3 × 5 = 15",
+    "3 × 6 = 18",
+    "3 × 7 = 21",
+    "3 × 8 = 24",
+    "3 × 9 = 27",
+    "3 × 10 = 30"
+   ],
+   "example": "3 × 7 = 7 × 3 = 21 : l’ordre des nombres ne change pas le résultat.",
+   "tip": "Pour vérifier : 3 × 10 = 30, il suffit d’ajouter un zéro à 3."
+  }
+ },
+ {
+  "id": "table-4",
+  "title": "Le défi du squelette",
+  "short": "Table de 4",
+  "group": "Table de 4",
+  "duration": "2:41",
+  "src": "https://www.youtube.com/watch?v=1yjrGZH5cZg",
+  "poster": "https://i.ytimg.com/vi/1yjrGZH5cZg/maxresdefault.jpg",
+  "description": "Le karaoké de la table de 4 : chante avec les personnages d’Affabulapolis et retiens les résultats, de 4 × 1 à 4 × 10.",
+  "memo": {
+   "rule": "La table de 4",
+   "endings": [
+    "4 × 1 = 4",
+    "4 × 2 = 8",
+    "4 × 3 = 12",
+    "4 × 4 = 16",
+    "4 × 5 = 20",
+    "4 × 6 = 24",
+    "4 × 7 = 28",
+    "4 × 8 = 32",
+    "4 × 9 = 36",
+    "4 × 10 = 40"
+   ],
+   "example": "4 × 7 = 7 × 4 = 28 : l’ordre des nombres ne change pas le résultat.",
+   "tip": "Pour vérifier : 4 × 10 = 40, il suffit d’ajouter un zéro à 4."
+  }
+ },
+ {
+  "id": "table-5",
+  "title": "La fête enchantée",
+  "short": "Table de 5",
+  "group": "Table de 5",
+  "duration": "2:46",
+  "src": "https://www.youtube.com/watch?v=IBQEc0cKcPo",
+  "poster": "https://i.ytimg.com/vi/IBQEc0cKcPo/maxresdefault.jpg",
+  "description": "Le karaoké de la table de 5 : chante avec les personnages d’Affabulapolis et retiens les résultats, de 5 × 1 à 5 × 10.",
+  "memo": {
+   "rule": "La table de 5",
+   "endings": [
+    "5 × 1 = 5",
+    "5 × 2 = 10",
+    "5 × 3 = 15",
+    "5 × 4 = 20",
+    "5 × 5 = 25",
+    "5 × 6 = 30",
+    "5 × 7 = 35",
+    "5 × 8 = 40",
+    "5 × 9 = 45",
+    "5 × 10 = 50"
+   ],
+   "example": "5 × 7 = 7 × 5 = 35 : l’ordre des nombres ne change pas le résultat.",
+   "tip": "Pour vérifier : 5 × 10 = 50, il suffit d’ajouter un zéro à 5."
+  }
+ },
+ {
+  "id": "table-6",
+  "title": "Le dîner de l'ogre",
+  "short": "Table de 6",
+  "group": "Table de 6",
+  "duration": "2:31",
+  "src": "https://www.youtube.com/watch?v=J-Y8PESCdO4",
+  "poster": "https://i.ytimg.com/vi/J-Y8PESCdO4/maxresdefault.jpg",
+  "description": "Le karaoké de la table de 6 : chante avec les personnages d’Affabulapolis et retiens les résultats, de 6 × 1 à 6 × 10.",
+  "memo": {
+   "rule": "La table de 6",
+   "endings": [
+    "6 × 1 = 6",
+    "6 × 2 = 12",
+    "6 × 3 = 18",
+    "6 × 4 = 24",
+    "6 × 5 = 30",
+    "6 × 6 = 36",
+    "6 × 7 = 42",
+    "6 × 8 = 48",
+    "6 × 9 = 54",
+    "6 × 10 = 60"
+   ],
+   "example": "6 × 7 = 7 × 6 = 42 : l’ordre des nombres ne change pas le résultat.",
+   "tip": "Pour vérifier : 6 × 10 = 60, il suffit d’ajouter un zéro à 6."
+  }
+ },
+ {
+  "id": "table-7",
+  "title": "La recette de Grabouilla",
+  "short": "Table de 7",
+  "group": "Table de 7",
+  "duration": "2:37",
+  "src": "https://www.youtube.com/watch?v=YtvbRwHzGVk",
+  "poster": "https://i.ytimg.com/vi/YtvbRwHzGVk/maxresdefault.jpg",
+  "description": "Le karaoké de la table de 7 : chante avec les personnages d’Affabulapolis et retiens les résultats, de 7 × 1 à 7 × 10.",
+  "memo": {
+   "rule": "La table de 7",
+   "endings": [
+    "7 × 1 = 7",
+    "7 × 2 = 14",
+    "7 × 3 = 21",
+    "7 × 4 = 28",
+    "7 × 5 = 35",
+    "7 × 6 = 42",
+    "7 × 7 = 49",
+    "7 × 8 = 56",
+    "7 × 9 = 63",
+    "7 × 10 = 70"
+   ],
+   "example": "7 × 7 = 7 × 7 = 49 : l’ordre des nombres ne change pas le résultat.",
+   "tip": "Pour vérifier : 7 × 10 = 70, il suffit d’ajouter un zéro à 7."
+  }
+ },
+ {
+  "id": "table-8",
+  "title": "Les animaux incroyables",
+  "short": "Table de 8",
+  "group": "Table de 8",
+  "duration": "2:47",
+  "src": "https://www.youtube.com/watch?v=TH5N3EN5BTo",
+  "poster": "https://i.ytimg.com/vi/TH5N3EN5BTo/maxresdefault.jpg",
+  "description": "Le karaoké de la table de 8 : chante avec les personnages d’Affabulapolis et retiens les résultats, de 8 × 1 à 8 × 10.",
+  "memo": {
+   "rule": "La table de 8",
+   "endings": [
+    "8 × 1 = 8",
+    "8 × 2 = 16",
+    "8 × 3 = 24",
+    "8 × 4 = 32",
+    "8 × 5 = 40",
+    "8 × 6 = 48",
+    "8 × 7 = 56",
+    "8 × 8 = 64",
+    "8 × 9 = 72",
+    "8 × 10 = 80"
+   ],
+   "example": "8 × 7 = 7 × 8 = 56 : l’ordre des nombres ne change pas le résultat.",
+   "tip": "Pour vérifier : 8 × 10 = 80, il suffit d’ajouter un zéro à 8."
+  }
+ },
+ {
+  "id": "table-9",
+  "title": "Le bal des vampires",
+  "short": "Table de 9",
+  "group": "Table de 9",
+  "duration": "2:39",
+  "src": "https://www.youtube.com/watch?v=jRX8YYwNxv0",
+  "poster": "https://i.ytimg.com/vi/jRX8YYwNxv0/maxresdefault.jpg",
+  "description": "Le karaoké de la table de 9 : chante avec les personnages d’Affabulapolis et retiens les résultats, de 9 × 1 à 9 × 10.",
+  "memo": {
+   "rule": "La table de 9",
+   "endings": [
+    "9 × 1 = 9",
+    "9 × 2 = 18",
+    "9 × 3 = 27",
+    "9 × 4 = 36",
+    "9 × 5 = 45",
+    "9 × 6 = 54",
+    "9 × 7 = 63",
+    "9 × 8 = 72",
+    "9 × 9 = 81",
+    "9 × 10 = 90"
+   ],
+   "example": "9 × 7 = 7 × 9 = 63 : l’ordre des nombres ne change pas le résultat.",
+   "tip": "Pour vérifier : 9 × 10 = 90, il suffit d’ajouter un zéro à 9."
+  }
+ },
+ {
+  "id": "table-10",
+  "title": "L'étoile filante",
+  "short": "Table de 10",
+  "group": "Table de 10",
+  "duration": "2:53",
+  "src": "https://www.youtube.com/watch?v=YVUwP3xLcNQ",
+  "poster": "https://i.ytimg.com/vi/YVUwP3xLcNQ/maxresdefault.jpg",
+  "description": "Le karaoké de la table de 10 : chante avec les personnages d’Affabulapolis et retiens les résultats, de 10 × 1 à 10 × 10.",
+  "memo": {
+   "rule": "La table de 10",
+   "endings": [
+    "10 × 1 = 10",
+    "10 × 2 = 20",
+    "10 × 3 = 30",
+    "10 × 4 = 40",
+    "10 × 5 = 50",
+    "10 × 6 = 60",
+    "10 × 7 = 70",
+    "10 × 8 = 80",
+    "10 × 9 = 90",
+    "10 × 10 = 100"
+   ],
+   "example": "10 × 7 = 7 × 10 = 70 : l’ordre des nombres ne change pas le résultat.",
+   "tip": "Pour vérifier : 10 × 10 = 100, il suffit d’ajouter un zéro à 10."
+  }
+ }
+]
+</script>
+
+<script src="../components.js"></script>
+<script>
+  // ── Routage par ancre : # → catalogue, #track-N → lecteur ──
+  (function () {
+    var tracks = Clap.util.readJSON('#videos');
+    var catalogue = document.getElementById('catalogue');
+    var lecteur = document.getElementById('lecteur');
+    var player = ClapVideo.get('[data-cl-vplayer]');
+    var current = -1;
+    var all = function (k) { return Array.prototype.slice.call(document.querySelectorAll('[data-v="' + k + '"]')); };
+    var set = function (k, text) { all(k).forEach(function (el) { el.textContent = text == null ? '' : text; }); };
+    var shareUrl = function (t) { return location.href.split('#')[0] + '#' + t.id; };
+
+    function show(i) {
+      var t = tracks[i];
+      current = i;
+      catalogue.hidden = true; lecteur.hidden = false;
+      var back = document.querySelector('[data-show="player"]'); if (back) back.hidden = false;
+      document.title = t.short + ' : ' + t.title + ' — Les tables d’Affabulapolis';
+
+      set('title', t.title); set('character', t.character); set('group', t.group);
+      set('position', 'Vidéo ' + (i + 1) + ' sur ' + tracks.length);
+      set('description', t.description);
+      set('memo-rule', t.memo.rule); set('memo-example', t.memo.example); set('memo-tip', t.memo.tip);
+      all('memo-endings')[0].innerHTML = t.memo.endings.map(function (e) { return '<li>' + Clap.util.escapeHTML(e) + '</li>'; }).join('');
+      set('url', shareUrl(t));
+      ClapQR.render(document.querySelector('[data-v="qr"]'), shareUrl(t));
+
+      [['prev', tracks[i - 1]], ['next', tracks[i + 1]]].forEach(function (p) {
+        var a = all(p[0])[0];
+        a.hidden = !p[1];
+        if (p[1]) { a.href = '#' + p[1].id; a.querySelector('.cl-track-nav__label').textContent = p[1].title; }
+      });
+      document.querySelectorAll('.cl-vchip').forEach(function (c) {
+        var on = +c.getAttribute('data-track') === i;
+        c.classList.toggle('cl-vchip--active', on);
+        if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+        c.querySelector('[data-status]').textContent = on ? 'En cours de lecture' : tracks[+c.getAttribute('data-track')].title;
+      });
+
+      player.load({ src: t.src, poster: t.poster, title: t.title, autoplay: true });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function route() {
+      var i = tracks.findIndex(function (t) { return '#' + t.id === location.hash; });
+      if (i >= 0) { if (i !== current) show(i); return; }
+      if (location.hash === '#partage') return;
+      current = -1;
+      player.pause();
+      lecteur.hidden = true; catalogue.hidden = false;
+      var back2 = document.querySelector('[data-show="player"]'); if (back2) back2.hidden = true;
+      document.title = 'Affabulapolis, les tables en chanson — Playlist vidéo YouTube';
+    }
+
+    // fin de vidéo → chanson suivante
+    document.addEventListener('cl:videoended', function () { if (tracks[current + 1]) location.hash = tracks[current + 1].id; });
+    // le lien « QR code » défile sans changer de route
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-scroll-player]')) { e.preventDefault(); document.querySelector('.cl-vdock').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      if (e.target.closest('[data-scroll]')) { e.preventDefault(); document.getElementById('partage').scrollIntoView({ behavior: 'smooth' }); }
+      var q = e.target.closest('[data-qr]');
+      if (!q || current < 0) return;
+      var t = tracks[current], o = { url: shareUrl(t), title: t.title, subtitle: t.group + ' · ' + t.title, brand: 'Clap ! Éditions · Affabulapolis', hint: 'Scannez pour lancer le karaoké' };
+      ({ card: function () { ClapQR.downloadCard(o); }, raw: function () { ClapQR.downloadRaw(o.url, 'QR-' + t.id + '.png'); },
+        print: function () { ClapQR.print(o); }, share: function () { ClapQR.share(o); }, copy: function () { ClapQR.copy(o.url); } })[q.getAttribute('data-qr')]();
+    });
+    window.addEventListener('hashchange', route);
+    // QRious est chargé en defer : attendre la fin du chargement pour le premier rendu
+    if (document.readyState === 'complete') route(); else window.addEventListener('load', route);
+  })();
+</script>
+</body>
+</html>

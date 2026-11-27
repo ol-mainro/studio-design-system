@@ -19,7 +19,8 @@ d'usage documentés ici.
 - `design.md` — **à lire avant toute création** : principes, tokens, composants,
   comportements JS, layouts, accessibilité, thèmes. Fait foi en cas de doute.
 - `layouts/` — `catalogue.html`, `collection.html`, `podcast.html`, `minisite.html`,
-  `musee.html`, `video.html`, `projet.html`, `embed.html` : **point de départ** de tout
+  `musee.html`, `video.html` (vidéos auto-hébergées), `video-youtube.html` (vidéos YouTube),
+  `projet.html`, `embed.html` : **point de départ** de tout
   nouveau support.
 - `chartes.json` — quelle charte pour quel projet / contenu du flux (édité via `/chartes`).
 - `tokens.css` (socle, dérivations, charte par défaut et variantes) · `themes/*.css` (une
