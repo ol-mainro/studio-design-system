@@ -35,8 +35,12 @@
    pâle. Le navy n'est pas un fond, c'est une couleur de contenu — texte,
    titres, boutons pleins — et le fond d'UNE bande de rupture par page
    (`.cl-section-invert`), jamais celui de la page entière.
+
+   [data-theme="clap"] réactive la charte du studio sur un sous-arbre
+   (menu, grille d'accueil) d'une page qui porte un autre thème.
    ══════════════════════════════════════════════════════════════════════ */
-:root {
+:root,
+[data-theme="clap"] {
   /* ── Couleur principale ── */
   --primary: var(--clap-navy);          /* titres, texte, boutons pleins */
   --primary-hover: #17293F;
@@ -95,6 +99,11 @@
    ══════════════════════════════════════════════════════════════════════ */
 :root,
 [data-theme] {
+  /* ── Valeurs par défaut qu'un thème peut surcharger ── */
+  --heading-scale: 1;            /* compense une police de titre qui paraît petite */
+  --divider-repeat-card: 260px;  /* largeur d'un motif de vague sur une tuile ou une carte */
+  --on-surface-alt: var(--primary);   /* texte posé sur la seconde bande claire */
+
   /* ── Rampe de texte : quatre paliers, pas davantage ── */
   --text-1: var(--primary);                     /* titres, libellés forts */
   --text-2: rgba(var(--_ink-rgb), 0.78);        /* corps de texte */
@@ -160,7 +169,7 @@
 
   /* sur fond sombre, l'accent redevient lisible en texte tel quel */
   --accent-ink: var(--accent);
-  --accent-soft: rgba(255, 209, 0, 0.12);
+  --accent-soft: rgba(var(--_accent-rgb), 0.16);
 
   --primary: #FFFFFF;
   --on-primary: var(--clap-navy);
@@ -199,6 +208,16 @@
 /* ══════════════════════════════════════════════════════════════════════
    4. TOKENS STRUCTURELS — identiques d'un thème à l'autre
    ══════════════════════════════════════════════════════════════════════ */
+/* Tailles qu'un thème peut surcharger : redéclarées pour [data-theme="clap"]. */
+:root,
+[data-theme="clap"] {
+  --fs-title-fun: clamp(2rem, 5vw, 3.5rem);
+  --fs-title-pro: clamp(1.8rem, 5vw, 2.8rem);
+  --fs-title-section: clamp(1.8rem, 4.5vw, 2.8rem);
+  --wave-h: 75px;
+  --wave-h-mobile: 50px;
+}
+
 :root {
   /* ── Tailles de police ── */
   --fs-2xs: 0.68rem;   /* pastilles sur image, tags */
@@ -209,9 +228,8 @@
   --fs-md: 1rem;
   --fs-lg: 1.2rem;
   --fs-xl: 1.4rem;
-  --fs-title-fun: clamp(2rem, 5vw, 3.5rem);
-  --fs-title-pro: clamp(1.8rem, 5vw, 2.8rem);
-  --fs-title-section: clamp(1.8rem, 4.5vw, 2.8rem);
+  --fs-title-board: 2rem;      /* titres de planche et de visionneuse */
+  --fs-title-card: clamp(1.9rem, 5vw, 2.75rem);   /* grande carte de contenu */
 
   --lh-tight: 1.25;    /* titres de carte */
   --lh-normal: 1.5;
@@ -255,10 +273,17 @@
   --prose-max: 620px;
   --card-max: 520px;
   --player-max: 760px;
-  --player-h: 100px;
-  --wave-h: 75px;
-  --wave-h-mobile: 50px;
+
+  /* ── Lecteur audio : grandes cibles, utilisables par un enfant ── */
+  --player-h: 132px;           /* place réservée en bas de page */
+  --player-btn: 72px;          /* bouton lecture */
+  --player-track: 14px;        /* piste visible */
+  --player-thumb: 34px;        /* tête de lecture */
 
   /* Breakpoint unique : @media (max-width: 600px) */
+}
+
+@media (max-width: 600px) {
+  :root { --player-h: 116px; --player-btn: 64px; --fs-title-board: 1.6rem; }
 }
 

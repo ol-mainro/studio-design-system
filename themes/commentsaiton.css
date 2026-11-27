@@ -56,6 +56,11 @@
   --on-accent: var(--cso-white);
   --accent-ink: var(--cso-violet);
 
+  /* Texte blanc sur accent : les déclinaisons ne dérivent pas de l'encre. */
+  --on-accent-muted: rgba(255, 255, 255, 0.78);
+  --on-accent-faint: rgba(255, 255, 255, 0.66);
+  --on-accent-track: rgba(255, 255, 255, 0.3);
+
   /* ── Typographie : Avenir Heavy pour les deux registres ── */
   --font-heading: 'Avenir Heavy', 'Lexend', sans-serif;
   --font-display: 'Avenir Heavy', 'Lexend', sans-serif;
@@ -66,6 +71,7 @@
   --divider-shape: var(--shape-blobs);
   --divider-repeat: 1472px;
   --divider-repeat-mobile: 883px;
+  --divider-repeat-card: 530px;
   --wave-h: 100px;
   --wave-h-mobile: 60px;
 }

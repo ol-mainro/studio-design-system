@@ -54,7 +54,7 @@
   <main class="cl-section cl-section--end" id="catalogue">
     <div class="cl-container">
       <div class="cl-pagehead" style="text-align:center; align-items:center">
-        <span class="cl-meta">Karaoké · 7 chansons</span>
+        <span class="cl-meta">Karaoké</span>
         <h1 class="cl-title-fun">Le Karaoké du <span class="cl-section-title__accent">Conjugarium</span></h1>
         <p class="cl-desc">Chantez avec les personnages pour mémoriser les terminaisons, un temps après l’autre.</p>
       </div>
@@ -63,7 +63,7 @@
           <div class="cl-vcard__body">
             <div class="cl-vcard__thumb">
               <img src="https://storage.googleapis.com/clap-videos-media/thumbnails/3eb0d386-16-9.jpg" alt="" loading="lazy" />
-              <div class="cl-vcard__overlay"><span class="cl-vcard__play">▶</span></div>
+              <div class="cl-vcard__overlay"><span class="cl-vcard__play" aria-hidden="true"></span></div>
               <span class="cl-vcard__duration">3:45</span>
             </div>
             <div class="cl-vcard__info">
@@ -78,7 +78,7 @@
           <div class="cl-vcard__body">
             <div class="cl-vcard__thumb">
               <img src="https://storage.googleapis.com/clap-videos-media/thumbnails/2-les-verbes-en-dre.jpg" alt="" loading="lazy" />
-              <div class="cl-vcard__overlay"><span class="cl-vcard__play">▶</span></div>
+              <div class="cl-vcard__overlay"><span class="cl-vcard__play" aria-hidden="true"></span></div>
               <span class="cl-vcard__duration">3:20</span>
             </div>
             <div class="cl-vcard__info">
@@ -93,7 +93,7 @@
           <div class="cl-vcard__body">
             <div class="cl-vcard__thumb">
               <img src="https://storage.googleapis.com/clap-videos-media/thumbnails/3-les-verbes-en-ir-oir-re-indre-et-soudre.jpg" alt="" loading="lazy" />
-              <div class="cl-vcard__overlay"><span class="cl-vcard__play">▶</span></div>
+              <div class="cl-vcard__overlay"><span class="cl-vcard__play" aria-hidden="true"></span></div>
               <span class="cl-vcard__duration">4:05</span>
             </div>
             <div class="cl-vcard__info">
@@ -108,7 +108,7 @@
           <div class="cl-vcard__body">
             <div class="cl-vcard__thumb">
               <img src="https://storage.googleapis.com/clap-videos-media/thumbnails/3eb0d386-16-9.jpg" alt="" loading="lazy" />
-              <div class="cl-vcard__overlay"><span class="cl-vcard__play">▶</span></div>
+              <div class="cl-vcard__overlay"><span class="cl-vcard__play" aria-hidden="true"></span></div>
               <span class="cl-vcard__duration">3:15</span>
             </div>
             <div class="cl-vcard__info">
@@ -123,7 +123,7 @@
           <div class="cl-vcard__body">
             <div class="cl-vcard__thumb">
               <img src="https://storage.googleapis.com/clap-videos-media/thumbnails/2-les-verbes-en-dre.jpg" alt="" loading="lazy" />
-              <div class="cl-vcard__overlay"><span class="cl-vcard__play">▶</span></div>
+              <div class="cl-vcard__overlay"><span class="cl-vcard__play" aria-hidden="true"></span></div>
               <span class="cl-vcard__duration">3:30</span>
             </div>
             <div class="cl-vcard__info">
@@ -138,7 +138,7 @@
           <div class="cl-vcard__body">
             <div class="cl-vcard__thumb">
               <img src="https://storage.googleapis.com/clap-videos-media/thumbnails/3-les-verbes-en-ir-oir-re-indre-et-soudre.jpg" alt="" loading="lazy" />
-              <div class="cl-vcard__overlay"><span class="cl-vcard__play">▶</span></div>
+              <div class="cl-vcard__overlay"><span class="cl-vcard__play" aria-hidden="true"></span></div>
               <span class="cl-vcard__duration">3:50</span>
             </div>
             <div class="cl-vcard__info">
@@ -153,7 +153,7 @@
           <div class="cl-vcard__body">
             <div class="cl-vcard__thumb">
               <img src="https://storage.googleapis.com/clap-videos-media/thumbnails/3eb0d386-16-9.jpg" alt="" loading="lazy" />
-              <div class="cl-vcard__overlay"><span class="cl-vcard__play">▶</span></div>
+              <div class="cl-vcard__overlay"><span class="cl-vcard__play" aria-hidden="true"></span></div>
               <span class="cl-vcard__duration">2:55</span>
             </div>
             <div class="cl-vcard__info">
@@ -185,20 +185,28 @@
         <p class="cl-pagehead__sub">Avec <strong data-v="character"></strong> <span class="cl-chip cl-chip--accent" data-v="group"></span></p>
       </div>
 
-      <div class="cl-video cl-vplayer" data-cl-vplayer>
-        <div class="cl-video__frame">
-          <video playsinline preload="metadata"></video>
-          <div class="cl-vplayer__spinner" aria-hidden="true"></div>
-          <div class="cl-vplayer__error">Cette vidéo ne peut pas être lue pour le moment.</div>
-          <button type="button" class="cl-vplayer__big" data-cl-v="play" aria-label="Lecture"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-play"/></svg></button>
-          <div class="cl-vplayer__bar">
-            <button type="button" class="cl-vplayer__btn" data-cl-v="play" aria-label="Lecture"><svg class="cl-ico cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg></button>
-            <span class="cl-vplayer__time"><span data-cl-v-time="current">0:00</span> / <span data-cl-v-time="total">--:--</span></span>
-            <input class="cl-range cl-range--media" type="range" min="0" max="100" step="0.1" value="0" data-cl-v-seek aria-label="Progression" />
-            <button type="button" class="cl-vplayer__btn" data-cl-v="mute" aria-label="Couper le son" aria-pressed="false"><svg class="cl-ico cl-when-unpressed" aria-hidden="true"><use href="#cl-i-volume"/></svg><svg class="cl-ico cl-when-pressed" aria-hidden="true"><use href="#cl-i-mute"/></svg></button>
-            <input class="cl-range cl-range--media cl-range--volume" type="range" min="0" max="1" step="0.05" value="1" data-cl-v-volume aria-label="Volume" />
-            <button type="button" class="cl-vplayer__btn" data-cl-v="rate" aria-label="Vitesse de lecture">1×</button>
-            <button type="button" class="cl-vplayer__btn" data-cl-v="fullscreen" aria-label="Plein écran"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-expand"/></svg></button>
+      <div class="cl-vdock" data-cl-vmini>
+        <div class="cl-vmini cl-invert">
+          <div class="cl-video cl-vplayer" data-cl-vplayer>
+            <div class="cl-video__frame">
+              <video playsinline preload="metadata"></video>
+              <div class="cl-vplayer__spinner" aria-hidden="true"></div>
+              <div class="cl-vplayer__error">Cette vidéo ne peut pas être lue pour le moment.</div>
+              <button type="button" class="cl-vplayer__big" data-cl-v="play" aria-label="Lecture"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-play"/></svg></button>
+              <div class="cl-vplayer__bar">
+                <button type="button" class="cl-vplayer__btn" data-cl-v="play" aria-label="Lecture"><svg class="cl-ico cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg></button>
+                <span class="cl-vplayer__time"><span data-cl-v-time="current">0:00</span> / <span data-cl-v-time="total">--:--</span></span>
+                <input class="cl-range cl-range--media" type="range" min="0" max="100" step="0.1" value="0" data-cl-v-seek aria-label="Progression" />
+                <button type="button" class="cl-vplayer__btn" data-cl-v="mute" aria-label="Couper le son" aria-pressed="false"><svg class="cl-ico cl-when-unpressed" aria-hidden="true"><use href="#cl-i-volume"/></svg><svg class="cl-ico cl-when-pressed" aria-hidden="true"><use href="#cl-i-mute"/></svg></button>
+                <input class="cl-range cl-range--media cl-range--volume" type="range" min="0" max="1" step="0.05" value="1" data-cl-v-volume aria-label="Volume" />
+                <button type="button" class="cl-vplayer__btn" data-cl-v="rate" aria-label="Vitesse de lecture">1×</button>
+                <button type="button" class="cl-vplayer__btn" data-cl-v="fullscreen" aria-label="Plein écran"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-expand"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="cl-vmini__bar">
+            <a class="cl-vmini__title" href="#video" data-scroll-player><span data-v="title"></span><small>Le Karaoké du Conjugarium</small></a>
+            <button type="button" class="cl-vmini__close" data-cl-vmini-close aria-label="Fermer la vidéo"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-close"/></svg></button>
           </div>
         </div>
       </div>
@@ -211,7 +219,6 @@
 
       <div class="cl-pagehead__row" style="margin-bottom: var(--sp-4)">
         <h2 class="cl-section-title" style="margin:0">Changer de chanson</h2>
-        <span class="cl-desc"><strong>7</strong> vidéos disponibles</span>
       </div>
       <div class="cl-vswitcher" style="margin-bottom: var(--sp-10)">
         <a class="cl-vchip" href="#track-1" data-track="0">
@@ -534,6 +541,7 @@
     document.addEventListener('cl:videoended', function () { if (tracks[current + 1]) location.hash = tracks[current + 1].id; });
     // le lien « QR code » défile sans changer de route
     document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-scroll-player]')) { e.preventDefault(); document.querySelector('.cl-vdock').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       if (e.target.closest('[data-scroll]')) { e.preventDefault(); document.getElementById('partage').scrollIntoView({ behavior: 'smooth' }); }
       var q = e.target.closest('[data-qr]');
       if (!q || current < 0) return;

@@ -27,6 +27,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Gaegu:wght@700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="./tokens.css" />
+<link rel="stylesheet" href="./themes/surhumains.css" />
+<link rel="stylesheet" href="./themes/observatoire.css" />
+<link rel="stylesheet" href="./themes/commentsaiton.css" />
+<link rel="stylesheet" href="./themes/conjugarium.css" />
 <link rel="stylesheet" href="./components.css" />
 <link rel="stylesheet" href="./styleguide/styleguide.css" />
 </head>
@@ -46,7 +50,8 @@
   <a href="#video">Vidéo</a>
   <a href="#planches">Planches & BD</a>
   <a href="#wave">Séparateurs</a>
-  <a href="#pages">Pages</a>
+  <a href="#catalogue">Catalogue</a>
+<a href="#pages">Pages</a>
   <a href="#invert">Inversé</a>
   <a href="#layouts">Layouts</a>
   <a href="#themes">Thèmes</a>
@@ -328,7 +333,7 @@
       <a class="cl-vcard" href="#video">
         <div class="cl-vcard__body">
           <div class="cl-vcard__thumb" style="background:linear-gradient(135deg,var(--accent),var(--surface-invert))">
-            <div class="cl-vcard__overlay"><span class="cl-vcard__play">&#9654;</span></div>
+            <div class="cl-vcard__overlay"><span class="cl-vcard__play" aria-hidden="true"></span></div>
             <span class="cl-vcard__duration">3:20</span>
           </div>
           <div class="cl-vcard__info">
@@ -342,7 +347,7 @@
       <a class="cl-vcard" href="#video">
         <div class="cl-vcard__body">
           <div class="cl-vcard__thumb" style="background:linear-gradient(135deg,var(--surface-invert),var(--accent))">
-            <div class="cl-vcard__overlay"><span class="cl-vcard__play">&#9654;</span></div>
+            <div class="cl-vcard__overlay"><span class="cl-vcard__play" aria-hidden="true"></span></div>
             <span class="cl-vcard__duration">2:45</span>
           </div>
           <div class="cl-vcard__info">
@@ -356,7 +361,7 @@
       <a class="cl-vcard" href="#video">
         <div class="cl-vcard__body">
           <div class="cl-vcard__thumb" style="background:linear-gradient(160deg,var(--accent),var(--primary))">
-            <div class="cl-vcard__overlay"><span class="cl-vcard__play">&#9654;</span></div>
+            <div class="cl-vcard__overlay"><span class="cl-vcard__play" aria-hidden="true"></span></div>
             <span class="cl-vcard__duration">2:15</span>
           </div>
           <div class="cl-vcard__info">
@@ -416,7 +421,7 @@
   &lt;div class="cl-vcard__body"&gt;
     &lt;div class="cl-vcard__thumb"&gt;
       &lt;img src="…" alt="" /&gt;
-      &lt;div class="cl-vcard__overlay"&gt;&lt;span class="cl-vcard__play"&gt;…&lt;/span&gt;&lt;/div&gt;
+      &lt;div class="cl-vcard__overlay"&gt;&lt;span class="cl-vcard__play" aria-hidden="true"&gt;&lt;/span&gt;&lt;/div&gt;
       &lt;span class="cl-vcard__duration"&gt;3:20&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class="cl-vcard__info"&gt;
@@ -616,6 +621,111 @@
 </section>
 
 <!-- ══════════ PAGES ══════════ -->
+<section class="sg-sec" id="catalogue">
+  <h2>Catalogue &amp; pages projet</h2>
+  <p class="sg-note">Tuiles de collection <code>.cl-tile</code>, chacune dans sa charte via <code>data-theme</code>. Le menu plein écran <code>.cl-menu</code> les reprend (voir le layout « page projet »).</p>
+  <div class="sg-demo sg-demo--light">
+    <div class="cl-tile-grid">
+        <a class="cl-tile cl-tile--current" data-theme="surhumains" href="#" aria-current="page">
+          <div class="cl-tile__art">
+            <img class="cl-tile__img" src="./assets/surhumains-cover.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="cl-wave cl-tile__wave" aria-hidden="true"></div>
+          <div class="cl-tile__body">
+            <span class="cl-tile__meta">Conte musical</span>
+            <span class="cl-tile__title">Surhumains</span>
+            <span class="cl-tile__topic">Énergie &amp; climat</span>
+            <svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg>
+          </div>
+        </a>
+        <a class="cl-tile" data-theme="conjugarium" href="#">
+          <div class="cl-tile__art">
+            <img class="cl-tile__img" src="./assets/conjugarium-cover.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="cl-wave cl-tile__wave" aria-hidden="true"></div>
+          <div class="cl-tile__body">
+            <span class="cl-tile__meta">Conte musical</span>
+            <span class="cl-tile__title">Conjugarium</span>
+            <span class="cl-tile__topic">Conjugaison</span>
+            <svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg>
+          </div>
+        </a>
+        <a class="cl-tile" data-theme="commentsaiton" href="#">
+          <div class="cl-tile__art">
+            <img class="cl-tile__img" src="./assets/commentsaiton-cover.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="cl-wave cl-tile__wave" aria-hidden="true"></div>
+          <div class="cl-tile__body">
+            <span class="cl-tile__meta">Podcast</span>
+            <span class="cl-tile__title">Comment sait-on&nbsp;?</span>
+            <span class="cl-tile__topic">Sciences &amp; philosophie</span>
+            <svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg>
+          </div>
+        </a>
+    </div>
+  </div>
+  <p class="sg-note">Hero scène <code>.cl-hero--stage</code> avec halo et accroche, précédé de la pastille de retour <code>.cl-backlink</code>.</p>
+  <div class="sg-demo">
+    <div class="cl-section-invert">
+      <nav class="cl-backlink" aria-label="Projet"><a class="cl-backlink__pill" href="#catalogue"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-left"/></svg> Tous les contenus Surhumains</a></nav>
+      <div class="cl-hero cl-hero--stage" style="margin:0">
+        <div class="cl-hero__stage" style="max-width:260px">
+          <img class="cl-hero__halo" src="./assets/surhumains-cover.jpg" alt="" aria-hidden="true" />
+          <img class="cl-hero__cover" src="./assets/surhumains-cover.jpg" alt="" />
+        </div>
+        <div class="cl-hero__info">
+          <span class="cl-badge">Conte musical</span>
+          <h3 class="cl-title-pro">Titre de l'œuvre</h3>
+          <p class="cl-hero__headline">Une accroche courte, sous le titre.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="sg-note">Grandes cartes <code>.cl-pcard</code>, variante compacte <code>.cl-ccard</code> et état vide <code>.cl-empty</code>.</p>
+  <div class="sg-demo">
+    <div class="cl-section-invert">
+      <ol class="cl-pcard-list">
+          <li><a class="cl-pcard" href="#">
+            <span class="cl-wave cl-pcard__wave" aria-hidden="true"></span>
+            <span class="cl-pcard__body">
+              <span class="cl-pcard__meta"><span class="cl-pcard__num">01</span> Conte musical</span>
+              <span class="cl-pcard__title">Un titre de contenu</span>
+              <span class="cl-pcard__hook">Une accroche en une phrase.</span>
+              <span class="cl-pcard__cta">Écouter <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></span>
+            </span>
+          </a></li>
+          <li><a class="cl-pcard" href="#">
+            <span class="cl-wave cl-pcard__wave" aria-hidden="true"></span>
+            <span class="cl-pcard__body">
+              <span class="cl-pcard__meta"><span class="cl-pcard__num">02</span> Karaoké</span>
+              <span class="cl-pcard__title">Un second contenu</span>
+              <span class="cl-pcard__hook">La carte paire prend la seconde bande claire.</span>
+              <span class="cl-pcard__cta">Regarder <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></span>
+            </span>
+          </a></li>
+      </ol>
+      <ol class="cl-pcard-list cl-pcard-list--compact" style="margin-top:var(--sp-8)">
+        <li><a class="cl-ccard" href="#catalogue"><span class="cl-ccard__thumb"><img src="./assets/surhumains-cover.jpg" alt="" /></span><span class="cl-ccard__body"><span class="cl-ccard__kind">Podcast</span><span class="cl-ccard__title">Carte compacte</span><span class="cl-ccard__hook">Vignette, type, titre, accroche sur deux lignes.</span></span><svg class="cl-ico cl-ccard__go" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a></li>
+        <li><div class="cl-ccard cl-ccard--soon"><span class="cl-ccard__thumb"></span><span class="cl-ccard__body"><span class="cl-ccard__title">Contenu à venir</span></span><span class="cl-ccard__soon">Bientôt</span></div></li>
+      </ol>
+      <div class="cl-playlist" style="margin:var(--sp-8) 0 0"><div class="cl-empty"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-headphones"/></svg><p class="cl-empty__title">Les épisodes arrivent bientôt</p><p class="cl-empty__text">Cette collection est en préparation.</p></div></div>
+    </div>
+  </div>
+  <p class="sg-note">Lecteur dans le flux <code>.cl-player--inline</code>.</p>
+  <div class="sg-demo sg-demo--light">
+    <div class="cl-player cl-player--inline">
+      <div class="cl-player__inner">
+        <button type="button" class="cl-player__play" aria-label="Lecture"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-play"/></svg></button>
+        <div class="cl-player__meta">
+          <div class="cl-player__titleline"><span class="cl-player__title">Titre de la piste</span></div>
+          <div class="cl-player__progress"><span class="cl-player__time">1:12</span><input class="cl-range" type="range" value="35" style="--cl-fill:35%" aria-label="Progression" /><span class="cl-player__time">3:20</span></div>
+        </div>
+        <div class="cl-player__side"><button type="button" class="cl-player__iconbtn" aria-label="Piste précédente"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-prev"/></svg></button><button type="button" class="cl-player__iconbtn" aria-label="Piste suivante"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-next"/></svg></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sg-sec" id="pages">
   <h2>Deux gabarits de page</h2>
   <p class="sg-note">Le système couvre deux registres. La <strong>page publique</strong> alterne surface claire, surface sombre et accent, séparés par des <code>.cl-wave</code>, titres en <code>--font-heading</code>. La <strong>page protégée</strong> reste en surface sombre pleine du haut en bas, sans entête ni pied de page, titres en <code>--font-display</code> — c'est le registre « ressources pro ».</p>
@@ -728,6 +838,24 @@
       <a class="cl-btn" href="./layouts/podcast.html?theme=clap">Ouvrir <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a>
     </div>
     <div class="cl-card">
+      <span class="cl-meta"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-music"/></svg> Audio</span>
+      <h3 class="cl-banner__title">Minisite d'œuvre</h3>
+      <p class="cl-desc">Pochette, écoute intégrale, présentation, récit en citation longue.</p>
+      <a class="cl-btn" href="./layouts/minisite.html?theme=clap">Ouvrir <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a>
+    </div>
+    <div class="cl-card">
+      <span class="cl-meta"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-list"/></svg> Catalogue</span>
+      <h3 class="cl-banner__title">Page projet</h3>
+      <p class="cl-desc">Menu, hero scène, cartes de contenu, planches.</p>
+      <a class="cl-btn" href="./layouts/projet.html?theme=clap">Ouvrir <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a>
+    </div>
+    <div class="cl-card">
+      <span class="cl-meta"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-headphones"/></svg> Intégration</span>
+      <h3 class="cl-banner__title">Lecteur intégrable</h3>
+      <p class="cl-desc">Lecteur en iframe pour un site client.</p>
+      <a class="cl-btn" href="./layouts/embed.html?theme=clap">Ouvrir <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a>
+    </div>
+    <div class="cl-card">
       <span class="cl-meta"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-image"/></svg> Audio + image</span>
       <h3 class="cl-banner__title">Parcours de musée</h3>
       <p class="cl-desc">Chapitres illustrés, visionneuse média + récit, mode borne plein écran.</p>
@@ -771,6 +899,19 @@
         <span class="cl-quote__label"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-sparkles"/></svg> .cl-section-light--alt</span>
         <blockquote class="cl-quote__text">« Une citation mise en avant. »</blockquote>
         <figcaption class="cl-quote__source">.cl-quote</figcaption>
+      </figure>
+    </div>
+  </div>
+  <p class="sg-note">Pour un texte de plusieurs paragraphes, la variante récit <code>.cl-quote--story</code> : guillemet <code>.cl-quote__mark</code>, accroche, chute et filet d'accent. Une seule par page.</p>
+  <div class="sg-demo sg-demo--pad0 sg-demo--light">
+    <div class="cl-section-light cl-section-light--alt" style="padding:2rem 1.5rem">
+      <figure class="cl-quote cl-quote--story">
+        <svg class="cl-quote__mark" aria-hidden="true"><use href="#cl-i-quote"/></svg>
+        <blockquote class="cl-quote__text">
+          <p>Une question d'accroche, pour entrer dans le récit ?</p>
+          <p>Des paragraphes de développement, en italique, sur la seconde bande claire.</p>
+          <p>Et une phrase de chute.</p>
+        </blockquote>
       </figure>
     </div>
   </div>

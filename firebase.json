@@ -50,6 +50,21 @@
         "type": 301
       },
       {
+        "source": "/layouts/minisite/",
+        "destination": "/layouts/minisite",
+        "type": 301
+      },
+      {
+        "source": "/layouts/projet/",
+        "destination": "/layouts/projet",
+        "type": 301
+      },
+      {
+        "source": "/layouts/embed/",
+        "destination": "/layouts/embed",
+        "type": 301
+      },
+      {
         "source": "/layouts/musee/",
         "destination": "/layouts/musee",
         "type": 301
@@ -84,6 +99,18 @@
       {
         "source": "/layouts/podcast",
         "destination": "/layouts/podcast.html"
+      },
+      {
+        "source": "/layouts/minisite",
+        "destination": "/layouts/minisite.html"
+      },
+      {
+        "source": "/layouts/projet",
+        "destination": "/layouts/projet.html"
+      },
+      {
+        "source": "/layouts/embed",
+        "destination": "/layouts/embed.html"
       },
       {
         "source": "/layouts/musee",

@@ -67,6 +67,7 @@
   --heading-weight: 400;     /* Simply Olive n'a qu'une graisse */
   --heading-lh: 1.1;
   --heading-ls: 0.01em;
+  --heading-scale: 1.3;      /* Simply Olive paraît plus petite que les autres */
   --fs-title-fun: clamp(2.4rem, 6vw, 4.2rem);
   --fs-title-pro: clamp(2rem, 5.5vw, 3.2rem);
   --fs-title-section: clamp(2rem, 5vw, 3.2rem);
@@ -75,6 +76,7 @@
   --divider-shape: var(--shape-clouds);
   --divider-repeat: 640px;
   --divider-repeat-mobile: 430px;
+  --divider-repeat-card: 300px;
   --wave-h: 90px;
   --wave-h-mobile: 60px;
 }
@@ -91,6 +93,9 @@
   letter-spacing: var(--heading-ls);
   font-weight: 400;
 }
+
+/* Rose trop pâle sur la pervenche : le guillemet passe à sa version encre. */
+[data-theme="conjugarium"] .cl-section-light--alt .cl-quote--story { --quote-mark: var(--accent-ink); }
 
 /* ══════════════════════════════════════════════════════════════════════
    4. UTILITAIRE PROPRE AU THÈME

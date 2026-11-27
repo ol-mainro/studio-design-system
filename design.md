@@ -24,8 +24,9 @@ séparateurs sans qu'aucun composant ne change. Cinq thèmes sont livrés — Cl
 | `tokens.css` | Variables CSS — **source de vérité** des valeurs de design, thème Clap ! Studio par défaut |
 | `themes/*.css` | Un fichier par thème (`conjugarium`, `surhumains`, `observatoire`, `commentsaiton`) — ne redéfinit que les rôles |
 | `components.css` | Composants préfixés `.cl-`, dépend de `tokens.css` |
-| `components.js` | Comportements (audio, vidéo, modale, visionneuse, lightbox, QR, onglets…), zéro dépendance |
-| `layouts/` | Pages complètes prêtes à dupliquer : `podcast.html`, `musee.html`, `video.html` |
+| `components.js` | Comportements (audio, vidéo, mini-fenêtre, menu, modale, visionneuse, lightbox, QR, onglets…), zéro dépendance |
+| `layouts/` | Pages complètes prêtes à dupliquer : `podcast.html`, `minisite.html`, `musee.html`, `video.html`, `projet.html`, `embed.html` |
+| `embed.js` | À charger sur le site hôte : ajuste la hauteur du lecteur intégré en iframe |
 | `index.html` | Styleguide, thème Clap ! Studio — sert `/clap` |
 | `conjugarium.html` · `surhumains.html` · `observatoire.html` · `commentsaiton.html` | Styleguide de chaque thème, avec ses propres meta de partage |
 | `styleguide/` | Chrome des pages de styleguide (navigation, nuancier) — **hors** design system |
@@ -76,8 +77,11 @@ les robots qui génèrent les aperçus de lien ne l'exécutent pas.
 | <https://clap-design-system.web.app/observatoire> | `observatoire.html` | Observatoire des Mots |
 | <https://clap-design-system.web.app/commentsaiton> | `commentsaiton.html` | Comment sait-on ? |
 | <https://clap-design-system.web.app/layouts/podcast> | `layouts/podcast.html` | Surhumains (`?theme=` pour comparer) |
+| <https://clap-design-system.web.app/layouts/minisite> | `layouts/minisite.html` | Surhumains |
 | <https://clap-design-system.web.app/layouts/musee> | `layouts/musee.html` | Conjugarium |
 | <https://clap-design-system.web.app/layouts/video> | `layouts/video.html` | Conjugarium |
+| <https://clap-design-system.web.app/layouts/projet> | `layouts/projet.html` | Surhumains |
+| <https://clap-design-system.web.app/layouts/embed> | `layouts/embed.html` | Surhumains |
 
 La racine `/` redirige vers `/clap`. Chaque chemin est servi par un *rewrite* Firebase
 vers son fichier ; la variante à barre oblique finale est redirigée en 301 vers la version
@@ -125,9 +129,18 @@ comportements s'accrochent à des attributs `data-cl-*`. Les contenus variables 
 chapitres, vidéos) sont un bloc JSON dans la page. Aucune couleur, aucun texte d'interface
 n'est fabriqué par le script.
 
+**Ne pas compter à la place du lecteur.** Sauf demande explicite, ne pas afficher le nombre
+d'éléments d'une liste (tuiles, menus, badges, titres de section : pas de « 11 pistes ») :
+information jugée inutile. La position dans une série (« Piste 2 sur 7 ») reste permise.
+
+**Typographie française.** Dans les titres, accroches et textes, une espace insécable
+(`&nbsp;`) précède `?` `!` `:` `;` et `»`, et suit `«` : un signe ne passe jamais seul à la
+ligne.
+
 **Mobile = un seul point de rupture.** `@media (max-width: 600px)`. Les rangées passent en
 colonne et se centrent, les détails secondaires (`.cl-row__desc`, `.cl-player__side`)
-disparaissent plutôt que de se tasser.
+disparaissent plutôt que de se tasser. Seul complément admis : `min-width: 601px` pour
+agrandir un texte au-dessus de ce même point.
 
 **Le retour au survol est toujours le même.** Un `scale` léger (1.02 à 1.1 selon la taille)
 plus un éclaircissement. Pas de changement de teinte, pas d'ombre animée.
@@ -148,7 +161,18 @@ Les tokens sont en **trois couches** :
    `--_accent-rgb` (accent), `--_shadow-rgb` (ombres, souvent = encre).
 3. **Dérivés** — rampe de texte, bordures, voiles, déclinaisons d'accent, ombres. Calculés
    dans `tokens.css` § 2 ter à partir des triplets, sur `:root` **et** sur tout
-   `[data-theme]`. Un thème ne les redéclare jamais.
+   `[data-theme]`. Un thème ne les redéclare jamais — exception : un thème dont le texte
+   sur accent est **blanc** redéclare `--on-accent-muted` / `-faint` / `-track` en blanc
+   translucide (Observatoire, Comment sait-on ?), la dérivation depuis l'encre étant
+   illisible.
+
+`data-theme="clap"` réactive la charte du studio sur un sous-arbre d'une page qui porte un
+autre thème (menu plein écran, grille d'accueil).
+
+Réglages qu'un thème peut surcharger : `--heading-scale` (1 ; Conjugarium 1.3, appliqué aux
+petits titres en police de titre), `--divider-repeat-card` (largeur d'un motif de vague sur
+tuile et carte : 260px ; Surhumains 520, Comment sait-on ? 530, Conjugarium 300),
+`--on-surface-alt` (texte sur la seconde bande claire, `--primary`).
 
 ### Couleur principale et surfaces
 
@@ -170,7 +194,7 @@ Les tokens sont en **trois couches** :
 | `--accent-ink` | `#7A6000` | `#A62A60` | `#B0234A` | `#B53F0E` | `#511F91` | **Accent en texte, sur fond clair** |
 | `--on-accent` | `#1A1A1A` | `#0E172A` | `#14144B` | `#FFFFFF` | `#FFFFFF` | Texte et icônes posés SUR l'accent |
 
-Dérivés : `--accent-soft` (fond de rangée active), `--accent-ring` (halo de focus),
+Dérivés : `--accent-soft` (fond de rangée active, suit aussi l'accent du thème en zone inversée), `--accent-ring` (halo de focus),
 `--accent-glow` (ombre portée), `--accent-faint` (bordure au survol), `--on-accent-muted` /
 `--on-accent-faint` (texte secondaire sur l'accent), `--on-accent-track` (rail de curseur
 posé sur l'accent).
@@ -227,7 +251,8 @@ un faux gras, et remonte les tailles de titre. **La version démo de Simply Oliv
 chiffres** : les surtitres et numéros restent donc en `--font-body`.
 
 Tailles : `--fs-2xs` .68 · `--fs-xs` .72 · `--fs-sm` .8 · `--fs-ui` .875 · `--fs-base` .95 ·
-`--fs-md` 1 · `--fs-lg` 1.2 · `--fs-xl` 1.4 rem. Titres fluides : `--fs-title-fun`,
+`--fs-md` 1 · `--fs-lg` 1.2 · `--fs-xl` 1.4 rem · `--fs-title-board` 2 (1.6 sous 600px) ·
+`--fs-title-card` (grande carte, fluide). Titres fluides : `--fs-title-fun`,
 `--fs-title-pro`, `--fs-title-section`, redéfinissables par un thème.
 
 Interlignes : `--lh-tight` 1.25 (titres de carte) · `--lh-normal` 1.5 · `--lh-relaxed` 1.7
@@ -265,7 +290,8 @@ compact est en pill.
 
 `--content-max` 820px (colonne principale) · `--wide-max` 1100px (grilles de chapitres,
 pages vidéo) · `--prose-max` 620px (texte long) · `--card-max` 520px · `--player-max` 760px ·
-`--player-h` 100px (spacer) · `--wave-h` / `--wave-h-mobile` (75/50px, montés par les
+`--player-h` 132px, 116 sous 600px (spacer) · `--player-btn` 72/64px · `--player-track`
+14px · `--player-thumb` 34px · `--wave-h` / `--wave-h-mobile` (75/50px, montés par les
 thèmes à nuages et à flammes).
 
 ---
@@ -306,7 +332,9 @@ Formes livrées : `--shape-drips` (coulures, Clap ! et Observatoire), `--shape-c
 Comment sait-on ?). Convention : un SVG de 1920
 unités de large, calé sur son bord bas, sans couleur propre. `--divider-repeat` est la
 largeur d'*un* motif **en px fixes** (`--divider-repeat-mobile` sous 600px) : l'espacement
-ne dépend pas de la largeur d'écran.
+ne dépend pas de la largeur d'écran. Le masque déborde d'1px pour éviter tout filet ;
+`.cl-wave--overlap` fait en plus chevaucher la section précédente (bloc de hauteur
+fractionnaire).
 
 ### Titres et texte
 
@@ -346,13 +374,26 @@ page**. `.cl-card--auth` carte d'authentification centrée. `.cl-banner` (avec `
 ### Hero projet
 
 `.cl-hero` = pochette 180px (`.cl-hero__cover`) + `.cl-hero__info` : `.cl-hero__badges`
-(ligne de badges), titre, description, `.cl-hero__actions` (boutons). Sous 600px : colonne
-centrée.
+(ligne de badges), titre, description, `.cl-hero__actions` (boutons), `.cl-hero__note`
+(mention discrète sous les boutons : extraits, version de démo). Sous 600px : colonne
+centrée. `.cl-hero__headline` : accroche sous le titre, en police de base.
+
+`.cl-hero--stage` : variante **scène**, centrée — `.cl-hero__stage` (480px) contient
+`.cl-hero__halo` (copie floutée du visuel, `alt=""`, `aria-hidden`) puis un grand
+`.cl-hero__cover` carré. `.cl-backlink` > `a.cl-backlink__pill` (icône `arrow-left`) :
+retour à la page du projet, au-dessus du hero.
 
 ### Citation
 
 `.cl-quote` (sur un `<figure>`) : `.cl-quote__label` pastille, `.cl-quote__text`
 (`<blockquote>`), `.cl-quote__source`. À poser dans une `.cl-section-light--alt`.
+
+`.cl-quote--story` : variante **récit**, pour un texte de plusieurs paragraphes (synopsis en
+questions, adresse au lecteur). `.cl-quote__mark` (icône `quote` en accent) remplace la
+pastille ; le `<blockquote>` contient des `<p>` : le premier sert d'accroche, le dernier de
+chute ; un filet d'accent clôt le bloc. Une seule par page. La bande qui la porte respire
+davantage ; `--quote-mark` recolore guillemet et filet (le Conjugarium passe à
+`--accent-ink` sur la pervenche).
 
 ### Formulaires, filtres, onglets
 
@@ -370,16 +411,28 @@ centrée.
 `.cl-row__info` (> `.cl-row__titleline` = `.cl-row__title` + `.cl-row__tag`, puis
 `.cl-row__desc` masquée sous 600px) · `.cl-row__actions`. `.cl-row--active` signale la
 lecture sur **trois** canaux : fond `--accent-soft`, numéro et titre en `--accent-ink`.
-`.cl-empty` pour la liste vide.
+Au-dessus de 600px, titres en `--fs-lg`.
+
+### État vide — `.cl-empty`
+
+Icône, `.cl-empty__title` (« Les épisodes arrivent bientôt »), `.cl-empty__text`. Dans une
+`.cl-playlist` ou une section, pour tout contenu pas encore publié.
 
 ### Lecteur flottant
 
 `.cl-player` fixe en bas, centré, accent plein, pill. `.cl-player__inner` >
-`.cl-player__play` (rond 48px) · `.cl-player__meta` (> `.cl-player__titleline` =
+`.cl-player__play` (rond `--player-btn`) · `.cl-player__meta` (> `.cl-player__titleline` =
 `.cl-player__title` + `.cl-eq` + `.cl-player__link` facultatif ; puis
 `.cl-player__progress` = temps / `.cl-range` / temps) · `.cl-player__side`
 (`.cl-player__iconbtn` précédent / suivant / muet, `.cl-player__sep`,
 `.cl-range--volume`). Sous 600px : rayon `--r-2xl`, côté masqué.
+
+**Pensé pour des enfants** : piste épaisse, grosse tête de lecture, zone tactile plus haute
+que la piste. Le remplissage suit `--cl-fill` (posé par `ClapAudio` ; sans lui, le poser à
+la main). Le lecteur vidéo garde ses curseurs fins.
+
+`.cl-player--inline` : lecteur dans le flux (page, encart, lecteur intégrable) ; sous
+600px, précédent / suivant restent visibles, le volume disparaît.
 
 ### États de lecture
 
@@ -417,12 +470,17 @@ Dans une `.cl-modal__dialog--wide.cl-viewer` : `.cl-viewer__split` = `.cl-viewer
 
 - `.cl-vgallery` > `.cl-vcard` : `.cl-vcard__body` (> `.cl-vcard__thumb` 16:9 avec
   `__overlay` / `__play` / `__duration`, puis `.cl-vcard__info` = `__eyebrow`, `__title`,
-  `__sub`) + `.cl-vcard__cta`.
+  `__sub`) + `.cl-vcard__cta`. `__play` est vide (`aria-hidden`), le triangle est
+  dessiné en CSS. Sous 600px : vignette pleine largeur, texte et CTA dessous.
 - `.cl-video` > `.cl-video__frame` (16:9) : lecteur simple (`<video controls>` ou iframe).
 - `.cl-vplayer` (avec `.cl-video`) : contrôles intégrés — `.cl-vplayer__big` (lecture
   centrale), `.cl-vplayer__bar` (dégradé, `.cl-vplayer__btn`, `.cl-vplayer__time`,
   `.cl-range--media`), `.cl-vplayer__spinner`, `.cl-vplayer__error`. États :
   `--idle` (barre masquée), `--buffering`, `--error`, `--embed` (YouTube).
+- `.cl-vdock[data-cl-vmini]` > `.cl-vmini.cl-invert` > lecteur + `.cl-vmini__bar`
+  (`.cl-vmini__title` = `span` + `small`, `.cl-vmini__close[data-cl-vmini-close]`) :
+  **mini-fenêtre** qui suit le défilement en bas à droite (au-dessus du lecteur audio),
+  sans volume ni vitesse.
 - `.cl-vswitcher` > `.cl-vchip` (`__num`, `__info`, `__title`, `__status`) /
   `.cl-vchip--active`.
 - `.cl-track-nav` (> `.cl-track-nav__btn`, `--center`, `.cl-track-nav__label`) :
@@ -445,8 +503,42 @@ Dans une `.cl-modal__dialog--wide.cl-viewer` : `.cl-viewer__split` = `.cl-viewer
   + `__zoom` au survol, `__badge`, `__body` = `__eyebrow` / `__title` / `__desc`).
 - **Liste** : `.cl-board-list` > `.cl-board-row` (`__num`, `__thumb`, `__info`, `__tag`,
   `__cta`).
+- Titres de carte et de visionneuse en `--fs-title-board`, sur plusieurs lignes. Une
+  carte peut être un `<button type="button">`.
+- `.cl-board-gallery--mixed` : pages simples (A4) et doubles (`.cl-board-card--wide`) en
+  rangée justifiée de même hauteur ; empilées sous 600px.
 - **Lightbox** `.cl-lightbox` : ouverte au clic sur une carte ou une rangée, navigation
   groupée, Échap / ← / →, focus piégé puis rendu au déclencheur (§ 4).
+
+### Catalogue : tuiles et menu
+
+- `.cl-tile-grid` > `a.cl-tile[data-theme]` : `.cl-tile__art` (`.cl-tile__img`,
+  `.cl-tile__live` « En écoute » + `.cl-eq`), `.cl-wave.cl-tile__wave`, `.cl-tile__body`
+  (`__meta`, `__title`, `__topic`, `__arrow`). **Chaque tuile porte le thème de sa
+  collection** : charger tous les thèmes concernés. `.cl-tile--current` + `aria-current`.
+- `button.cl-burger[data-cl-menu-toggle="#menu"]` (fixe, en haut à droite ; icônes et
+  libellés `.cl-when-closed` / `.cl-when-open` ; libellé masqué sous 600px).
+- `.cl-menu.cl-invert[data-theme="clap"]` (`role="dialog"`, `aria-modal`, `inert` au
+  départ) > `.cl-menu__inner` > `__head` (`__brand` + `small`), `.cl-tile-grid`, `__foot`
+  (bouton Accueil, `__ext`). Plein écran aux couleurs Clap ! Studio, titres en police de
+  base, tuiles en ligne sous 600px.
+
+### Contenus d'un projet
+
+- `ol.cl-pcard-list` > `li` > `a.cl-pcard` : `.cl-wave.cl-pcard__wave` puis
+  `.cl-pcard__body` (`__meta` avec `__num`, `__title`, `__hook`, `__cta` — « Écouter »,
+  « Regarder », « Feuilleter »). Une carte sur deux sur `--surface-alt`.
+  `.cl-pcard--soon` (sur un `div`) + `__soon` : pas encore disponible. Le `__cta` est une
+  partie de la carte-lien, pas un second bouton d'accent.
+- Variante compacte pour les listes longues : `.cl-pcard-list--compact` > `a.cl-ccard`
+  (`__thumb`, `__body` = `__kind` / `__title` / `__hook` sur 2 lignes, `__go`) ;
+  `.cl-ccard--soon` + `__soon`.
+
+### Lecteur intégrable
+
+`.cl-embed.cl-invert` : `__head` (`__cover`, `__info`, `__title`), `.cl-player--inline`,
+`__list` (playlist défilante), `__brand`. `.cl-embed--single` : lecteur seul. Corps de page
+`.cl-embed-body` (fond transparent). Voir `layouts/embed.html`.
 
 ---
 
@@ -466,12 +558,20 @@ pas au chargement.
 | `ClapTabs` | `[data-cl-tabs]` > `[data-cl-tab="#panneau"]` | `select(btn)` ; masque les autres panneaux (`hidden`) |
 | `ClapFullscreen` | `[data-cl-fullscreen]` (`data-label-on/off` facultatifs) | `toggle()` ; `body.cl-kiosk` pendant le plein écran |
 | `ClapVideo` | `[data-cl-vplayer]` contenant `<video>`, `[data-cl-v="play\|mute\|rate\|fullscreen"]`, `[data-cl-v-seek]`, `[data-cl-v-volume]`, `[data-cl-v-time]` | `ClapVideo.get(el).load({src, poster, autoplay})` ; Espace/K, F, M, ← / → ±5 s ; `cl:videoended` ; lien YouTube → iframe |
+| `ClapMenu` | `[data-cl-menu-toggle="#id"]` + `.cl-menu` | `open(bouton)`, `close()` ; Échap, focus piégé et rendu ; `cl:menuopen` / `cl:menuclose` |
+| `ClapVideoMini` | `[data-cl-vmini]` autour d'un `ClapVideo`, `[data-cl-vmini-close]` | automatique : flotte quand le lecteur sort de l'écran pendant la lecture |
 | `ClapQR` | — (charger QRious : `cdnjs…/qrious/4.0.2/qrious.min.js`) | `render(el, url)`, `downloadCard({url, title, subtitle, brand})`, `downloadRaw(url)`, `print(o)`, `share(o)`, `copy(url)` — couleurs lues dans les tokens |
 | `ClapToast` | `.cl-toast` (créé au besoin) | `show(message, ms)` |
 | `ClapLightbox` | `.cl-board-gallery`, `.cl-board-list`, `[data-cl-gallery]`, `[data-cl-lightbox]`, `data-src` / `data-title` / `data-caption` / `data-credit` | `open(el \| {src, title…})`, `close()`, `next()`, `prev()` |
 
 Utilitaires : `Clap.util.formatTime(s)`, `Clap.util.richText(texte)` (paragraphes,
 `**gras**`, `*italique*`, échappé), `Clap.util.readJSON(sélecteur)`.
+
+**Un seul son à la fois** : quand un `<audio>` ou une `<video>` audible démarre, les autres
+se mettent en pause (et la mini-fenêtre vidéo se ferme). Les médias muets ne comptent pas ;
+`data-cl-concurrent` exclut un média ; les iframes (YouTube) ne sont pas pilotées. La
+mini-fenêtre ne suit que le défilement de la page courante : suivre d'une page à l'autre
+demande une application monopage.
 
 Clavier global : **Espace** lecture / pause audio (hors champ, bouton et lecteur vidéo).
 
@@ -523,7 +623,7 @@ de ressources → contrôles → playlist. La porte d'accès affiche `.cl-card--
 
 ## 6. Layouts
 
-Trois pages complètes dans `layouts/`, chacune issue d'un prototype réel et réécrite avec
+Six pages complètes dans `layouts/`, chacune issue d'un prototype réel et réécrite avec
 les seuls composants du système. Elles chargent `../tokens.css`, les quatre thèmes,
 `../components.css` et `../components.js` ; `?theme=clap|conjugarium|surhumains|observatoire|commentsaiton`
 les rejoue dans un autre thème. Les médias sont des URLs distantes (Firebase Storage).
@@ -543,6 +643,19 @@ suivante (petit script de page).
 [{ "title": "Introduction", "src": "https://…mp3", "text": "Paragraphe 1\n\nParagraphe 2" }]
 ```
 
+### `minisite.html` — minisite d'œuvre (thème Surhumains)
+
+D'après le minisite Surhumains (`surhumains-projet.web.app`). Version épurée du lecteur de
+podcast, pour présenter une œuvre plutôt que la parcourir : header → vague → bande inversée
+(`.cl-hero--stage` avec accroche, un seul bouton « Tout écouter » et `.cl-hero__note`, `.cl-playlist` réduite
+au numéro, au titre et à la lecture) → vague → prose « À propos » → vague → récit
+`.cl-quote--story` sur `.cl-section-light--alt` → vague → footer. Lecteur flottant sans lien
+texte. Aucun script de page.
+
+```json
+[{ "title": "Introduction", "src": "https://…mp3" }]
+```
+
 ### `musee.html` — parcours sonore de musée (thème Conjugarium)
 
 Header → vague → bande inversée large (bannière « Écouter tout le parcours », onglets
@@ -558,7 +671,7 @@ vague → prose → vague → footer. Lecteur flottant avec lien « Voir ». Vis
 ### `video.html` — playlist vidéo (thème Conjugarium)
 
 `.cl-topbar` → **catalogue** (`.cl-pagehead`, `.cl-vgallery`) ou **lecteur** (fil
-d'Ariane, `.cl-pagehead`, `.cl-vplayer`, `.cl-track-nav`, `.cl-vswitcher`, `.cl-memo`,
+d'Ariane, `.cl-pagehead`, `.cl-vplayer` dans sa mini-fenêtre `.cl-vdock`, `.cl-track-nav`, `.cl-vswitcher`, `.cl-memo`,
 `.cl-qr`), routés par l'ancre (`#track-N`) → vague → footer. Fin de vidéo → suivante. Le QR
 pointe vers l'ancre de la vidéo.
 
@@ -572,6 +685,28 @@ pointe vers l'ancre de la vidéo.
 > Dans les données de démo, les pistes 4 à 7 réutilisent les vidéos 1 à 3 en attendant
 > les montages définitifs.
 
+### `projet.html` — page projet (thème Surhumains)
+
+D'après `studio-multi-collection-app.web.app`. Menu (`.cl-burger` + `.cl-menu`) → header →
+vague → bande inversée (`.cl-hero--stage`, `.cl-pcard-list`) → vague → galerie
+`.cl-board-gallery--mixed` → vague → footer. Aucun script de page.
+
+### `embed.html` — lecteur intégrable
+
+Page destinée à une `<iframe>` sur un site client : visuel, titre, lecteur, pistes.
+`?piste=n` n'affiche que le lecteur de la n-ième piste ; `?theme=` choisit la charte. Sur
+le site hôte :
+
+```html
+<iframe data-clap-embed src="https://…/embed.html" style="width:100%;height:520px;border:0"
+        allow="autoplay" title="Lecteur audio Clap !"></iframe>
+<script src="https://clap-design-system.web.app/embed.js" async></script>
+```
+
+```json
+[{ "title": "Introduction", "src": "https://…mp3" }]
+```
+
 ---
 
 ## 7. Icônes
@@ -583,7 +718,8 @@ Sprite SVG injecté par `components.js` (trait 2px, style Lucide), utilisable pa
 ```
 
 `play` `pause` `prev` `next` `volume` `mute` `book` `download` `close` `chevron-left`
-`chevron-right` `arrow-left` `arrow-right` `image` `expand` `list` `sparkles` `check` `qr`
+`chevron-right` `arrow-left` `arrow-right` `image` `expand` `list` `quote` `menu` `home`
+`sparkles` `check` `qr`
 `share` `copy` `printer` `music` `headphones`. Pour en ajouter une, l'ajouter à `Icons` dans
 `components.js` (viewBox 24). Pas de glyphes Unicode (▶ ❚❚ ♫) comme icônes : leur rendu
 dépend de la police.
@@ -733,3 +869,12 @@ Vérifications avant de le déclarer fini :
   `/commentsaiton`) ; forme `--shape-blobs` relevée sur `clapeditions.fr/commentsaiton` ;
   premier thème à bande de rupture claire
   (pervenche, rôles redéclarés dans la zone inversée).
+- **2026-10-20** — Layout `layouts/minisite.html` (minisite d'œuvre, d'après le minisite
+  Surhumains) ; variante `.cl-quote--story` + `.cl-quote__mark`, icône `quote`,
+  `.cl-hero__note`.
+- **2026-11-27** — Retour des adaptations du minisite multi-collection : correctifs
+  (`--accent-soft` en zone inversée, texte sur accent blanc, filet des vagues) ; lecteur à
+  grandes cibles et `--inline` ; hero scène, tuiles, menu plein écran, cartes de contenu,
+  retour au projet, état vide, mini-fenêtre vidéo, galerie mixte, lecteur intégrable ;
+  « un seul son à la fois » ; layouts `projet.html` et `embed.html` ; règles sans compteurs
+  et espaces insécables.

@@ -12,6 +12,9 @@
  *   ClapViewer    visionneuse de chapitre (média + récit), liée à ClapAudio
  *   ClapFullscreen plein écran / mode borne
  *   ClapVideo     lecteur vidéo à contrôles intégrés
+ *   ClapMenu      menu plein écran
+ *   ClapVideoMini mini-fenêtre vidéo qui suit le défilement
+ *   (et la règle « un seul son à la fois » entre audio et vidéo)
  *   ClapQR        QR code de partage (rendu, carte PNG, impression…)
  *   Clap.icons    sprite d'icônes SVG (<use href="#cl-i-play">)
  *
@@ -122,6 +125,9 @@
       image: [S, '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>'],
       expand: [S, '<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>'],
       list: [S, '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>'],
+      quote: [F, '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>'],
+      menu: [S, '<line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>'],
+      home: [S, '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>'],
       sparkles: [S, '<path d="M12 3l1.9 5.8L20 10.5l-6.1 1.7L12 18l-1.9-5.8L4 10.5l6.1-1.7z"/><path d="M19 3v4M17 5h4"/>'],
       check: [S, '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'],
       qr: [S, '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM21 14v.01M14 21v.01"/>'],
@@ -529,6 +535,12 @@
       else audio.volume = lastVolume || 1;
     }
 
+    /* Remplissage de la piste du curseur (lu par .cl-player .cl-range) */
+    function fillRange(el) {
+      var max = +el.max || 1;
+      el.style.setProperty('--cl-fill', (el.value / max * 100).toFixed(2) + '%');
+    }
+
     function sync() {
       var playing = isPlaying();
       $$('[data-cl-track]').forEach(function (el) {
@@ -552,13 +564,14 @@
       });
       var t = current();
       $$('[data-cl-now="title"]').forEach(function (el) { el.textContent = t ? t.title : ''; });
+      $$('[data-cl-volume]').forEach(function (el) { el.value = audio.volume; fillRange(el); });
     }
 
     function syncTime() {
       var cur = audio.currentTime || 0, dur = audio.duration || 0;
       $$('[data-cl-time="current"]').forEach(function (el) { el.textContent = formatTime(cur); });
       $$('[data-cl-time="total"]').forEach(function (el) { el.textContent = dur ? formatTime(dur) : '--:--'; });
-      if (!seeking) $$('[data-cl-seek]').forEach(function (el) { el.max = dur || 100; el.value = cur; });
+      if (!seeking) $$('[data-cl-seek]').forEach(function (el) { el.max = dur || 100; el.value = cur; fillRange(el); });
     }
 
     function onError() {
@@ -601,7 +614,7 @@
       });
 
       $$('[data-cl-seek]').forEach(function (el) {
-        el.addEventListener('input', function () { seeking = true; $$('[data-cl-time="current"]').forEach(function (t) { t.textContent = formatTime(+el.value); }); });
+        el.addEventListener('input', function () { seeking = true; fillRange(el); $$('[data-cl-time="current"]').forEach(function (t) { t.textContent = formatTime(+el.value); }); });
         el.addEventListener('change', function () { audio.currentTime = +el.value; seeking = false; });
       });
       $$('[data-cl-volume]').forEach(function (el) {
@@ -615,7 +628,7 @@
       audio.addEventListener('pause', function () { sync(); emit('cl:pause', { index: index, track: current() }); });
       audio.addEventListener('timeupdate', syncTime);
       audio.addEventListener('loadedmetadata', syncTime);
-      audio.addEventListener('volumechange', function () { $$('[data-cl-volume]').forEach(function (el) { el.value = audio.volume; }); });
+      audio.addEventListener('volumechange', function () { $$('[data-cl-volume]').forEach(function (el) { el.value = audio.volume; fillRange(el); }); });
       audio.addEventListener('error', onError);
       audio.addEventListener('ended', function () {
         if (opts.autoAdvance && index < tracks.length - 1) play(index + 1); else sync();
@@ -1060,6 +1073,136 @@
   })();
 
   /* ════════════════════════════════════════════════════════════════════
+     Un seul son à la fois — quand un <audio> ou une <video> audible démarre,
+     les autres se mettent en pause. Une vidéo muette (décor) ne compte pas ;
+     data-cl-concurrent exclut un média de la règle. Les iframes (YouTube)
+     ne sont pas pilotées.
+     ════════════════════════════════════════════════════════════════════ */
+
+  function exclusivePlayback() {
+    document.addEventListener('play', function (e) {
+      var m = e.target;
+      if (!m || m.muted || m.hasAttribute('data-cl-concurrent')) return;
+      $$('audio, video').forEach(function (o) {
+        if (o !== m && !o.paused && !o.muted && !o.hasAttribute('data-cl-concurrent')) o.pause();
+      });
+    }, true);   // « play » ne remonte pas : écoute en capture
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+     ClapMenu — menu plein écran : Échap, piège de focus, défilement
+     bloqué, retour du focus sur le bouton.
+       <button class="cl-burger" data-cl-menu-toggle="#menu" aria-expanded="false">
+       <div class="cl-menu cl-invert" id="menu" data-theme="clap" role="dialog" inert>
+     Événements sur le menu : cl:menuopen, cl:menuclose.
+     ════════════════════════════════════════════════════════════════════ */
+
+  var Menu = (function () {
+    var active = null;   // { menu, button, theme }
+
+    function close() {
+      if (!active) return;
+      var a = active; active = null;
+      a.menu.classList.remove('cl-menu--open');
+      a.menu.setAttribute('inert', '');
+      a.button.setAttribute('aria-expanded', 'false');
+      if (a.theme) a.button.setAttribute('data-theme', a.theme); else a.button.removeAttribute('data-theme');
+      document.body.classList.remove('cl-menu-open');
+      a.button.focus();
+      emit('cl:menuclose', {}, a.menu);
+    }
+
+    function open(button) {
+      var menu = $(button.getAttribute('data-cl-menu-toggle'));
+      if (!menu) return;
+      close();
+      active = { menu: menu, button: button, theme: button.getAttribute('data-theme') };
+      $$('.cl-tile', menu).forEach(function (t, i) { t.style.setProperty('--cl-i', i); });
+      menu.removeAttribute('inert');
+      menu.classList.add('cl-menu--open');
+      button.setAttribute('aria-expanded', 'true');
+      button.setAttribute('data-theme', 'clap');
+      document.body.classList.add('cl-menu-open');
+      // le menu vient de redevenir visible : focus à l'image suivante
+      setTimeout(function () {
+        var first = $('[aria-current="page"]', menu) || $('.cl-tile', menu) || $('a, button', menu);
+        if (first && active) first.focus();
+      }, 50);
+      emit('cl:menuopen', {}, menu);
+    }
+
+    function init() {
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-cl-menu-toggle]');
+        if (b) { if (active && active.button === b) close(); else open(b); return; }
+        if (active && e.target.closest('a[href]') && active.menu.contains(e.target)) close();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!active) return;
+        if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+        if (e.key !== 'Tab') return;
+        var items = [active.button].concat($$(FOCUSABLE, active.menu));
+        var i = items.indexOf(document.activeElement), n = items.length;
+        e.preventDefault();
+        items[(i + (e.shiftKey ? n - 1 : 1)) % n].focus();
+      });
+    }
+
+    return { init: init, close: close, open: function (b) { b = resolve(b); if (b) open(b); } };
+  })();
+
+  /* ════════════════════════════════════════════════════════════════════
+     ClapVideoMini — la vidéo en cours suit le défilement dans un coin.
+       <div class="cl-vdock" data-cl-vmini>
+         <div class="cl-vmini cl-invert">
+           <div class="cl-video cl-vplayer" data-cl-vplayer>…</div>
+           <div class="cl-vmini__bar">… <button data-cl-vmini-close></div>
+         </div>
+       </div>
+     Le lecteur n'est pas déplacé dans le DOM (la lecture ne s'interrompt
+     pas) ; il ne suit donc que le défilement de la page courante.
+     ════════════════════════════════════════════════════════════════════ */
+
+  var VideoMini = (function () {
+    function create(dock) {
+      var video = $('video', dock), box = $('.cl-vmini', dock);
+      if (!video || !box || !window.IntersectionObserver) return;
+      var out = false, started = false;
+
+      function dockBack() {
+        dock.classList.remove('cl-vdock--floating', 'cl-vdock--above-player');
+        dock.style.minHeight = '';
+      }
+      function update() {
+        var show = out && started && !document.fullscreenElement;
+        if (!show) { dockBack(); return; }
+        if (!dock.classList.contains('cl-vdock--floating')) {
+          dock.style.minHeight = dock.offsetHeight + 'px';   // la page ne saute pas
+          dock.classList.add('cl-vdock--floating');
+        }
+        dock.classList.toggle('cl-vdock--above-player', !!$('.cl-player:not(.cl-player--inline):not([hidden])'));
+      }
+
+      video.addEventListener('play', function () { started = true; update(); });
+      // Un autre son prend la main : la mini-fenêtre se ferme.
+      document.addEventListener('play', function (e) {
+        if (e.target !== video && !e.target.muted) { started = false; update(); }
+      }, true);
+      dock.addEventListener('click', function (e) {
+        if (!e.target.closest('[data-cl-vmini-close]')) return;
+        started = false; video.pause(); update();
+      });
+      new IntersectionObserver(function (entries) {
+        out = !entries[0].isIntersecting;
+        update();
+      }, { threshold: 0.25 }).observe(dock);
+    }
+
+    function init() { $$('[data-cl-vmini]').forEach(create); }
+    return { init: init };
+  })();
+
+  /* ════════════════════════════════════════════════════════════════════
      Exports & initialisation
      ════════════════════════════════════════════════════════════════════ */
 
@@ -1072,9 +1215,11 @@
   window.ClapFullscreen = Fullscreen;
   window.ClapVideo = Video;
   window.ClapQR = QR;
+  window.ClapMenu = Menu;
+  window.ClapVideoMini = VideoMini;
   window.Clap = {
     lightbox: Lightbox, modal: Modal, toast: Toast, tabs: Tabs, audio: Audio, viewer: Viewer,
-    fullscreen: Fullscreen, video: Video, qr: QR, icons: Icons,
+    fullscreen: Fullscreen, video: Video, qr: QR, icons: Icons, menu: Menu, videoMini: VideoMini,
     util: { formatTime: formatTime, escapeHTML: escapeHTML, richText: richText, readJSON: readJSON }
   };
 
@@ -1087,6 +1232,9 @@
     Tabs.init();
     Fullscreen.init();
     Video.init();
+    Menu.init();
+    VideoMini.init();
+    exclusivePlayback();
     if ($('[data-cl-tracks]')) Audio.init();
     if ($('[data-cl-viewer]') && Audio.tracks.length) Viewer.init();
   });

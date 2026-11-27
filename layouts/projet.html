@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fr" data-theme="surhumains">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<script>
+  // Thème du projet par défaut ; ?theme=clap|conjugarium|surhumains|observatoire|commentsaiton pour comparer.
+  (function () {
+    var t = (location.search.match(/[?&]theme=([\w-]+)/) || [])[1];
+    if (t === 'clap') document.documentElement.removeAttribute('data-theme');
+    else if (t) document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<title>Surhumains — Page projet</title>
+<meta name="description" content="Layout « page projet » du design system Clap ! : menu plein écran, hero scène, liste de contenus, galerie de planches." />
+<link rel="canonical" href="https://clap-design-system.web.app/layouts/projet" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Clap ! Studio — Design System" />
+<meta property="og:title" content="Surhumains — Page projet" />
+<meta property="og:description" content="Layout « page projet » du design system Clap ! : menu plein écran, hero scène, liste de contenus, galerie de planches." />
+<meta property="og:url" content="https://clap-design-system.web.app/layouts/projet" />
+<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FG0y8u5aLKgTHdfMxxwQ7%2F6250812c-d697-4c74-b335-3dc4d80ebce9.jpeg?alt=media&amp;token=a75799d5-76e7-44ea-8b6f-81ccb932e77f" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Surhumains — Page projet" />
+<meta name="twitter:description" content="Layout « page projet » du design system Clap ! : menu plein écran, hero scène, liste de contenus, galerie de planches." />
+<meta name="twitter:image" content="https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FG0y8u5aLKgTHdfMxxwQ7%2F6250812c-d697-4c74-b335-3dc4d80ebce9.jpeg?alt=media&amp;token=a75799d5-76e7-44ea-8b6f-81ccb932e77f" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Gaegu:wght@700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../tokens.css" />
+<link rel="stylesheet" href="../themes/conjugarium.css" />
+<link rel="stylesheet" href="../themes/surhumains.css" />
+<link rel="stylesheet" href="../themes/observatoire.css" />
+<link rel="stylesheet" href="../themes/commentsaiton.css" />
+<link rel="stylesheet" href="../components.css" />
+</head>
+<body>
+<div class="cl-page">
+
+  <!-- ═══ Menu : tuiles de collection, chacune dans sa charte ═══ -->
+  <button type="button" class="cl-burger" data-cl-menu-toggle="#menu" aria-expanded="false" aria-controls="menu" aria-label="Menu des collections"><svg class="cl-ico cl-when-closed" aria-hidden="true"><use href="#cl-i-list"/></svg><svg class="cl-ico cl-when-open" aria-hidden="true"><use href="#cl-i-close"/></svg><span class="cl-burger__label cl-when-closed">Collections</span><span class="cl-burger__label cl-when-open">Fermer</span></button>
+  <div class="cl-menu cl-invert" id="menu" data-theme="clap" role="dialog" aria-modal="true" aria-label="Toutes les collections" inert>
+    <div class="cl-menu__inner">
+      <div class="cl-menu__head">
+        <a class="cl-menu__brand" href="#"><img src="../assets/clap-logo.png" alt="" width="44" height="44" /><span>Nos collections<small>Aventures audio &amp; podcasts pour les enfants</small></span></a>
+      </div>
+      <nav class="cl-tile-grid" aria-label="Collections">
+        <a class="cl-tile cl-tile--current" data-theme="surhumains" href="#" aria-current="page">
+          <div class="cl-tile__art">
+            <img class="cl-tile__img" src="../assets/surhumains-cover.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="cl-wave cl-tile__wave" aria-hidden="true"></div>
+          <div class="cl-tile__body">
+            <span class="cl-tile__meta">Conte musical</span>
+            <span class="cl-tile__title">Surhumains</span>
+            <span class="cl-tile__topic">Énergie &amp; climat</span>
+            <svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg>
+          </div>
+        </a>
+        <a class="cl-tile" data-theme="conjugarium" href="#">
+          <div class="cl-tile__art">
+            <img class="cl-tile__img" src="../assets/conjugarium-cover.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="cl-wave cl-tile__wave" aria-hidden="true"></div>
+          <div class="cl-tile__body">
+            <span class="cl-tile__meta">Conte musical</span>
+            <span class="cl-tile__title">Conjugarium</span>
+            <span class="cl-tile__topic">Conjugaison</span>
+            <svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg>
+          </div>
+        </a>
+        <a class="cl-tile" data-theme="commentsaiton" href="#">
+          <div class="cl-tile__art">
+            <img class="cl-tile__img" src="../assets/commentsaiton-cover.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="cl-wave cl-tile__wave" aria-hidden="true"></div>
+          <div class="cl-tile__body">
+            <span class="cl-tile__meta">Podcast</span>
+            <span class="cl-tile__title">Comment sait-on&nbsp;?</span>
+            <span class="cl-tile__topic">Sciences &amp; philosophie</span>
+            <svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg>
+          </div>
+        </a>
+      </nav>
+      <div class="cl-menu__foot">
+        <a class="cl-btn cl-btn--ghost" href="#"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-home"/></svg> Accueil</a>
+        <a class="cl-menu__ext" href="https://clapeditions.fr" target="_blank" rel="noopener">clapeditions.fr</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="cl-header">
+    <img src="../assets/clap-logo.png" alt="Clap ! Studio" width="76" height="76" />
+    <p class="cl-tagline">Aventures audio &amp; podcasts<br /><span class="cl-tagline__accent">pour les enfants</span></p>
+  </header>
+
+  <div class="cl-wave" style="--wave-from: var(--surface); --wave-to: var(--surface-invert)"></div>
+
+  <main class="cl-section-invert">
+    <div class="cl-container">
+      <div class="cl-hero cl-hero--stage">
+        <div class="cl-hero__stage">
+          <img class="cl-hero__halo" src="../assets/surhumains-cover.jpg" alt="" aria-hidden="true" />
+          <img class="cl-hero__cover" src="../assets/surhumains-cover.jpg" alt="Pochette de Surhumains" width="480" height="480" />
+        </div>
+        <div class="cl-hero__info">
+          <div class="cl-hero__badges"><span class="cl-badge">Projet</span></div>
+          <h1 class="cl-title-pro">Surhumains</h1>
+          <p class="cl-hero__headline">Et si vos enfants découvraient les grands enjeux du siècle en chanson&nbsp;?</p>
+          <div class="cl-hero__badges"><span class="cl-badge cl-badge--success">Énergie &amp; climat</span></div>
+        </div>
+      </div>
+
+      <section aria-labelledby="contenus">
+        <h2 class="cl-section-title" id="contenus" style="text-align:center">Dans ce <span class="cl-section-title__accent">projet</span></h2>
+        <ol class="cl-pcard-list">
+          <li><a class="cl-pcard" href="#">
+            <span class="cl-wave cl-pcard__wave" aria-hidden="true"></span>
+            <span class="cl-pcard__body">
+              <span class="cl-pcard__meta"><span class="cl-pcard__num">01</span> Conte musical</span>
+              <span class="cl-pcard__title">Surhumains</span>
+              <span class="cl-pcard__hook">Un voyage en chansons à travers l’histoire de l’énergie.</span>
+              <span class="cl-pcard__cta">Écouter <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></span>
+            </span>
+          </a></li>
+          <li><a class="cl-pcard" href="#">
+            <span class="cl-wave cl-pcard__wave" aria-hidden="true"></span>
+            <span class="cl-pcard__body">
+              <span class="cl-pcard__meta"><span class="cl-pcard__num">02</span> Karaoké</span>
+              <span class="cl-pcard__title">Chanter avec Alice</span>
+              <span class="cl-pcard__hook">Les chansons du conte, paroles à l’écran.</span>
+              <span class="cl-pcard__cta">Regarder <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></span>
+            </span>
+          </a></li>
+          <li><div class="cl-pcard cl-pcard--soon">
+            <span class="cl-wave cl-pcard__wave" aria-hidden="true"></span>
+            <span class="cl-pcard__body">
+              <span class="cl-pcard__meta"><span class="cl-pcard__num">03</span> Livret</span>
+              <span class="cl-pcard__title">Le carnet d’enquête</span>
+              <span class="cl-pcard__hook">Jeux et repères pour prolonger l’écoute.</span>
+              <span class="cl-pcard__soon">Bientôt disponible</span>
+            </span>
+          </div></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <div class="cl-wave" style="--wave-from: var(--surface-invert); --wave-to: var(--surface)"></div>
+
+  <section class="cl-section-light">
+    <div class="cl-container">
+      <h2 class="cl-section-title" style="text-align:center">Planches et <span class="cl-section-title__accent">affichettes</span></h2>
+      <div class="cl-board-gallery cl-board-gallery--mixed">
+          <button type="button" class="cl-board-card" data-src="../assets/planche-bd-1.svg">
+            <span class="cl-board-card__thumb"><img src="../assets/planche-bd-1.svg" alt="" loading="lazy" /><span class="cl-board-card__badge">Planche 1</span></span>
+            <span class="cl-board-card__body">
+              <span class="cl-board-card__eyebrow">Affichette</span>
+              <span class="cl-board-card__title">Le pétrole</span>
+              <span class="cl-board-card__desc">Page simple</span>
+            </span>
+          </button>
+          <button type="button" class="cl-board-card" data-src="../assets/planche-bd-2.svg">
+            <span class="cl-board-card__thumb"><img src="../assets/planche-bd-2.svg" alt="" loading="lazy" /><span class="cl-board-card__badge">Planche 2</span></span>
+            <span class="cl-board-card__body">
+              <span class="cl-board-card__eyebrow">Affichette</span>
+              <span class="cl-board-card__title">Le charbon</span>
+              <span class="cl-board-card__desc">Page simple</span>
+            </span>
+          </button>
+          <button type="button" class="cl-board-card cl-board-card--wide" data-src="../assets/planche-bd-3.svg">
+            <span class="cl-board-card__thumb"><img src="../assets/planche-bd-3.svg" alt="" loading="lazy" /><span class="cl-board-card__badge">Planche 3</span></span>
+            <span class="cl-board-card__body">
+              <span class="cl-board-card__eyebrow">Affichette</span>
+              <span class="cl-board-card__title">La grande frise</span>
+              <span class="cl-board-card__desc">Double page</span>
+            </span>
+          </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="cl-wave" style="--wave-from: var(--surface); --wave-to: var(--accent)"></div>
+
+  <footer class="cl-footer">
+    <p class="cl-footer__tagline"><strong>Une création Clap ! Éditions — Surhumains</strong></p>
+    <a class="cl-footer__link" href="https://clapeditions.fr" target="_blank" rel="noopener">Site officiel Clap Éditions</a>
+    <p class="cl-footer__legal">Voir ce layout dans le thème : <a class="cl-footer__link" href="./projet?theme=clap">Clap ! Studio</a> · <a class="cl-footer__link" href="./projet?theme=conjugarium">Conjugarium</a> · <a class="cl-footer__link" href="./projet?theme=surhumains">Surhumains</a> · <a class="cl-footer__link" href="./projet?theme=observatoire">Observatoire</a> · <a class="cl-footer__link" href="./projet?theme=commentsaiton">Comment sait-on ?</a></p>
+    <p class="cl-footer__legal">© 2026 Clap ! Éditions — Tous droits réservés.</p>
+  </footer>
+</div>
+
+<script src="../components.js"></script>
+</body>
+</html>

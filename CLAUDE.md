@@ -18,8 +18,8 @@ d'usage documentés ici.
 
 - `design.md` — **à lire avant toute création** : principes, tokens, composants,
   comportements JS, layouts, accessibilité, thèmes. Fait foi en cas de doute.
-- `layouts/` — `podcast.html`, `musee.html`, `video.html` : **point de départ** de tout
-  nouveau support.
+- `layouts/` — `podcast.html`, `minisite.html`, `musee.html`, `video.html`, `projet.html`,
+  `embed.html` : **point de départ** de tout nouveau support.
 - `tokens.css` (valeurs + dérivations) · `themes/*.css` (un thème par projet) ·
   `components.css` (classes `.cl-*`) · `components.js` (comportements `data-cl-*`).
 - `index.html`, `<thème>.html` — styleguides vivants, publiés sur

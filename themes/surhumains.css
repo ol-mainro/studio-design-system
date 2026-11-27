@@ -69,6 +69,7 @@
   --divider-shape: var(--shape-flames);
   --divider-repeat: 1440px;
   --divider-repeat-mobile: 780px;
+  --divider-repeat-card: 520px;
   --wave-h: 105px;
   --wave-h-mobile: 64px;
 }
