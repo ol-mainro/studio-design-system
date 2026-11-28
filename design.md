@@ -843,8 +843,8 @@ abstrait ou ancien alias ; `defaut` retire l'attribut) les rejoue dans une autre
 **Pour créer un support : copier le layout le plus proche, remplacer le bloc JSON, les
 textes et les meta de partage, puis retirer ce qui ne sert pas.**
 
-Les styleguides les présentent en deux listes : les **layouts principaux** (Catalogue, Page
-projet, Minisite d'œuvre, Fiche de collection, dans cet ordre) puis les **layouts
+Les styleguides les présentent en deux listes : les **layouts principaux** (Catalogue, Fiche
+de collection, Minisite d'œuvre, Page projet, dans cet ordre) puis les **layouts
 secondaires** (tous les autres).
 
 ### `catalogue.html` — accueil du site du studio (charte par défaut)
