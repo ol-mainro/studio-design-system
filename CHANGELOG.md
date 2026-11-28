@@ -4,13 +4,10 @@ Numérotation `majeur.mineur.correctif`. Tant que la version commence par `0.`, 
 changement incompatible (classe, token ou attribut renommé ou supprimé) incrémente le
 mineur ; tout le reste incrémente le correctif.
 
-## 0.2.4
+## 0.2.3
 
 - Styleguides : la section « Layouts » est séparée en deux listes, **layouts principaux**
   (Catalogue, Page projet, Minisite d'œuvre, Fiche de collection) et **layouts secondaires**.
-
-## 0.2.3
-
 - **Site versionné** : chaque étiquette `vX.Y` est publiée à `/vX.Y` (`/v0.1`, `/v0.2`) ; la
   racine liste les versions ; les anciennes adresses sans numéro redirigent vers la
   dernière. `npm run build` / `npm run deploy` (`scripts/build-site.mjs`) ; `firebase deploy`

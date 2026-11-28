@@ -1,6 +1,6 @@
 {
   "name": "@clap-studio/design-system",
-  "version": "0.2.4",
+  "version": "0.2.3",
   "description": "Tokens, thèmes, composants CSS et comportements du studio Clap !",
   "private": true,
   "license": "UNLICENSED",
