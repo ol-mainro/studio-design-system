@@ -170,9 +170,9 @@
 
   /* ── Séparateur : arches alternées ── */
   --divider-shape: var(--shape-arches);
-  --divider-ratio: 2.05;   /* motif de 226px pour 110px de haut */
-  --wave-h: 110px;
-  --wave-h-mobile: 56px;
+  --divider-ratio: 4.47;   /* motif de 4 arches : 357px pour 80px de haut */
+  --wave-h: 80px;
+  --wave-h-mobile: 42px;
 }
 
 /* Variantes de la charte par défaut : seule la COULEUR DE COLLECTION change
@@ -239,11 +239,12 @@
    3. FORMES DE SÉPARATEUR — bibliothèque, réutilisable par tout thème
    ══════════════════════════════════════════════════════════════════════ */
 :root {
-  /* Arches alternées, une haute une basse — charte par défaut (site du studio).
-     Un motif = deux arches : viewBox 200×100, --divider-ratio 2.05.
-     Sommet à 8 unités du bord : le masque déborde d'1px, un sommet collé
-     au bord serait rogné. */
-  --shape-arches: url("data:image/svg+xml,%3Csvg preserveAspectRatio='none' viewBox='0 0 200 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 100V82C0 36 20 8 50 8s50 28 50 74c0-36 20-54 50-54s50 18 50 54v18z' fill='%23000'/%3E%3C/svg%3E");
+  /* Arches ovales — charte par défaut (maquettes du site du studio).
+     Un motif = quatre arches de largeurs, hauteurs et creux différents, chacune
+     un morceau d'ellipse plus haute que large : viewBox 670×150,
+     --divider-ratio 4.47. Sommets à 5 unités du bord : le masque déborde
+     d'1px, un sommet collé au bord serait rogné. */
+  --shape-arches: url("data:image/svg+xml,%3Csvg preserveAspectRatio='none' viewBox='0 0 670 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 150V118.7A85 131 0 0 1 160.8 129.3A90 199 0 0 1 327.9 130.6A80 111 0 0 1 484.1 140.5A100 196 0 0 1 670 118.7V150z' fill='%23000'/%3E%3C/svg%3E");
 
   /* Convention : chaque forme garde une marge vide au-dessus de son point le
      plus haut (~2 % de sa hauteur). Le masque déborde d'1px vers le haut

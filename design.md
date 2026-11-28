@@ -282,7 +282,7 @@ inversée : `.cl-more__card`).
 
 Réglages qu'un thème peut surcharger : `--heading-scale` (1, appliqué aux
 petits titres en police de titre), `--divider-ratio` (largeur d'un motif de
-séparateur divisée par sa hauteur : 9.6 ; défaut 2.05, dragee 7.11, lagon 13.71, iris 14.72),
+séparateur divisée par sa hauteur : 9.6 ; défaut 4.47, dragee 7.11, lagon 13.71, iris 14.72),
 `--on-surface-alt` (texte sur la seconde bande claire, `--primary`).
 
 ### Couleur principale et surfaces
@@ -440,8 +440,8 @@ La **forme** vient du thème (`--divider-shape`, appliquée en `mask-image`) ; l
 <div class="cl-wave" style="--wave-from: var(--surface); --wave-to: var(--surface-invert)"></div>
 ```
 
-Formes livrées : `--shape-arches` (arches alternées haute / basse, charte par défaut ; un
-motif = deux arches, SVG de 200 unités), `--shape-drips` (coulures, agrume),
+Formes livrées : `--shape-arches` (arches ovales à hauteurs et creux variables, charte par
+défaut ; un motif = quatre arches, SVG de 670 unités), `--shape-drips` (coulures, agrume),
 `--shape-clouds` (nuages, dragee), `--shape-flames` (flammes, lagon), `--shape-blobs`
 (gouttes, iris). Convention : un SVG de 1920 unités de large (sauf les arches), calé sur
 son bord bas, sans couleur propre, avec une **marge vide au-dessus de son point le plus haut**
@@ -1024,7 +1024,7 @@ D'après les maquettes 2026-12 du site du studio. Fond blanc, noir `#1A1A1B` pou
 et les bandes de rupture, violet `#A08FF9` pour l'accent, la seconde bande claire et la
 couleur de collection ; `--accent-ink` `#2309AA` (12,4:1 sur blanc, 4,6:1 sur le violet) ;
 texte sur violet en noir (6,5:1). Lexend partout, titres de section en capitales
-(`--title-transform`). Séparateur **arches** (`--divider-ratio` 2.05, `--wave-h` 110px).
+(`--title-transform`). Séparateur **arches** (`--divider-ratio` 4.47, `--wave-h` 80px, `--wave-h-mobile` 42px).
 Logo `assets/clap-logo-studio.png`. Le texte blanc des tuiles (2,7:1 sur le violet) suit les
 maquettes : grand texte gras.
 

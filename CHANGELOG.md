@@ -6,6 +6,10 @@ mineur ; tout le reste incrémente le correctif.
 
 ## 0.2.3
 
+- Charte par défaut : séparateur **arches** redessiné d'après les maquettes — arches ovales,
+  sommets et creux à niveaux variables, motif de quatre arches (SVG 670×150,
+  `--divider-ratio` 4.47) ; arches 25 % plus fréquentes (~89px chacune) ; `--wave-h`
+  110 → 80px, `--wave-h-mobile` 56 → 42px.
 - Styleguides : la section « Layouts » est séparée en deux listes, **layouts principaux**
   (Catalogue, Fiche de collection, Minisite d'œuvre, Page projet) et **layouts secondaires**.
 - **Site versionné** : chaque étiquette `vX.Y` est publiée à `/vX.Y` (`/v0.1`, `/v0.2`) ; la
