@@ -18,11 +18,13 @@ d'usage documentés ici.
 
 - `design.md` — **à lire avant toute création** : principes, tokens, composants,
   comportements JS, layouts, accessibilité, thèmes. Fait foi en cas de doute.
-- `layouts/` — `catalogue.html`, `collection.html`, `podcast.html`, `minisite.html`,
+- `layouts/` — `catalogue.html`, `serie.html`, `apropos.html`, `podcast.html`, `minisite.html`,
   `musee.html`, `video.html` (vidéos auto-hébergées), `video-youtube.html` (vidéos YouTube),
   `projet.html`, `embed.html` : **point de départ** de tout
   nouveau support.
 - `chartes.json` — quelle charte pour quel projet / contenu du flux (édité via `/chartes`).
+- `CHANGELOG.md` — journal des versions, publié sur `/releases` (une ancre `#vX.Y.Z` par
+  version).
 - `tokens.css` (socle, dérivations, charte par défaut et variantes) · `themes/*.css` (une
   charte par fichier, noms abstraits) ·
   `components.css` (classes `.cl-*`) · `components.js` (comportements `data-cl-*`).
@@ -41,7 +43,7 @@ d'usage documentés ici.
    passent par les tokens. Les composants ne lisent jamais les primitives (`--clap-*`,
    `--cjg-*`, `--shm-*`, `--obs-*`, `--cso-*`).
 4. **Respecter les principes** (§ 1) : un seul bouton d'accent plein par zone, une seule
-   bande `.cl-section-invert` par page (sauf l'accueil du studio), une `.cl-wave` à chaque changement de fond (pied de
+   bande `.cl-section-invert` par page, une `.cl-wave` à chaque changement de fond (pied de
    page compris), un seul point de rupture mobile (`max-width: 600px`), `--accent-ink` pour
    l'accent en texte sur fond clair.
 5. **Charte = identité du projet.** La charte d'un projet se lit dans `chartes.json`

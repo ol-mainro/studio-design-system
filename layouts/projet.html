@@ -39,14 +39,14 @@
 <script src="../styleguide/nav.js"></script>
 <div class="cl-page">
 
-  <!-- ═══ Menu : tuiles de collection, chacune dans sa charte ═══ -->
-  <button type="button" class="cl-burger" data-cl-menu-toggle="#menu" aria-expanded="false" aria-controls="menu" aria-label="Menu des collections"><svg class="cl-ico cl-when-closed" aria-hidden="true"><use href="#cl-i-list"/></svg><svg class="cl-ico cl-when-open" aria-hidden="true"><use href="#cl-i-close"/></svg><span class="cl-burger__label cl-when-closed">Collections</span><span class="cl-burger__label cl-when-open">Fermer</span></button>
-  <div class="cl-menu cl-invert" id="menu" data-theme="defaut" role="dialog" aria-modal="true" aria-label="Toutes les collections" inert>
+  <!-- ═══ Menu : tuiles de série, chacune dans sa charte ═══ -->
+  <button type="button" class="cl-burger" data-cl-menu-toggle="#menu" aria-expanded="false" aria-controls="menu" aria-label="Menu des séries"><svg class="cl-ico cl-when-closed" aria-hidden="true"><use href="#cl-i-list"/></svg><svg class="cl-ico cl-when-open" aria-hidden="true"><use href="#cl-i-close"/></svg><span class="cl-burger__label cl-when-closed">Séries</span><span class="cl-burger__label cl-when-open">Fermer</span></button>
+  <div class="cl-menu cl-invert" id="menu" data-theme="defaut" role="dialog" aria-modal="true" aria-label="Toutes les séries" inert>
     <div class="cl-menu__inner">
       <div class="cl-menu__head">
-        <a class="cl-menu__brand" href="#"><img src="../assets/clap-logo.png" alt="" width="44" height="44" /><span>Nos collections<small>Aventures audio &amp; podcasts pour les enfants</small></span></a>
+        <a class="cl-menu__brand" href="#"><img src="../assets/clap-logo.png" alt="" width="44" height="44" /><span>Nos séries<small>Aventures audio &amp; podcasts pour les enfants</small></span></a>
       </div>
-      <nav class="cl-tile-grid" aria-label="Collections">
+      <nav class="cl-tile-grid" aria-label="Séries">
         <a class="cl-tile cl-tile--current" data-theme="lagon" href="#" aria-current="page">
           <div class="cl-tile__art">
             <img class="cl-tile__img" src="../assets/surhumains-cover.jpg" alt="" loading="lazy" />
@@ -94,13 +94,13 @@
   <!-- ═══ Entête du site : logo, navigation ; burger + menu plein écran sous 600px ═══ -->
   <header class="cl-header cl-header--site">
     <a class="cl-logo" href="./catalogue"><img src="../assets/clap-logo-studio.png" alt="Clap ! — accueil" width="409" height="126" /></a>
-    <nav class="cl-nav" aria-label="Navigation principale"><ul class="cl-nav__list"><li><a class="cl-nav__link" href="./catalogue#collections">Nos créations audio</a></li><li><a class="cl-nav__link" href="./catalogue#apropos">À propos</a></li><li><a class="cl-nav__link" href="#contact">Contact</a></li></ul></nav>
+    <nav class="cl-nav" aria-label="Navigation principale"><ul class="cl-nav__list"><li><a class="cl-nav__link" href="./catalogue#series">Nos séries</a></li><li><a class="cl-nav__link" href="./apropos">À propos</a></li><li><a class="cl-nav__link" href="https://clapeditions.fr" target="_blank" rel="noopener">Clap&nbsp;! Éditions<span class="cl-sr-only"> (nouvel onglet)</span></a></li></ul></nav>
     <button type="button" class="cl-burger cl-burger--inline" data-cl-menu-toggle="#menu-site" aria-expanded="false" aria-controls="menu-site" aria-label="Menu"><svg class="cl-ico cl-when-closed" aria-hidden="true"><use href="#cl-i-menu"/></svg><svg class="cl-ico cl-when-open" aria-hidden="true"><use href="#cl-i-close"/></svg></button>
   </header>
   <div class="cl-menu cl-invert" id="menu-site" data-theme="defaut" role="dialog" aria-modal="true" aria-label="Menu" inert>
     <div class="cl-menu__inner">
       <div class="cl-menu__head"><a class="cl-menu__brand" href="./catalogue">Clap !<small>Créations audio pour les enfants</small></a></div>
-      <nav class="cl-menu__nav" aria-label="Navigation principale"><ul><li><a href="./catalogue#collections">Nos créations audio</a></li><li><a href="./catalogue#apropos">À propos</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+      <nav class="cl-menu__nav" aria-label="Navigation principale"><ul><li><a href="./catalogue#series">Nos séries</a></li><li><a href="./apropos">À propos</a></li><li><a href="https://clapeditions.fr" target="_blank" rel="noopener">Clap&nbsp;! Éditions<span class="cl-sr-only"> (nouvel onglet)</span></a></li></ul></nav>
     </div>
   </div>
   <div class="cl-wave" style="--wave-from: var(--surface); --wave-to: var(--surface-invert)"></div>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr" data-nav-label="Notes de version">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Notes de version — Clap ! Design System</title>
+<meta name="description" content="Toutes les versions du design system Clap ! et leurs changements, une ancre par version." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css" />
+<style>
+  /* Notes de version — HORS design system. Source unique : CHANGELOG.md. */
+  .rn-wrap { max-width: var(--wide-max); margin: 0 auto; padding: var(--sp-10) var(--sp-4) var(--sp-16); display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+  .rn-head { grid-column: 1 / -1; display: flex; flex-direction: column; gap: var(--sp-3); }
+  .rn-toc { position: sticky; top: calc(var(--sg-bar-h, 0px) + var(--sp-6)); display: flex; flex-direction: column; gap: var(--sp-1); }
+  .rn-toc h2 { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: var(--ls-chip); color: var(--text-3); margin-bottom: var(--sp-2); }
+  .rn-toc a { display: flex; justify-content: space-between; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-sm); color: var(--text-2); text-decoration: none; font-size: var(--fs-ui); }
+  .rn-toc a:hover { background: var(--surface-sunken); color: var(--text-1); }
+  .rn-toc a[aria-current="true"] { background: var(--surface-sunken); color: var(--text-1); font-weight: 600; }
+  .rn-toc a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .rn-toc small { color: var(--text-3); font-size: var(--fs-2xs); }
+  .rn-list { display: flex; flex-direction: column; gap: var(--sp-12); }
+  .rn-intro { color: var(--text-2); font-size: var(--fs-sm); }
+  .rn-version { display: flex; flex-direction: column; gap: var(--sp-4); padding-top: var(--sp-8); border-top: 1px solid var(--border-hairline); }
+  .rn-version__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+  .rn-version__head h2 { font-size: var(--fs-xl); font-weight: 700; color: var(--text-1); margin: 0; }
+  .rn-version__date { color: var(--text-3); font-size: var(--fs-sm); }
+  .rn-copy { margin-left: auto; }
+  .rn-body { display: flex; flex-direction: column; gap: var(--sp-3); color: var(--text-2); max-width: 75ch; }
+  .rn-body h3 { font-size: var(--fs-md); font-weight: 600; color: var(--text-1); margin-top: var(--sp-4); }
+  .rn-body ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--sp-2); }
+  .rn-body strong { color: var(--text-1); }
+  .rn-body code { font-size: .88em; overflow-wrap: anywhere; background: var(--surface-sunken); padding: .05em .35em; border-radius: var(--r-xs); }
+  [id] { scroll-margin-top: calc(var(--sg-bar-h, 0px) + var(--sp-4)); }
+  @media (max-width: 600px) {
+    .rn-wrap { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+    .rn-toc { position: static; flex-direction: row; flex-wrap: wrap; }
+    .rn-toc h2 { width: 100%; margin: 0; }
+    .rn-toc a { border: 1px solid var(--border-hairline); }
+    .rn-toc small { display: none; }
+  }
+</style>
+</head>
+<body>
+<script src="./styleguide/nav.js"></script>
+<div class="rn-wrap">
+  <header class="rn-head">
+    <p class="cl-meta">Clap ! Design System</p>
+    <h1 class="cl-title-pro">Notes de version</h1>
+    <p class="cl-desc">Chaque version a son ancre : <code>/releases#v0.3.0</code> pour une version précise, <code>/releases#v0.3</code> pour le dernier correctif de la 0.3. Source : <code>CHANGELOG.md</code> du dépôt.</p>
+  </header>
+  <nav class="rn-toc" aria-label="Versions"><h2>Versions</h2></nav>
+  <main class="rn-list" id="notes"><p class="rn-intro" role="status">Chargement…</p></main>
+</div>
+
+<script src="./components.js"></script>
+<script>
+(function () {
+  'use strict';
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var slug = function (s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+  // Markdown du journal : **gras**, `code`, [lien](url). Le texte est échappé d'abord.
+  var inline = function (s) {
+    return esc(s)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\[([^\]]+)\]\((https?:[^)\s]+|\.?\/[^)\s]*|#[^)\s]*)\)/g, '<a href="$2">$1</a>');
+  };
+
+  // Découpe : intro (avant le premier « ## »), puis une entrée par « ## X.Y.Z [— date] ».
+  function parse(md) {
+    var lines = md.replace(/\r/g, '').split('\n'), intro = [], versions = [], cur = null;
+    lines.forEach(function (l) {
+      var m = l.match(/^## +(\d+\.\d+\.\d+)(?:\s+[—–-]\s+(.+))?\s*$/);
+      if (m) { cur = { v: m[1], date: m[2] || '', lines: [] }; versions.push(cur); return; }
+      if (/^# /.test(l)) return;
+      (cur ? cur.lines : intro).push(l);
+    });
+    return { intro: intro, versions: versions };
+  }
+
+  // Blocs : paragraphes, listes « - » (lignes de suite indentées), sous-titres « ### ».
+  function blocks(lines, prefix) {
+    var out = [], para = [], list = null, item = null;
+    var flushPara = function () { if (para.length) out.push('<p>' + inline(para.join(' ')) + '</p>'); para = []; };
+    var flushList = function () { if (item !== null) list.push(item); if (list) out.push('<ul>' + list.map(function (i) { return '<li>' + inline(i) + '</li>'; }).join('') + '</ul>'); list = null; item = null; };
+    lines.forEach(function (l) {
+      var h = l.match(/^### +(.+)$/), li = l.match(/^- +(.*)$/);
+      if (h) { flushPara(); flushList(); out.push('<h3 id="' + prefix + '-' + slug(h[1]) + '">' + inline(h[1]) + '</h3>'); }
+      else if (li) { flushPara(); if (!list) list = []; if (item !== null) list.push(item); item = li[1]; }
+      else if (/^\s+\S/.test(l) && item !== null) { item += ' ' + l.trim(); }
+      else if (!l.trim()) { flushPara(); flushList(); }
+      else { flushList(); para.push(l.trim()); }
+    });
+    flushPara(); flushList();
+    return out.join('');
+  }
+
+  var main = document.getElementById('notes'), toc = document.querySelector('.rn-toc');
+
+  function goToHash() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (!h) return;
+    var el = document.getElementById(h);
+    // #v0.3 : dernier correctif publié de la 0.3 (le journal est du plus récent au plus ancien).
+    if (!el && /^v\d+\.\d+$/.test(h)) el = main.querySelector('[id^="' + h + '."]');
+    if (!el) return;
+    el.scrollIntoView();
+    var sec = el.closest('.rn-version');
+    toc.querySelectorAll('a').forEach(function (a) { a.setAttribute('aria-current', String(!!sec && a.hash === '#' + sec.id)); });
+  }
+
+  fetch('./CHANGELOG.md', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (md) {
+      var data = parse(md);
+      main.innerHTML = '<div class="rn-intro">' + blocks(data.intro, 'intro') + '</div>' + data.versions.map(function (v, i) {
+        var id = 'v' + v.v;
+        return '<section class="rn-version" id="' + id + '" aria-labelledby="' + id + '-t">' +
+          '<div class="rn-version__head"><h2 id="' + id + '-t">' + esc(v.v) + '</h2>' +
+          (i === 0 ? '<span class="cl-badge">Dernière version</span>' : '') +
+          (v.date ? '<span class="rn-version__date">' + esc(v.date) + '</span>' : '') +
+          '<button type="button" class="cl-btn cl-btn--soft rn-copy" data-copy="' + id + '">Copier le lien</button></div>' +
+          '<div class="rn-body">' + blocks(v.lines, id) + '</div></section>';
+      }).join('');
+      toc.insertAdjacentHTML('beforeend', data.versions.map(function (v, i) {
+        return '<a href="#v' + esc(v.v) + '">' + esc(v.v) + (i === 0 ? ' <small>dernière</small>' : (v.date ? ' <small>' + esc(v.date) + '</small>' : '')) + '</a>';
+      }).join(''));
+      goToHash();
+    })
+    .catch(function () { main.innerHTML = '<p class="rn-intro" role="status">Journal des versions introuvable (CHANGELOG.md).</p>'; });
+
+  window.addEventListener('hashchange', goToHash);
+
+  main.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copy]');
+    if (!b) return;
+    var url = location.href.split('#')[0] + '#' + b.dataset.copy;
+    history.replaceState(null, '', '#' + b.dataset.copy);
+    goToHash();
+    var done = function (txt) { b.textContent = txt; setTimeout(function () { b.textContent = 'Copier le lien'; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { done('Lien copié'); }, function () { done('Copie refusée'); });
+    else done('Copie indisponible');
+  });
+})();
+</script>
+</body>
+</html>

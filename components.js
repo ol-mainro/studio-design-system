@@ -15,6 +15,7 @@
  *   ClapMenu      menu plein écran
  *   ClapVideoMini mini-fenêtre vidéo qui suit le défilement
  *   ClapReadMore  texte replié « Lire plus » sous 600px
+ *   ClapCarousel  diaporama (défilement aimanté, flèches, sans lecture auto)
  *   ClapCharte    charte d'un projet ou d'un contenu (chartes.json)
  *   (et la règle « un seul son à la fois » entre audio et vidéo)
  *   ClapQR        QR code de partage (rendu, carte PNG, impression…)
@@ -1512,6 +1513,70 @@
     return { init: init, toggle: function (b, o) { b = resolve(b); if (b) toggle(b, o); } };
   })();
 
+
+  /* ════════════════════════════════════════════════════════════════════
+     ClapCarousel — diaporama de l'accueil.
+       <section class="cl-carousel" data-cl-carousel aria-roledescription="carrousel" aria-label="À la une">
+         <ul class="cl-carousel__track">
+           <li class="cl-carousel__slide">…</li>
+         </ul>
+         <button type="button" class="cl-carousel__nav cl-carousel__nav--prev" data-cl-carousel-prev aria-label="Diapositive précédente">…</button>
+         <button type="button" class="cl-carousel__nav cl-carousel__nav--next" data-cl-carousel-next aria-label="Diapositive suivante">…</button>
+       </section>
+     Le défilement (doigt, trackpad) est natif, aimanté par diapo. Les
+     flèches passent d'une diapo à l'autre ; elles disparaissent aux bouts
+     et quand il n'y a qu'une diapo. Les diapos hors champ sont inertes
+     (ni focus, ni lecture vocale). Pas de défilement automatique.
+     ════════════════════════════════════════════════════════════════════ */
+
+  var Carousel = (function () {
+    function create(root) {
+      var track = $('.cl-carousel__track', root);
+      if (!track || root._clCarousel) return;
+      var slides = $$('.cl-carousel__slide', track);
+      var prev = $('[data-cl-carousel-prev]', root), next = $('[data-cl-carousel-next]', root);
+      var index = 0, raf = 0;
+      root._clCarousel = true;
+      root.classList.toggle('cl-carousel--single', slides.length < 2);
+      slides.forEach(function (sl, i) {
+        sl.setAttribute('role', 'group');
+        sl.setAttribute('aria-roledescription', 'diapositive');
+        if (!sl.hasAttribute('aria-label')) sl.setAttribute('aria-label', (i + 1) + ' sur ' + slides.length);
+      });
+      function current() { return Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / (track.clientWidth || 1)))); }
+      function sync() {
+        index = current();
+        slides.forEach(function (sl, i) {
+          var on = i === index;
+          sl.inert = !on;
+          if (on) sl.removeAttribute('aria-hidden'); else sl.setAttribute('aria-hidden', 'true');
+        });
+        if (prev) prev.disabled = index <= 0;
+        if (next) next.disabled = index >= slides.length - 1;
+      }
+      function go(i) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+      }
+      track.addEventListener('scroll', function () {
+        if (raf) return;
+        raf = requestAnimationFrame(function () { raf = 0; sync(); });
+      }, { passive: true });
+      if (prev) prev.addEventListener('click', function () { go(index - 1); });
+      if (next) next.addEventListener('click', function () { go(index + 1); });
+      root.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+      });
+      window.addEventListener('resize', function () { track.scrollLeft = index * track.clientWidth; });
+      sync();
+      root.clCarousel = { go: go, get index() { return index; } };
+    }
+    function init() { $$('[data-cl-carousel]').forEach(create); }
+    return { init: init, create: function (el) { el = resolve(el); if (el) create(el); } };
+  })();
+
   /* ════════════════════════════════════════════════════════════════════
      ClapCharte — quelle charte pour quel projet ou contenu.
      Lit chartes.json (projets et contenus du flux → nom de charte) :
@@ -1572,11 +1637,12 @@
   window.ClapMenu = Menu;
   window.ClapVideoMini = VideoMini;
   window.ClapReadMore = ReadMore;
+  window.ClapCarousel = Carousel;
   window.ClapCharte = Charte;
   window.Clap = {
     lightbox: Lightbox, modal: Modal, toast: Toast, tabs: Tabs, audio: Audio, viewer: Viewer,
     fullscreen: Fullscreen, video: Video, qr: QR, icons: Icons, menu: Menu, videoMini: VideoMini,
-    readMore: ReadMore, charte: Charte,
+    readMore: ReadMore, carousel: Carousel, charte: Charte,
     util: { formatTime: formatTime, escapeHTML: escapeHTML, richText: richText, readJSON: readJSON }
   };
 
@@ -1592,6 +1658,7 @@
     Menu.init();
     VideoMini.init();
     ReadMore.init();
+    Carousel.init();
     exclusivePlayback();
     if ($('[data-cl-tracks]')) Audio.init();
     if ($('[data-cl-viewer]') && Audio.tracks.length) Viewer.init();

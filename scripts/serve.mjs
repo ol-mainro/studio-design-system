@@ -1,6 +1,6 @@
 // Serveur de développement — HORS design system.
 // Applique les redirections et réécritures de firebase.json (URL propres :
-// /defaut, /lagon, /chartes, /layouts/collection…, motifs :nom et :nom*) et
+// /defaut, /lagon, /chartes, /layouts/serie…, motifs :nom et :nom*) et
 // relit les fichiers à chaque requête (pas de cache).
 // Usage : npm run dev [-- --port 5000]          le dépôt (version en cours)
 //         npm run dev -- --dir dist             le site versionné construit (npm run build)

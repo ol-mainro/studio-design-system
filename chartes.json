@@ -11,27 +11,27 @@
     "ocean": {
       "label": "Océan",
       "fichier": "tokens.css",
-      "description": "Défaut, couleur de collection bleue."
+      "description": "Défaut, couleur de série bleue."
     },
     "braise": {
       "label": "Braise",
       "fichier": "tokens.css",
-      "description": "Défaut, couleur de collection rouge."
+      "description": "Défaut, couleur de série rouge."
     },
     "menthe": {
       "label": "Menthe",
       "fichier": "tokens.css",
-      "description": "Défaut, couleur de collection turquoise."
+      "description": "Défaut, couleur de série turquoise."
     },
     "bonbon": {
       "label": "Bonbon",
       "fichier": "tokens.css",
-      "description": "Défaut, couleur de collection rose : fiche « produit » des maquettes 2026-12."
+      "description": "Défaut, couleur de série rose : fiche « produit » des maquettes 2026-12."
     },
     "soleil": {
       "label": "Soleil",
       "fichier": "tokens.css",
-      "description": "Défaut, couleur de collection jaune."
+      "description": "Défaut, couleur de série jaune."
     },
     "dragee": {
       "label": "Dragée",

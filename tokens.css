@@ -56,12 +56,12 @@
   --wave-h-mobile: 50px;
   --divider-shape: var(--shape-drips);
   --divider-ratio: 9.6;     /* largeur d'un motif = hauteur × ratio : forme jamais étirée */
-  --collection: var(--accent);         /* couleur d'une collection : fond de fiche, tuile */
-  --on-collection: var(--on-accent);   /* texte posé sur la couleur de collection */
-  --on-collection-muted: var(--on-accent-muted);
-  --on-collection-track: var(--on-accent-track);
-  --tile-ink: var(--on-collection);    /* texte posé sur la couleur d'une tuile */
-  --tile-cap: #FFFFFF;                 /* haut blanc des tuiles en arche */
+  --serie: var(--accent);         /* couleur d'une série : fond de page série, tuile */
+  --on-serie: var(--on-accent);   /* texte posé sur la couleur de série */
+  --on-serie-muted: var(--on-accent-muted);
+  --on-serie-track: var(--on-accent-track);
+  --tile-ink: var(--on-serie);    /* texte posé sur la couleur d'une tuile */
+  --tile-cap: #FFFFFF;                 /* fond clair des cartes de renvoi sur une bande de couleur */
   --accent-on-invert: var(--accent);   /* accent en texte dans une zone inversée */
   --on-primary-invert: var(--clap-navy);   /* texte d'un bouton plein en zone inversée */
   --accent-ink-raised: var(--accent-ink);  /* accent en texte sur une carte blanche, même posée dans une zone inversée */
@@ -120,7 +120,7 @@
    propre colle à celle-ci. Le système reste CLAIR : fond blanc, noir pour
    le contenu et la bande de rupture, violet pour ce qui s'actionne.
    Les variantes (ocean, braise, menthe, bonbon, soleil) ne changent que
-   la couleur de collection : déclarées ici, surchargées juste après.
+   la couleur de série : déclarées ici, surchargées juste après.
    ══════════════════════════════════════════════════════════════════════ */
 :root:not([data-theme]),
 [data-theme="defaut"],
@@ -153,10 +153,10 @@
   --accent-hover: var(--clap-violet-hover);
   --on-accent: var(--clap-ink);         /* 6,5:1 */
   --accent-ink: var(--clap-violet-ink);
-  --collection: var(--clap-violet);     /* fond de fiche, tuile */
-  --on-collection: var(--clap-ink);
-  --on-collection-muted: rgba(26, 26, 27, 0.72);
-  --on-collection-track: rgba(26, 26, 27, 0.3);
+  --serie: var(--clap-violet);     /* fond de page série, tuile */
+  --on-serie: var(--clap-ink);
+  --on-serie-muted: rgba(26, 26, 27, 0.72);
+  --on-serie-track: rgba(26, 26, 27, 0.3);
   --tile-ink: var(--clap-white);        /* texte des tuiles : blanc, comme les maquettes */
   --on-primary-invert: var(--clap-ink);
 
@@ -175,25 +175,25 @@
   --wave-h-mobile: 42px;
 }
 
-/* Variantes de la charte par défaut : seule la COULEUR DE COLLECTION change
-   (fond de fiche, tuile). L'accent reste violet : boutons, lecture, liens.
+/* Variantes de la charte par défaut : seule la COULEUR DE SÉRIE change
+   (fond de page série, tuile). L'accent reste violet : boutons, lecture, liens.
    bonbon = maquette « produit » (adaptations 2026-12). Texte des tuiles en
-   blanc (maquettes) ; --on-collection passe AA pour le texte de la fiche. */
+   blanc (maquettes) ; --on-serie passe AA pour le texte de la fiche. */
 [data-theme="ocean"] {
-  --collection: #016EED;
-  --on-collection: var(--clap-white);   /* 4,7:1 */
-  --on-collection-muted: rgba(255, 255, 255, 0.82);
-  --on-collection-track: rgba(255, 255, 255, 0.35);
+  --serie: #016EED;
+  --on-serie: var(--clap-white);   /* 4,7:1 */
+  --on-serie-muted: rgba(255, 255, 255, 0.82);
+  --on-serie-track: rgba(255, 255, 255, 0.35);
 }
 [data-theme="braise"] {
-  --collection: #F43A20;
-  --on-collection: #000000;             /* 5,0:1 */
-  --on-collection-muted: rgba(0, 0, 0, 0.75);
-  --on-collection-track: rgba(0, 0, 0, 0.3);
+  --serie: #F43A20;
+  --on-serie: #000000;             /* 5,0:1 */
+  --on-serie-muted: rgba(0, 0, 0, 0.75);
+  --on-serie-track: rgba(0, 0, 0, 0.3);
 }
-[data-theme="menthe"] { --collection: #63C1C8; }   /* encre 8,3:1 */
-[data-theme="bonbon"] { --collection: #F691BF; }   /* encre 8,1:1 */
-[data-theme="soleil"] { --collection: #F3CF37; }   /* encre 11,4:1 */
+[data-theme="menthe"] { --serie: #63C1C8; }   /* encre 8,3:1 */
+[data-theme="bonbon"] { --serie: #F691BF; }   /* encre 8,1:1 */
+[data-theme="soleil"] { --serie: #F3CF37; }   /* encre 11,4:1 */
 
 /* ══════════════════════════════════════════════════════════════════════
    2 ter. ZONE INVERSÉE
@@ -344,11 +344,15 @@
   --logo-h: 4.5rem;            /* logo de l'entête */
   --logo-h-mobile: 4rem;       /* ≈ 210px de large, comme la maquette mobile */
   --tile-max: 20rem;           /* tuile, portrait, carte en colonne sous 600px */
+  --tile-min: 14rem;           /* largeur mini d'une tuile de série : 4 par rangée à 1100px */
+  --tile-ratio: 7 / 11;        /* tuile de série portrait (visuels 291 × 458) */
+  --episode-thumb: 9.5rem;     /* vignette d'épisode (.cl-playlist--episodes) */
+  --dock-play: 56px;           /* lecture du lecteur ancré, disque d'accent */
 
   /* Breakpoint unique : @media (max-width: 600px) */
 }
 
 @media (max-width: 600px) {
-  :root { --player-h: 116px; --player-btn: 64px; --fs-title-board: 1.6rem; --vplayer-big: 72px; --vplayer-play: 48px; }
+  :root { --player-h: 116px; --player-btn: 64px; --fs-title-board: 1.6rem; --vplayer-big: 72px; --vplayer-play: 48px; --episode-thumb: 5.5rem; --dock-play: 48px; }
 }
 

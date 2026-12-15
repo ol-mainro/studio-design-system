@@ -7,7 +7,6 @@
       "firebase.json",
       ".firebaserc",
       "design.md",
-      "CHANGELOG.md",
       "package.json",
       "scripts/**",
       "CLAUDE.md",
@@ -15,7 +14,8 @@
       "**/.*",
       "**/.*/**",
       "**/node_modules/**",
-      "adaptations-2026-12/**"
+      "adaptations-2026-12/**",
+      "adaptations-2026-12b/**"
     ],
     "redirects": [
       {
@@ -139,13 +139,38 @@
         "type": 301
       },
       {
+        "source": "/layouts/collection",
+        "destination": "/layouts/serie",
+        "type": 301
+      },
+      {
         "source": "/layouts/collection/",
-        "destination": "/layouts/collection",
+        "destination": "/layouts/serie",
+        "type": 301
+      },
+      {
+        "source": "/layouts/collection.html",
+        "destination": "/layouts/serie",
+        "type": 301
+      },
+      {
+        "source": "/layouts/serie/",
+        "destination": "/layouts/serie",
+        "type": 301
+      },
+      {
+        "source": "/layouts/apropos/",
+        "destination": "/layouts/apropos",
         "type": 301
       },
       {
         "source": "/chartes/",
         "destination": "/chartes",
+        "type": 301
+      },
+      {
+        "source": "/releases/",
+        "destination": "/releases",
         "type": 301
       },
       {
@@ -208,12 +233,20 @@
         "destination": "/layouts/catalogue.html"
       },
       {
-        "source": "/layouts/collection",
-        "destination": "/layouts/collection.html"
+        "source": "/layouts/serie",
+        "destination": "/layouts/serie.html"
+      },
+      {
+        "source": "/layouts/apropos",
+        "destination": "/layouts/apropos.html"
       },
       {
         "source": "/chartes",
         "destination": "/chartes.html"
+      },
+      {
+        "source": "/releases",
+        "destination": "/releases.html"
       },
       {
         "source": "/layouts/video-youtube",
@@ -240,7 +273,7 @@
         ]
       },
       {
-        "source": "/@(defaut|bonbon|dragee|lagon|agrume|iris|chartes)",
+        "source": "/@(defaut|bonbon|dragee|lagon|agrume|iris|chartes|releases)",
         "headers": [
           {
             "key": "Cache-Control",
@@ -259,6 +292,15 @@
       },
       {
         "source": "/chartes.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/CHANGELOG.md",
         "headers": [
           {
             "key": "Cache-Control",

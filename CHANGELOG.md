@@ -4,6 +4,43 @@ Numérotation `majeur.mineur.correctif`. Tant que la version commence par `0.`, 
 changement incompatible (classe, token ou attribut renommé ou supprimé) incrémente le
 mineur ; tout le reste incrémente le correctif.
 
+Ce journal est publié tel quel sur la page [Notes de version](https://clap-design-system.web.app/releases) : une entrée
+`## X.Y.Z` (suivie, si on veut, de ` — AAAA-MM-JJ`) devient l'ancre `#vX.Y.Z` ; `#vX.Y`
+mène au dernier correctif de la version mineure.
+
+## 0.3.0 — 2026-12-15
+
+Adaptations 2026-12b (maquettes STQ : accueil, série, à propos, visuels de blocs).
+
+- **« Collection » devient « série »** (changement incompatible) : `--collection` →
+  `--serie`, `--on-collection(-muted|-track)` → `--on-serie(-muted|-track)`,
+  `.cl-section-collection` → `.cl-section-serie` ; `layouts/collection.html` →
+  `layouts/serie.html` (`/layouts/collection` redirige) ; ancres `#page-serie`,
+  `#tuiles-de-serie` (les anciennes y mènent encore). `.cl-footer--collection` est supprimé
+  (pied de page clair `.cl-footer--site`).
+- **Tuile de série** `.cl-tile--serie` (remplace `.cl-tile--arch`, supprimée) : rectangle
+  portrait à la couleur de la série ; visuel fourni entier (texte incrusté, `alt` complet) ou
+  texte centré à l'encre `--on-serie` ; grille `.cl-tile-grid--catalog` à 4 par rangée.
+  Tokens `--tile-min`, `--tile-ratio`.
+- **Diaporama** `.cl-carousel` + module `ClapCarousel` (`data-cl-carousel`) : défilement
+  aimanté, flèches en HTML, ← / →, diapos hors champ inertes, sans lecture automatique ;
+  bouton Lecture `.cl-btn--play` posé sur le visuel.
+- **Bandeau de série** optionnel `.cl-serie-banner` : le haut du visuel est découpé à la
+  forme de séparateur de la charte (masque), sans vague ni couleur à accorder.
+- **Page série** : `.cl-serie`, rangée d'intro `.cl-serie-intro`, liste d'épisodes
+  `.cl-playlist--episodes` (`.cl-row__media`, `.cl-row__overlay`, token `--episode-thumb`),
+  carte image `.cl-more__card--image`, titre discret `.cl-section-title--sm`.
+- **Page à propos** (`layouts/apropos.html`) : équipe sur la bande de série, portraits
+  5 / 6 à cadre `--portrait-frame`, `.cl-portrait__body`.
+- **Navigation du site** : « Nos séries | À propos | Clap ! Éditions » (séparateur « | »)
+  dans tous les layouts ; accueil sans à propos ni équipe (une seule bande noire).
+- **Lecteur ancré** à trois zones : `.cl-player__now`, `.cl-player__controls` (précédente,
+  lecture sur disque d'accent, suivante), `.cl-player__clock` ; token `--dock-play`.
+- Visuels fournis dans `assets/series/` (démo).
+- **Notes de version** : page `/releases` (`releases.html`, hors design system) qui publie ce
+  journal, une ancre par version (`/releases#v0.3.0`, `#v0.3` pour le dernier correctif) ;
+  lien dans la barre du design system et sur la page des versions.
+
 ## 0.2.3
 
 - Charte par défaut : séparateur **arches** redessiné d'après les maquettes — arches ovales,

@@ -23,8 +23,9 @@ if (!tags.length) throw new Error('Aucune étiquette vX.Y : rien à publier.');
 const latest = tags[tags.length - 1];
 
 // Fichiers du dépôt qui ne sont pas publiés.
-const PRIVATE = ['firebase.json', '.firebaserc', '.gitignore', 'design.md', 'CHANGELOG.md', 'CLAUDE.md',
-  'package.json', 'package-lock.json', 'scripts', 'temporary-sources', 'adaptations-2026-12', 'node_modules'];
+// CHANGELOG.md reste publié : la page /releases le lit.
+const PRIVATE = ['firebase.json', '.firebaserc', '.gitignore', 'design.md', 'CLAUDE.md',
+  'package.json', 'package-lock.json', 'scripts', 'temporary-sources', 'adaptations-2026-12', 'adaptations-2026-12b', 'node_modules'];
 
 const prefixer = (tag) => (p) => (p === '/' ? `/${tag}` : `/${tag}${p}`);
 
@@ -97,6 +98,8 @@ if (existsSync(join(dist, latest, 'robots.txt'))) cpSync(join(dist, latest, 'rob
 
 // Page d'accueil : la liste des versions, la plus récente en tête.
 const L = `/${latest}`;
+// Notes de version (/releases, lit CHANGELOG.md) : servies par la dernière version, toutes versions confondues.
+const hasNotes = existsSync(join(dist, latest, 'releases.html')) && existsSync(join(dist, latest, 'CHANGELOG.md'));
 const cards = versions.slice().reverse().map((v) => `
       <li class="cl-card vs-card${v.tag === latest ? ' cl-card--accent' : ''}">
         <div class="vs-card__head">
@@ -105,7 +108,10 @@ const cards = versions.slice().reverse().map((v) => `
         </div>
         <p class="cl-desc">${esc(v.subject)}</p>
         <p class="vs-card__meta">${esc(v.date)}${v.pkg ? ` · paquet ${esc(v.pkg)}` : ''} · <code>${esc(v.commit)}</code></p>
-        <a class="${v.tag === latest ? 'cl-btn' : 'cl-btn cl-btn--soft'}" href="${esc(v.home)}">Ouvrir ${esc(v.tag)} <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a>
+        <div class="vs-card__actions">
+          <a class="${v.tag === latest ? 'cl-btn' : 'cl-btn cl-btn--soft'}" href="${esc(v.home)}">Ouvrir ${esc(v.tag)} <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a>
+          ${hasNotes ? `<a class="cl-btn cl-btn--ghost" href="${L}/releases#${esc(v.pkg ? 'v' + v.pkg : v.tag)}">Notes de version</a>` : ''}
+        </div>
       </li>`).join('');
 
 writeFileSync(join(dist, 'index.html'), `<!doctype html>
@@ -131,6 +137,7 @@ writeFileSync(join(dist, 'index.html'), `<!doctype html>
   .vs-card__head { display: flex; align-items: center; gap: var(--sp-3); }
   .vs-card__tag { font-size: var(--fs-xl); font-weight: 700; color: var(--text-1); }
   .vs-card__meta { font-size: var(--fs-sm); color: var(--text-3); }
+  .vs-card__actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
 </style>
 </head>
 <body>
@@ -142,6 +149,7 @@ writeFileSync(join(dist, 'index.html'), `<!doctype html>
     <p class="cl-meta">Design system</p>
     <h1 class="cl-title-pro">Versions publiées</h1>
     <p class="cl-desc">Chaque version reste en ligne telle qu'elle a été livrée, à son adresse : <code>${SITE}/vX.Y</code>. Les anciennes adresses sans numéro de version mènent à la dernière.</p>
+    ${hasNotes ? `<p class="cl-desc"><a href="${L}/releases">Notes de version</a> : les changements de chaque version, une ancre par version.</p>` : ''}
   </div>
   <ol class="vs-list">${cards}
   </ol>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<script>
+  // Charte par défaut ; ?theme=defaut|ocean|braise|menthe|bonbon|soleil|dragee|lagon|agrume|iris pour comparer.
+  (function () {
+    var t = (location.search.match(/[?&]theme=([\w-]+)/) || [])[1];
+    if (t === 'defaut' || t === 'clap') document.documentElement.removeAttribute('data-theme');
+    else if (t) document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<title>À propos — Clap !</title>
+<meta name="description" content="Layout « à propos » du design system Clap ! : présentation du studio sur la bande noire, équipe en portraits inclinés sur la bande de couleur, pied de page clair." />
+<link rel="canonical" href="https://clap-design-system.web.app/layouts/apropos" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Clap ! Studio — Design System" />
+<meta property="og:title" content="À propos — Clap !" />
+<meta property="og:description" content="Layout « à propos » du design system Clap ! : présentation du studio sur la bande noire, équipe en portraits inclinés sur la bande de couleur, pied de page clair." />
+<meta property="og:url" content="https://clap-design-system.web.app/layouts/apropos" />
+<meta property="og:image" content="https://clap-design-system.web.app/assets/clap-logo-studio.png" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="À propos — Clap !" />
+<meta name="twitter:description" content="Layout « à propos » du design system Clap ! : présentation du studio sur la bande noire, équipe en portraits inclinés sur la bande de couleur, pied de page clair." />
+<meta name="twitter:image" content="https://clap-design-system.web.app/assets/clap-logo-studio.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Gaegu:wght@700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../tokens.css" />
+<link rel="stylesheet" href="../themes/dragee.css" />
+<link rel="stylesheet" href="../themes/lagon.css" />
+<link rel="stylesheet" href="../themes/agrume.css" />
+<link rel="stylesheet" href="../themes/iris.css" />
+<link rel="stylesheet" href="../components.css" />
+</head>
+<body>
+<script src="../styleguide/nav.js"></script>
+<div class="cl-page">
+
+  <!-- ═══ Entête du site : logo, navigation ; burger + menu plein écran sous 600px ═══ -->
+  <header class="cl-header cl-header--site">
+    <a class="cl-logo" href="./catalogue"><img src="../assets/clap-logo-studio.png" alt="Clap ! — accueil" width="409" height="126" /></a>
+    <nav class="cl-nav" aria-label="Navigation principale"><ul class="cl-nav__list"><li><a class="cl-nav__link" href="./catalogue#series">Nos séries</a></li><li><a class="cl-nav__link" href="./apropos" aria-current="page">À propos</a></li><li><a class="cl-nav__link" href="https://clapeditions.fr" target="_blank" rel="noopener">Clap&nbsp;! Éditions<span class="cl-sr-only"> (nouvel onglet)</span></a></li></ul></nav>
+    <button type="button" class="cl-burger cl-burger--inline" data-cl-menu-toggle="#menu-site" aria-expanded="false" aria-controls="menu-site" aria-label="Menu"><svg class="cl-ico cl-when-closed" aria-hidden="true"><use href="#cl-i-menu"/></svg><svg class="cl-ico cl-when-open" aria-hidden="true"><use href="#cl-i-close"/></svg></button>
+  </header>
+  <div class="cl-menu cl-invert" id="menu-site" data-theme="defaut" role="dialog" aria-modal="true" aria-label="Menu" inert>
+    <div class="cl-menu__inner">
+      <div class="cl-menu__head"><a class="cl-menu__brand" href="./catalogue">Clap !<small>Créations audio pour les enfants</small></a></div>
+      <nav class="cl-menu__nav" aria-label="Navigation principale"><ul><li><a href="./catalogue#series">Nos séries</a></li><li><a href="./apropos">À propos</a></li><li><a href="https://clapeditions.fr" target="_blank" rel="noopener">Clap&nbsp;! Éditions<span class="cl-sr-only"> (nouvel onglet)</span></a></li></ul></nav>
+    </div>
+  </div>
+
+  <div class="cl-wave" style="--wave-from: var(--surface); --wave-to: var(--surface-invert)"></div>
+
+  <!-- ═══ Bande noire : le studio ═══ -->
+  <main class="cl-section-invert">
+    <div class="cl-container cl-container--wide">
+      <h1 class="cl-section-title cl-section-title--sm"><span class="cl-section-title__accent">À propos de Clap&nbsp;!</span></h1>
+      <p class="cl-text">Nous sommes un collectif de créateurs passionnés réunis par une même ambition&nbsp;: donner aux enfants le goût d’apprendre.</p>
+      <p class="cl-text">En mêlant création artistique et expertise pédagogique, nous imaginons des univers, des histoires, des chansons et des ressources qui donnent vie aux apprentissages.</p>
+    </div>
+  </main>
+
+  <div class="cl-wave cl-wave--overlap" style="--wave-from: var(--surface-invert); --wave-to: var(--serie)"></div>
+
+  <!-- ═══ Bande de couleur : l'équipe (photos en noir et blanc, cadre à l'encre de la bande) ═══ -->
+  <section class="cl-section-serie" aria-label="L’équipe">
+    <ul class="cl-team">
+      <li class="cl-portrait">
+        <img class="cl-portrait__img" src="../assets/illustration-1.svg" alt="" loading="lazy" />
+        <div class="cl-portrait__body"><p class="cl-portrait__name">Claire Rigaud</p><p class="cl-portrait__bio">Autrice et orthophoniste, elle apporte son expertise pour rendre chaque création accessible et adaptée aux besoins de tous les apprenants.</p></div>
+      </li>
+      <li class="cl-portrait">
+        <img class="cl-portrait__img" src="../assets/illustration-1.svg" alt="" loading="lazy" />
+        <div class="cl-portrait__body"><p class="cl-portrait__name">Marie Dortier</p><p class="cl-portrait__bio">Autrice et illustratrice, elle donne vie à nos idées avec des univers visuels captivants.</p></div>
+      </li>
+      <li class="cl-portrait">
+        <img class="cl-portrait__img" src="../assets/illustration-1.svg" alt="" loading="lazy" />
+        <div class="cl-portrait__body"><p class="cl-portrait__name">Romain Dortier</p><p class="cl-portrait__bio">Auteur, chanteur, compositeur et interprète, il insuffle rythme et mélodie à nos projets pour ancrer les apprentissages dans la mémoire de manière ludique.</p></div>
+      </li>
+    </ul>
+  </section>
+
+  <div class="cl-wave cl-wave--overlap" style="--wave-from: var(--serie); --wave-to: var(--surface)"></div>
+
+  <footer class="cl-footer cl-footer--site" id="contact">
+    <ul class="cl-social">
+      <li><a class="cl-social__link" href="#" aria-label="YouTube"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-youtube"/></svg></a></li>
+      <li><a class="cl-social__link" href="#" aria-label="Facebook"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-facebook"/></svg></a></li>
+      <li><a class="cl-social__link" href="#" aria-label="Instagram"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-instagram"/></svg></a></li>
+    </ul>
+    <a class="cl-footer__link" href="mailto:clapeditions@gmail.com">clapeditions@gmail.com</a>
+    <p class="cl-footer__legal">Voir ce layout dans la charte : <a class="cl-footer__link" href="./apropos?theme=defaut">defaut</a> · <a class="cl-footer__link" href="./apropos?theme=ocean">ocean</a> · <a class="cl-footer__link" href="./apropos?theme=braise">braise</a> · <a class="cl-footer__link" href="./apropos?theme=menthe">menthe</a> · <a class="cl-footer__link" href="./apropos?theme=bonbon">bonbon</a> · <a class="cl-footer__link" href="./apropos?theme=soleil">soleil</a> · <a class="cl-footer__link" href="./apropos?theme=dragee">dragee</a> · <a class="cl-footer__link" href="./apropos?theme=lagon">lagon</a> · <a class="cl-footer__link" href="./apropos?theme=agrume">agrume</a> · <a class="cl-footer__link" href="./apropos?theme=iris">iris</a></p>
+  </footer>
+
+<script type="application/json" data-cl-tracks>
+[
+ {
+  "title": "Surhumains, la chanson",
+  "subtitle": "Surhumains",
+  "image": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FG0y8u5aLKgTHdfMxxwQ7%2F6250812c-d697-4c74-b335-3dc4d80ebce9_thumb.webp?alt=media&token=510488de-1182-4e44-9419-ca5ca9c08646",
+  "src": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FG0y8u5aLKgTHdfMxxwQ7%2F2b0e8a2d-54e6-406e-82ee-4997178a46f9.mp3?alt=media&token=ea0caeca-dff2-414a-99e6-e60bd3683110"
+ },
+ {
+  "title": "Ep. 1 | Bienvenue au Conjugarium",
+  "subtitle": "Bienvenue au Conjugarium",
+  "image": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2Fd5cb22a2-1e26-4a27-b5db-3a0a2324a0c6_thumb.webp?alt=media&token=43a4ef53-0371-45d2-94da-ea44fa3cb303",
+  "src": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2F910dcb6f-c475-4114-a32f-73aae596b428.mp3?alt=media&token=b1830899-fb2b-4fd9-bb04-1b33cf0fbc12"
+ }
+]
+</script>
+  <div class="cl-player-spacer cl-player-spacer--dock"></div>
+</div>
+
+<!-- ═══ Lecteur ancré : reprend la piste et la position de la page précédente ═══ -->
+<div class="cl-player cl-player--dock cl-invert" data-cl-resume role="region" aria-label="Lecteur audio">
+  <div class="cl-player__inner">
+    <div class="cl-player__now">
+      <img class="cl-player__thumb" data-cl-now="image" alt="" width="48" height="48" />
+      <div class="cl-player__meta">
+        <div class="cl-player__titleline"><span class="cl-player__title" data-cl-now="subtitle"></span><span class="cl-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span></div>
+        <span class="cl-player__subtitle" data-cl-now="title"></span>
+        <div class="cl-player__progress">
+          <input class="cl-range" type="range" min="0" max="100" step="0.1" value="0" data-cl-seek aria-label="Position dans la piste" />
+        </div>
+      </div>
+    </div>
+    <div class="cl-player__controls">
+      <button type="button" class="cl-player__iconbtn" data-cl-action="prev" aria-label="Piste précédente"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-prev"/></svg></button>
+      <button type="button" class="cl-player__play" data-cl-action="toggle" aria-label="Lecture"><svg class="cl-ico cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg></button>
+      <button type="button" class="cl-player__iconbtn" data-cl-action="next" aria-label="Piste suivante"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-next"/></svg></button>
+    </div>
+    <p class="cl-player__clock"><span data-cl-time="current">0:00</span>/<span data-cl-time="total">--:--</span></p>
+  </div>
+</div>
+
+<script src="../components.js"></script>
+</body>
+</html>

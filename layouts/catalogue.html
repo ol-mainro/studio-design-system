@@ -12,18 +12,18 @@
     else if (t) document.documentElement.setAttribute('data-theme', t);
   })();
 </script>
-<title>Clap ! — Nos collections</title>
-<meta name="description" content="Layout « catalogue » du design system Clap ! : accueil du site du studio, tuiles en arche par collection, à propos, équipe, lecteur ancré." />
+<title>Clap ! — Nos séries</title>
+<meta name="description" content="Layout « catalogue » du design system Clap ! : accueil du site du studio, diaporama des séries à la une, tuiles de série, lecteur ancré." />
 <link rel="canonical" href="https://clap-design-system.web.app/layouts/catalogue" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Clap ! Studio — Design System" />
-<meta property="og:title" content="Clap ! — Nos collections" />
-<meta property="og:description" content="Layout « catalogue » du design system Clap ! : accueil du site du studio, tuiles en arche par collection, à propos, équipe, lecteur ancré." />
+<meta property="og:title" content="Clap ! — Nos séries" />
+<meta property="og:description" content="Layout « catalogue » du design system Clap ! : accueil du site du studio, diaporama des séries à la une, tuiles de série, lecteur ancré." />
 <meta property="og:url" content="https://clap-design-system.web.app/layouts/catalogue" />
 <meta property="og:image" content="https://clap-design-system.web.app/assets/clap-logo-studio.png" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="Clap ! — Nos collections" />
-<meta name="twitter:description" content="Layout « catalogue » du design system Clap ! : accueil du site du studio, tuiles en arche par collection, à propos, équipe, lecteur ancré." />
+<meta name="twitter:title" content="Clap ! — Nos séries" />
+<meta name="twitter:description" content="Layout « catalogue » du design system Clap ! : accueil du site du studio, diaporama des séries à la une, tuiles de série, lecteur ancré." />
 <meta name="twitter:image" content="https://clap-design-system.web.app/assets/clap-logo-studio.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,115 +42,58 @@
   <!-- ═══ Entête du site : logo, navigation ; burger + menu plein écran sous 600px ═══ -->
   <header class="cl-header cl-header--site">
     <a class="cl-logo" href="./catalogue"><img src="../assets/clap-logo-studio.png" alt="Clap ! — accueil" width="409" height="126" /></a>
-    <nav class="cl-nav" aria-label="Navigation principale"><ul class="cl-nav__list"><li><a class="cl-nav__link" href="./catalogue#collections" aria-current="page">Nos créations audio</a></li><li><a class="cl-nav__link" href="./catalogue#apropos">À propos</a></li><li><a class="cl-nav__link" href="#contact">Contact</a></li></ul></nav>
+    <nav class="cl-nav" aria-label="Navigation principale"><ul class="cl-nav__list"><li><a class="cl-nav__link" href="./catalogue#series" aria-current="page">Nos séries</a></li><li><a class="cl-nav__link" href="./apropos">À propos</a></li><li><a class="cl-nav__link" href="https://clapeditions.fr" target="_blank" rel="noopener">Clap&nbsp;! Éditions<span class="cl-sr-only"> (nouvel onglet)</span></a></li></ul></nav>
     <button type="button" class="cl-burger cl-burger--inline" data-cl-menu-toggle="#menu-site" aria-expanded="false" aria-controls="menu-site" aria-label="Menu"><svg class="cl-ico cl-when-closed" aria-hidden="true"><use href="#cl-i-menu"/></svg><svg class="cl-ico cl-when-open" aria-hidden="true"><use href="#cl-i-close"/></svg></button>
   </header>
   <div class="cl-menu cl-invert" id="menu-site" data-theme="defaut" role="dialog" aria-modal="true" aria-label="Menu" inert>
     <div class="cl-menu__inner">
       <div class="cl-menu__head"><a class="cl-menu__brand" href="./catalogue">Clap !<small>Créations audio pour les enfants</small></a></div>
-      <nav class="cl-menu__nav" aria-label="Navigation principale"><ul><li><a href="./catalogue#collections">Nos créations audio</a></li><li><a href="./catalogue#apropos">À propos</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+      <nav class="cl-menu__nav" aria-label="Navigation principale"><ul><li><a href="./catalogue#series">Nos séries</a></li><li><a href="./apropos">À propos</a></li><li><a href="https://clapeditions.fr" target="_blank" rel="noopener">Clap&nbsp;! Éditions<span class="cl-sr-only"> (nouvel onglet)</span></a></li></ul></nav>
     </div>
   </div>
 
   <div class="cl-wave" style="--wave-from: var(--surface); --wave-to: var(--surface-invert)"></div>
 
-  <!-- ═══ Bande noire 1/2 : les collections, chaque tuile dans sa charte (chartes.json) ═══ -->
-  <main class="cl-section-invert" id="collections">
-    <h1 class="cl-section-title" style="text-align:center"><span class="cl-section-title__accent">Nos collections</span></h1>
-    <nav class="cl-tile-grid cl-tile-grid--catalog" aria-label="Collections">
-        <a class="cl-tile cl-tile--arch" data-theme="agrume" href="#">
-          <div class="cl-tile__art"><img class="cl-tile__img" src="https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2F4n6wNeLz7SftnLMDemNw%2F96bebda5-fbc8-49a8-ab39-645fa6347928_thumb.webp?alt=media&amp;token=691a01cd-dd75-40ad-9228-2e711d75eb38" alt="" loading="lazy" /></div>
-          <div class="cl-tile__body">
-            <span class="cl-tile__meta">Grammaire</span>
-            <span class="cl-sr-only">L’incroyable observatoire des mots&nbsp;:</span>
-            <span class="cl-tile__topic">Une série de 5 podcasts pour découvrir la grammaire autrement</span>
-            <svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg>
-          </div>
-        </a>
-        <a class="cl-tile cl-tile--arch" data-theme="braise" href="#">
-          <div class="cl-tile__art"><img class="cl-tile__img" src="https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2F7FDGWRzds3Iz8abxnfEo%2F045a0f61-d0ce-4b14-9bf0-d37e0c0228c2_thumb.webp?alt=media&amp;token=0d2efc1c-a348-435c-9cc4-4dcefe029f15" alt="" loading="lazy" /></div>
-          <div class="cl-tile__body">
-            <span class="cl-tile__meta">Maths</span>
-            <span class="cl-sr-only">Affabulapolis&nbsp;:</span>
-            <span class="cl-tile__topic">Un conte musical pour (enfin&nbsp;!) mémoriser ses tables de multiplication</span>
-            <svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg>
-          </div>
-        </a>
-        <a class="cl-tile cl-tile--arch" data-theme="dragee" href="./collection">
-          <div class="cl-tile__art"><img class="cl-tile__img" src="https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2Fd5cb22a2-1e26-4a27-b5db-3a0a2324a0c6_thumb.webp?alt=media&amp;token=43a4ef53-0371-45d2-94da-ea44fa3cb303" alt="" loading="lazy" /></div>
-          <div class="cl-tile__body">
-            <span class="cl-tile__meta">Conjugaison</span>
-            <span class="cl-sr-only">Conjugarium, le conte&nbsp;:</span>
-            <span class="cl-tile__topic">Un conte musical pour apprendre la conjugaison</span>
-            <svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg>
-          </div>
-        </a>
-        <a class="cl-tile cl-tile--arch" data-theme="lagon" href="#">
-          <div class="cl-tile__art"><img class="cl-tile__img" src="https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FG0y8u5aLKgTHdfMxxwQ7%2F6250812c-d697-4c74-b335-3dc4d80ebce9_thumb.webp?alt=media&amp;token=510488de-1182-4e44-9419-ca5ca9c08646" alt="" loading="lazy" /></div>
-          <div class="cl-tile__body">
-            <span class="cl-tile__meta">Sciences</span>
-            <span class="cl-sr-only">Surhumains&nbsp;:</span>
-            <span class="cl-tile__topic">Une comédie musicale sur les grands enjeux du siècle</span>
-            <svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg>
-          </div>
-        </a>
-        <a class="cl-tile cl-tile--arch" data-theme="iris" href="#">
-          <div class="cl-tile__art"><img class="cl-tile__img" src="https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FNyR7wK7fozMpFi6lxPIh%2Fe1f9cd51-d0f2-4c2c-ac82-872f0237451d_thumb.webp?alt=media&amp;token=a0a41c31-5f05-48b9-a1c1-1eab9faeab6c" alt="" loading="lazy" /></div>
-          <div class="cl-tile__body">
-            <span class="cl-tile__meta">Sciences humaines</span>
-            <span class="cl-sr-only">Comment sait-on ?&nbsp;:</span>
-            <span class="cl-tile__topic">Une série de podcasts en partenariat avec Sciences Humaines Jeunesse</span>
-            <svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg>
-          </div>
-        </a>
-        <a class="cl-tile cl-tile--arch" data-theme="defaut" href="#">
-          <div class="cl-tile__art"><img class="cl-tile__img" src="https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FE3JdrhM5UijGKsentwuz%2Fd715c50a-9777-4ed1-ad19-fe935b661f1e_thumb.webp?alt=media&amp;token=989c9f8e-3a43-48dd-a153-e38e2b4b4927" alt="" loading="lazy" /></div>
-          <div class="cl-tile__body">
-            <span class="cl-tile__meta">Arts</span>
-            <span class="cl-sr-only">César s&#x27;ennuie&nbsp;:</span>
-            <span class="cl-tile__topic">Un atelier-podcast à la découverte d’une œuvre</span>
-            <svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg>
-          </div>
-        </a>
-    </nav>
+  <!-- ═══ Bande noire : diaporama des séries à la une, puis toutes les séries ═══ -->
+  <main class="cl-section-invert" id="series">
+    <!-- Diaporama : visuel fourni (alt = son texte), bouton Lecture en HTML (data-cl-play = piste du flux).
+         Visuel mobile : <picture><source media="(max-width: 600px)" srcset="…"><img …></picture> -->
+    <section class="cl-carousel" data-cl-carousel aria-roledescription="carrousel" aria-label="Séries à la une">
+      <ul class="cl-carousel__track">
+        <li class="cl-carousel__slide"><img class="cl-carousel__img" src="../assets/series/surhumains-diapo.png" alt="Surhumains — la fin du monde en comédie musicale&nbsp;!" width="1441" height="583" /><button type="button" class="cl-btn cl-btn--primary cl-btn--play cl-carousel__action" data-cl-play="0" aria-label="Écouter Surhumains"><svg class="cl-ico cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg><span class="cl-when-paused">Lecture</span><span class="cl-when-playing">Pause</span></button></li>
+        <li class="cl-carousel__slide"><img class="cl-carousel__img" src="../assets/series/conjugarium-bandeau.png" alt="Bienvenue au Conjugarium — la conjugaison en musique&nbsp;!" width="1442" height="575" loading="lazy" /><button type="button" class="cl-btn cl-btn--primary cl-btn--play cl-carousel__action" data-cl-play="1" aria-label="Écouter Bienvenue au Conjugarium"><svg class="cl-ico cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg><span class="cl-when-paused">Lecture</span><span class="cl-when-playing">Pause</span></button></li>
+      </ul>
+      <button type="button" class="cl-carousel__nav cl-carousel__nav--prev" data-cl-carousel-prev aria-label="Série précédente"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-chevron-left"/></svg></button>
+      <button type="button" class="cl-carousel__nav cl-carousel__nav--next" data-cl-carousel-next aria-label="Série suivante"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-chevron-right"/></svg></button>
+    </section>
+
+    <div class="cl-container cl-container--wide">
+      <h1 class="cl-section-title" id="series-titre">Nos séries pour apprendre en famille</h1>
+      <!-- Une tuile par série : visuel fourni (alt = tout son texte) ; sans visuel, texte sur la couleur de la série (data-theme, chartes.json) -->
+      <nav class="cl-tile-grid cl-tile-grid--catalog" aria-labelledby="series-titre">
+      <a class="cl-tile cl-tile--serie" data-theme="dragee" href="./serie"><img class="cl-tile__img" src="../assets/series/conjugarium-tuile.png" alt="Bienvenue au Conjugarium — Langue française : une aventure incroyable pour apprendre la conjugaison en musique" width="291" height="458" loading="lazy" /></a>
+      <a class="cl-tile cl-tile--serie" data-theme="lagon" href="#"><img class="cl-tile__img" src="../assets/series/surhumains-tuile.png" alt="Surhumains — Sciences : une comédie musicale sur les grands enjeux du siècle" width="291" height="458" loading="lazy" /></a>
+      <a class="cl-tile cl-tile--serie" data-theme="braise" href="#"><img class="cl-tile__img" src="../assets/series/affabulapolis-tuile.png" alt="Affabulapolis — Maths : une aventure incroyable pour mémoriser ses tables de multiplication" width="291" height="458" loading="lazy" /></a>
+      <a class="cl-tile cl-tile--serie" data-theme="menthe" href="#"><img class="cl-tile__img" src="../assets/series/drole-abc-tuile.png" alt="Drôle d’ABC — Le son des lettres : une histoire magique pour découvrir le son des lettres" width="291" height="458" loading="lazy" /></a>
+      <a class="cl-tile cl-tile--serie" data-theme="defaut" href="#">
+        <div class="cl-tile__body"><span class="cl-tile__title">Chut&nbsp;! Ça regarde</span><span class="cl-tile__meta">Histoire de l’art</span><span class="cl-tile__topic">On a mis les enfants devant une œuvre d’art, voici ce qu’ils ont imaginé</span></div>
+      </a>
+      <a class="cl-tile cl-tile--serie" data-theme="braise" href="#">
+        <div class="cl-tile__body"><span class="cl-tile__title">La bêtise</span><span class="cl-tile__meta">Sciences humaines</span><span class="cl-tile__topic">Une série de podcasts en partenariat avec Sciences Humaines Jeunesse</span></div>
+      </a>
+      <a class="cl-tile cl-tile--serie" data-theme="soleil" href="#">
+        <div class="cl-tile__body"><span class="cl-tile__title">Une histoire, un son</span><span class="cl-tile__meta">Le son des lettres</span><span class="cl-tile__topic">Des histoires magiques pour découvrir les graphies complexes</span></div>
+      </a>
+      <a class="cl-tile cl-tile--serie" data-theme="bonbon" href="#">
+        <div class="cl-tile__body"><span class="cl-tile__title">L’incroyable observatoire des mots</span><span class="cl-tile__meta">Grammaire</span><span class="cl-tile__topic">Une série de 5 podcasts pour découvrir la grammaire autrement</span></div>
+      </a>
+      </nav>
+    </div>
   </main>
 
-  <div class="cl-wave" style="--wave-from: var(--surface-invert); --wave-to: var(--surface-alt)"></div>
+  <div class="cl-wave cl-wave--overlap" style="--wave-from: var(--surface-invert); --wave-to: var(--surface)"></div>
 
-  <section class="cl-section-light cl-section-light--alt" id="apropos">
-    <div class="cl-prose">
-      <h2 class="cl-section-title" style="text-align:center">À propos de Clap&nbsp;!</h2>
-      <p class="cl-text">Nous sommes un collectif passionné qui révolutionne l’apprentissage en transformant les méthodes pédagogiques traditionnelles en expériences ludiques, engageantes et innovantes.</p>
-      <p class="cl-text">Notre mission&nbsp;? Faire de chaque apprentissage de l’école élémentaire une aventure joyeuse et mémorable.</p>
-    </div>
-  </section>
-
-  <div class="cl-wave" style="--wave-from: var(--surface-alt); --wave-to: var(--surface-invert)"></div>
-
-  <!-- ═══ Bande noire 2/2 : l'équipe (exception admise à l'accueil du studio) ═══ -->
-  <section class="cl-section-invert" aria-label="L’équipe">
-    <ul class="cl-team">
-        <li class="cl-portrait">
-          <img class="cl-portrait__img" src="../assets/illustration-1.svg" alt="" loading="lazy" />
-          <p class="cl-portrait__name">Prénom Nom</p>
-          <p class="cl-portrait__bio">orthophoniste, apporte son expertise pour rendre chaque création accessible</p>
-        </li>
-        <li class="cl-portrait">
-          <img class="cl-portrait__img" src="../assets/illustration-1.svg" alt="" loading="lazy" />
-          <p class="cl-portrait__name">Prénom Nom</p>
-          <p class="cl-portrait__bio">autrice et illustratrice, donne vie à nos idées avec des univers visuels</p>
-        </li>
-        <li class="cl-portrait">
-          <img class="cl-portrait__img" src="../assets/illustration-1.svg" alt="" loading="lazy" />
-          <p class="cl-portrait__name">Prénom Nom</p>
-          <p class="cl-portrait__bio">chanteur et compositeur, ancre les apprentissages dans la mémoire en musique</p>
-        </li>
-    </ul>
-  </section>
-
-  <div class="cl-wave" style="--wave-from: var(--surface-invert); --wave-to: var(--accent)"></div>
-
-  <footer class="cl-footer" id="contact">
+  <footer class="cl-footer cl-footer--site" id="contact">
     <ul class="cl-social">
       <li><a class="cl-social__link" href="#" aria-label="YouTube"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-youtube"/></svg></a></li>
       <li><a class="cl-social__link" href="#" aria-label="Facebook"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-facebook"/></svg></a></li>
@@ -163,8 +106,14 @@
 <script type="application/json" data-cl-tracks>
 [
  {
-  "title": "Prologue",
-  "subtitle": "Conjugarium, le conte",
+  "title": "Surhumains, la chanson",
+  "subtitle": "Surhumains",
+  "image": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FG0y8u5aLKgTHdfMxxwQ7%2F6250812c-d697-4c74-b335-3dc4d80ebce9_thumb.webp?alt=media&token=510488de-1182-4e44-9419-ca5ca9c08646",
+  "src": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FG0y8u5aLKgTHdfMxxwQ7%2F2b0e8a2d-54e6-406e-82ee-4997178a46f9.mp3?alt=media&token=ea0caeca-dff2-414a-99e6-e60bd3683110"
+ },
+ {
+  "title": "Ep. 1 | Bienvenue au Conjugarium",
+  "subtitle": "Bienvenue au Conjugarium",
   "image": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2Fd5cb22a2-1e26-4a27-b5db-3a0a2324a0c6_thumb.webp?alt=media&token=43a4ef53-0371-45d2-94da-ea44fa3cb303",
   "src": "https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FUc6zdugQjhGm3LMOJt2T%2F910dcb6f-c475-4114-a32f-73aae596b428.mp3?alt=media&token=b1830899-fb2b-4fd9-bb04-1b33cf0fbc12"
  }
@@ -176,18 +125,22 @@
 <!-- ═══ Lecteur ancré : reprend la piste et la position de la page précédente ═══ -->
 <div class="cl-player cl-player--dock cl-invert" data-cl-resume role="region" aria-label="Lecteur audio">
   <div class="cl-player__inner">
-    <button type="button" class="cl-player__play" data-cl-action="toggle" aria-label="Lecture"><svg class="cl-ico cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg></button>
-    <img class="cl-player__thumb" data-cl-now="image" alt="" width="48" height="48" />
-    <div class="cl-player__meta">
-      <div class="cl-player__titleline"><span class="cl-player__title" data-cl-now="title"></span><span class="cl-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span></div>
-      <span class="cl-player__subtitle" data-cl-now="subtitle"></span>
-      <div class="cl-player__progress">
-        <span class="cl-player__time" data-cl-time="current">0:00</span>
-        <input class="cl-range" type="range" min="0" max="100" step="0.1" value="0" data-cl-seek aria-label="Position dans la piste" />
-        <span class="cl-player__time" data-cl-time="total">--:--</span>
+    <div class="cl-player__now">
+      <img class="cl-player__thumb" data-cl-now="image" alt="" width="48" height="48" />
+      <div class="cl-player__meta">
+        <div class="cl-player__titleline"><span class="cl-player__title" data-cl-now="subtitle"></span><span class="cl-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span></div>
+        <span class="cl-player__subtitle" data-cl-now="title"></span>
+        <div class="cl-player__progress">
+          <input class="cl-range" type="range" min="0" max="100" step="0.1" value="0" data-cl-seek aria-label="Position dans la piste" />
+        </div>
       </div>
     </div>
-    <button type="button" class="cl-player__iconbtn" data-cl-action="next" aria-label="Piste suivante"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-next"/></svg></button>
+    <div class="cl-player__controls">
+      <button type="button" class="cl-player__iconbtn" data-cl-action="prev" aria-label="Piste précédente"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-prev"/></svg></button>
+      <button type="button" class="cl-player__play" data-cl-action="toggle" aria-label="Lecture"><svg class="cl-ico cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg></button>
+      <button type="button" class="cl-player__iconbtn" data-cl-action="next" aria-label="Piste suivante"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-next"/></svg></button>
+    </div>
+    <p class="cl-player__clock"><span data-cl-time="current">0:00</span>/<span data-cl-time="total">--:--</span></p>
   </div>
 </div>
 

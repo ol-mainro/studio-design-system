@@ -597,13 +597,13 @@
 <!-- ══════════ PAGES ══════════ -->
 <section class="sg-sec" id="catalogue">
   <h2 id="catalogue-et-pages-projet">Catalogue &amp; pages projet <a class="sg-anchor" href="#catalogue-et-pages-projet" aria-label="Lien vers cette section">#</a></h2>
-  <p class="sg-note">Tuiles de collection en arche <code>.cl-tile.cl-tile--arch</code> (comme « Site du studio »), chacune dans sa charte via <code>data-theme</code> : le bas prend sa couleur de collection (<code>--collection</code>). <code>.cl-tile--current</code> + <code>aria-current</code> marque la collection en cours. Le menu plein écran <code>.cl-menu</code> peut les reprendre (voir le layout « page projet »).</p>
+  <p class="sg-note">Tuiles de série <code>.cl-tile.cl-tile--serie</code> (comme « Site du studio »), chacune dans sa charte via <code>data-theme</code> : sans visuel, elle prend sa couleur de série (<code>--serie</code>). <code>.cl-tile--current</code> + <code>aria-current</code> marque la série en cours. Le menu plein écran <code>.cl-menu</code> peut les reprendre (voir le layout « projet »).</p>
   <div class="sg-demo sg-demo--pad0">
     <div class="cl-section-invert" style="padding:2rem 1.5rem 3rem">
       <div class="cl-tile-grid cl-tile-grid--catalog">
-        <a class="cl-tile cl-tile--arch cl-tile--current" data-theme="lagon" href="#catalogue" aria-current="page"><div class="cl-tile__art"><img class="cl-tile__img" src="./assets/surhumains-cover.jpg" alt="" loading="lazy" /></div><div class="cl-tile__body"><span class="cl-tile__meta">Sciences</span><span class="cl-sr-only">Surhumains&nbsp;:</span><span class="cl-tile__topic">Une comédie musicale sur les grands enjeux du siècle</span><svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></div></a>
-        <a class="cl-tile cl-tile--arch" data-theme="dragee" href="#catalogue"><div class="cl-tile__art"><img class="cl-tile__img" src="./assets/conjugarium-cover.jpg" alt="" loading="lazy" /></div><div class="cl-tile__body"><span class="cl-tile__meta">Conjugaison</span><span class="cl-sr-only">Conjugarium&nbsp;:</span><span class="cl-tile__topic">Un conte musical pour apprendre la conjugaison</span><svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></div></a>
-        <a class="cl-tile cl-tile--arch" data-theme="iris" href="#catalogue"><div class="cl-tile__art"><img class="cl-tile__img" src="./assets/commentsaiton-cover.jpg" alt="" loading="lazy" /></div><div class="cl-tile__body"><span class="cl-tile__meta">Sciences &amp; philosophie</span><span class="cl-sr-only">Comment sait-on&nbsp;?</span><span class="cl-tile__topic">Une série de podcasts documentaires</span><svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></div></a>
+        <a class="cl-tile cl-tile--serie cl-tile--current" data-theme="lagon" href="#catalogue" aria-current="page"><img class="cl-tile__img" src="./assets/series/surhumains-tuile.png" alt="Surhumains — Sciences : une comédie musicale sur les grands enjeux du siècle" width="291" height="458" loading="lazy" /></a>
+        <a class="cl-tile cl-tile--serie" data-theme="dragee" href="#catalogue"><img class="cl-tile__img" src="./assets/series/conjugarium-tuile.png" alt="Bienvenue au Conjugarium — Langue française : une aventure incroyable pour apprendre la conjugaison en musique" width="291" height="458" loading="lazy" /></a>
+        <a class="cl-tile cl-tile--serie" data-theme="iris" href="#catalogue"><div class="cl-tile__body"><span class="cl-tile__title">Comment sait-on&nbsp;?</span><span class="cl-tile__meta">Sciences &amp; philosophie</span><span class="cl-tile__topic">Une série de podcasts documentaires</span></div></a>
       </div>
     </div>
   </div>
@@ -651,7 +651,7 @@
         <li><a class="cl-ccard" href="#catalogue"><span class="cl-ccard__thumb"><img src="./assets/surhumains-cover.jpg" alt="" /></span><span class="cl-ccard__body"><span class="cl-ccard__kind">Podcast</span><span class="cl-ccard__title">Carte compacte</span><span class="cl-ccard__hook">Vignette, type, titre, accroche sur deux lignes.</span></span><svg class="cl-ico cl-ccard__go" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a></li>
         <li><div class="cl-ccard cl-ccard--soon"><span class="cl-ccard__thumb"></span><span class="cl-ccard__body"><span class="cl-ccard__title">Contenu à venir</span></span><span class="cl-ccard__soon">Bientôt</span></div></li>
       </ol>
-      <div class="cl-playlist" style="margin:var(--sp-8) 0 0"><div class="cl-empty"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-headphones"/></svg><p class="cl-empty__title">Les épisodes arrivent bientôt</p><p class="cl-empty__text">Cette collection est en préparation.</p></div></div>
+      <div class="cl-playlist" style="margin:var(--sp-8) 0 0"><div class="cl-empty"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-headphones"/></svg><p class="cl-empty__title">Les épisodes arrivent bientôt</p><p class="cl-empty__text">Cette série est en préparation.</p></div></div>
     </div>
   </div>
   <p class="sg-note">Lecteur dans le flux <code>.cl-player--inline</code>.</p>
@@ -677,7 +677,7 @@
   <div class="sg-demo sg-demo--pad0 sg-demo--light">
     <header class="cl-header cl-header--site">
       <a class="cl-logo" href="./layouts/catalogue"><img src="./assets/clap-logo-studio.png" alt="Clap ! — accueil" width="409" height="126" /></a>
-      <nav class="cl-nav" aria-label="Navigation principale"><ul class="cl-nav__list"><li><a class="cl-nav__link" href="./layouts/catalogue#collections">Nos créations audio</a></li><li><a class="cl-nav__link" href="./layouts/catalogue#apropos">À propos</a></li><li><a class="cl-nav__link" href="#contact">Contact</a></li></ul></nav>
+      <nav class="cl-nav" aria-label="Navigation principale"><ul class="cl-nav__list"><li><a class="cl-nav__link" href="./layouts/catalogue#series">Nos séries</a></li><li><a class="cl-nav__link" href="./layouts/apropos">À propos</a></li><li><a class="cl-nav__link" href="https://clapeditions.fr" target="_blank" rel="noopener">Clap&nbsp;! Éditions<span class="cl-sr-only"> (nouvel onglet)</span></a></li></ul></nav>
       <button type="button" class="cl-burger cl-burger--inline" data-cl-menu-toggle="#menu-site-demo" aria-expanded="false" aria-controls="menu-site-demo" aria-label="Menu"><svg class="cl-ico cl-when-closed" aria-hidden="true"><use href="#cl-i-menu"/></svg><svg class="cl-ico cl-when-open" aria-hidden="true"><use href="#cl-i-close"/></svg></button>
     </header>
     <div class="cl-wave" style="--wave-from:var(--surface); --wave-to:var(--surface-invert)"></div>
@@ -767,7 +767,7 @@
   <div class="sg-code">&lt;section class="cl-section-invert"&gt;   &lt;!-- ou class="cl-invert" sur n'importe quel bloc --&gt;
   &lt;ul class="cl-playlist"&gt;…&lt;/ul&gt;      &lt;!-- composants inchangés --&gt;
 &lt;/section&gt;</div>
-  <p class="sg-note"><strong>Une seule par page.</strong> Deux bandes sombres et la rupture ne rompt plus rien : le fond clair redevient l'exception, ce que ce système refuse. Seule exception : l'accueil du site du studio (layout « catalogue »), qui alterne collections et équipe.</p>
+  <p class="sg-note"><strong>Une seule par page.</strong> Deux bandes sombres et la rupture ne rompt plus rien : le fond clair redevient l'exception, ce que ce système refuse. Le site du studio s.y tient aussi : à l.accueil, diaporama et séries partagent la même bande noire ; l.équipe vit sur la page à propos.</p>
 </section>
 
 <!-- ══════════ ENTÊTE ══════════ -->
@@ -778,13 +778,13 @@
     <!-- ═══ Entête du site : logo, navigation ; burger + menu plein écran sous 600px ═══ -->
     <header class="cl-header cl-header--site">
       <a class="cl-logo" href="./layouts/catalogue"><img src="./assets/clap-logo-studio.png" alt="Clap ! — accueil" width="409" height="126" /></a>
-      <nav class="cl-nav" aria-label="Navigation principale"><ul class="cl-nav__list"><li><a class="cl-nav__link" href="./layouts/catalogue#collections">Nos créations audio</a></li><li><a class="cl-nav__link" href="./layouts/catalogue#apropos">À propos</a></li><li><a class="cl-nav__link" href="#contact">Contact</a></li></ul></nav>
+      <nav class="cl-nav" aria-label="Navigation principale"><ul class="cl-nav__list"><li><a class="cl-nav__link" href="./layouts/catalogue#series">Nos séries</a></li><li><a class="cl-nav__link" href="./layouts/apropos">À propos</a></li><li><a class="cl-nav__link" href="https://clapeditions.fr" target="_blank" rel="noopener">Clap&nbsp;! Éditions<span class="cl-sr-only"> (nouvel onglet)</span></a></li></ul></nav>
       <button type="button" class="cl-burger cl-burger--inline" data-cl-menu-toggle="#menu-site-demo" aria-expanded="false" aria-controls="menu-site-demo" aria-label="Menu"><svg class="cl-ico cl-when-closed" aria-hidden="true"><use href="#cl-i-menu"/></svg><svg class="cl-ico cl-when-open" aria-hidden="true"><use href="#cl-i-close"/></svg></button>
     </header>
     <div class="cl-menu cl-invert" id="menu-site-demo" data-theme="defaut" role="dialog" aria-modal="true" aria-label="Menu" inert>
       <div class="cl-menu__inner">
         <div class="cl-menu__head"><a class="cl-menu__brand" href="./layouts/catalogue">Clap !<small>Créations audio pour les enfants</small></a></div>
-        <nav class="cl-menu__nav" aria-label="Navigation principale"><ul><li><a href="./layouts/catalogue#collections">Nos créations audio</a></li><li><a href="./layouts/catalogue#apropos">À propos</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+        <nav class="cl-menu__nav" aria-label="Navigation principale"><ul><li><a href="./layouts/catalogue#series">Nos séries</a></li><li><a href="./layouts/apropos">À propos</a></li><li><a href="https://clapeditions.fr" target="_blank" rel="noopener">Clap&nbsp;! Éditions<span class="cl-sr-only"> (nouvel onglet)</span></a></li></ul></nav>
       </div>
     </div>
     <div class="cl-wave" style="--wave-from: var(--surface); --wave-to: var(--surface-invert)"></div>
@@ -793,7 +793,7 @@
   <div class="sg-code">&lt;header class="cl-header cl-header--site"&gt;
   &lt;a class="cl-logo" href="…/catalogue"&gt;&lt;img src="…/assets/clap-logo-studio.png" alt="Clap ! — accueil"&gt;&lt;/a&gt;
   &lt;nav class="cl-nav" aria-label="Navigation principale"&gt;
-    &lt;ul class="cl-nav__list"&gt;&lt;li&gt;&lt;a class="cl-nav__link" href="…" aria-current="page"&gt;Nos créations audio&lt;/a&gt;&lt;/li&gt;…&lt;/ul&gt;
+    &lt;ul class="cl-nav__list"&gt;&lt;li&gt;&lt;a class="cl-nav__link" href="…" aria-current="page"&gt;Nos séries&lt;/a&gt;&lt;/li&gt;…&lt;/ul&gt;
   &lt;/nav&gt;
   &lt;button class="cl-burger cl-burger--inline" data-cl-menu-toggle="#menu-site" aria-controls="menu-site" aria-expanded="false" aria-label="Menu"&gt;…&lt;/button&gt;
 &lt;/header&gt;
@@ -806,73 +806,123 @@
 <!-- ══════════ SITE DU STUDIO ══════════ -->
 <section class="sg-sec" id="site">
   <h2 id="site-du-studio">Site du studio <a class="sg-anchor" href="#site-du-studio" aria-label="Lien vers cette section">#</a></h2>
-  <p class="sg-note">Composants de l'accueil du studio et des fiches de collection (layouts « catalogue » et « collection »). Ils lisent les rôles de la charte courante : posés dans une autre charte, ils en prennent les couleurs. Chaque tuile porte la charte de sa collection (<code>data-theme</code>, résolue par <code>chartes.json</code>).</p>
-  <h3 class="sg-h3" id="tuiles-en-arche">Tuiles en arche <a class="sg-anchor" href="#tuiles-en-arche" aria-label="Lien vers cette partie">#</a></h3>
+  <p class="sg-note">Composants de l'accueil du studio, des pages série et de la page à propos (layouts « catalogue », « série » et « à propos »). Ils lisent les rôles de la charte courante : posés dans une autre charte, ils en prennent les couleurs. Les visuels fournis par le graphisme (tuile, bandeau, diapo, carte « Prolonge l'aventure ») ont leur texte incrusté : leur <code>alt</code> reprend tout ce texte.</p>
+  <h3 class="sg-h3" id="tuiles-de-serie"><span id="tuiles-en-arche" aria-hidden="true"></span>Tuiles de série <a class="sg-anchor" href="#tuiles-de-serie" aria-label="Lien vers cette partie">#</a></h3>
+  <p class="sg-note"><code>.cl-tile.cl-tile--serie</code> : rectangle portrait (<code>--tile-ratio</code>) à la couleur de la série. Avec visuel : <code>.cl-tile__img</code> couvre la tuile, son <code>alt</code> donne le nom, la matière et l'accroche. Sans visuel : <code>.cl-tile__body</code> (titre, matière, accroche) centré à l'encre <code>--on-serie</code>, sur la couleur que donne <code>data-theme</code> (<code>chartes.json</code>). Grille <code>.cl-tile-grid--catalog</code> : 4 tuiles par rangée sur 1100px, une seule sous 600px.</p>
   <div class="sg-demo sg-demo--pad0" data-theme="defaut">
     <div class="cl-section-invert" style="padding:2rem 1.5rem 3rem">
-      <h3 class="cl-section-title" style="text-align:center"><span class="cl-section-title__accent">Nos collections</span></h3>
+      <h3 class="cl-section-title">Nos séries pour apprendre en famille</h3>
       <div class="cl-tile-grid cl-tile-grid--catalog">
-        <a class="cl-tile cl-tile--arch" data-theme="defaut" href="#site"><div class="cl-tile__art"><img class="cl-tile__img" src="./assets/conjugarium-cover.jpg" alt="" loading="lazy" /></div><div class="cl-tile__body"><span class="cl-tile__meta">Conjugaison</span><span class="cl-tile__topic">Un conte musical pour apprendre la conjugaison</span><svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></div></a>
-        <a class="cl-tile cl-tile--arch" data-theme="menthe" href="#site"><div class="cl-tile__art"><img class="cl-tile__img" src="./assets/surhumains-cover.jpg" alt="" loading="lazy" /></div><div class="cl-tile__body"><span class="cl-tile__meta">Sciences</span><span class="cl-tile__topic">Une comédie musicale sur les grands enjeux du siècle</span><svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></div></a>
-        <a class="cl-tile cl-tile--arch" data-theme="ocean" href="#site"><div class="cl-tile__art"><img class="cl-tile__img" src="./assets/commentsaiton-cover.jpg" alt="" loading="lazy" /></div><div class="cl-tile__body"><span class="cl-tile__meta">Sciences humaines</span><span class="cl-tile__topic">Une série de podcasts documentaires</span><svg class="cl-ico cl-tile__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></div></a>
+        <a class="cl-tile cl-tile--serie" data-theme="dragee" href="#site"><img class="cl-tile__img" src="./assets/series/conjugarium-tuile.png" alt="Bienvenue au Conjugarium — Langue française : une aventure incroyable pour apprendre la conjugaison en musique" width="291" height="458" loading="lazy" /></a>
+        <a class="cl-tile cl-tile--serie" data-theme="lagon" href="#site"><img class="cl-tile__img" src="./assets/series/surhumains-tuile.png" alt="Surhumains — Sciences : une comédie musicale sur les grands enjeux du siècle" width="291" height="458" loading="lazy" /></a>
+        <a class="cl-tile cl-tile--serie" data-theme="soleil" href="#site"><div class="cl-tile__body"><span class="cl-tile__title">Une histoire, un son</span><span class="cl-tile__meta">Le son des lettres</span><span class="cl-tile__topic">Des histoires magiques pour découvrir les graphies complexes</span></div></a>
+        <a class="cl-tile cl-tile--serie" data-theme="defaut" href="#site"><div class="cl-tile__body"><span class="cl-tile__title">Chut&nbsp;! Ça regarde</span><span class="cl-tile__meta">Histoire de l’art</span><span class="cl-tile__topic">On a mis les enfants devant une œuvre d’art, voici ce qu’ils ont imaginé</span></div></a>
       </div>
     </div>
   </div>
-  <div class="sg-code">&lt;a class="cl-tile cl-tile--arch" data-theme="menthe" href="…"&gt;
-  &lt;div class="cl-tile__art"&gt;&lt;img class="cl-tile__img" src="…" alt=""&gt;&lt;/div&gt;
+  <div class="sg-code">&lt;!-- avec visuel fourni --&gt;
+&lt;a class="cl-tile cl-tile--serie" data-theme="lagon" href="…"&gt;
+  &lt;img class="cl-tile__img" src="…" alt="Surhumains — Sciences : une comédie musicale…" width="291" height="458"&gt;
+&lt;/a&gt;
+&lt;!-- sans visuel --&gt;
+&lt;a class="cl-tile cl-tile--serie" data-theme="soleil" href="…"&gt;
   &lt;div class="cl-tile__body"&gt;
-    &lt;span class="cl-tile__meta"&gt;Sciences&lt;/span&gt;
-    &lt;span class="cl-tile__topic"&gt;Une comédie musicale…&lt;/span&gt;
-    &lt;svg class="cl-ico cl-tile__arrow"&gt;&lt;use href="#cl-i-arrow-right"/&gt;&lt;/svg&gt;
+    &lt;span class="cl-tile__title"&gt;Une histoire, un son&lt;/span&gt;
+    &lt;span class="cl-tile__meta"&gt;Le son des lettres&lt;/span&gt;
+    &lt;span class="cl-tile__topic"&gt;Des histoires magiques…&lt;/span&gt;
   &lt;/div&gt;
 &lt;/a&gt;</div>
 
-  <h3 class="sg-h3" id="fiche-de-collection">Fiche de collection <a class="sg-anchor" href="#fiche-de-collection" aria-label="Lien vers cette partie">#</a></h3>
-  <p class="sg-note">Fiche de collection : <code>.cl-section-collection</code> (toute la bande à la couleur de collection, <code>--collection</code>), <code>.cl-product</code> en deux colonnes, réordonnée sous 600px. Bouton d'écoute <code>.cl-btn--listen</code>, playlist <code>.cl-playlist--simple</code>, récit replié <code>.cl-readmore</code>, témoignage <code>.cl-testimonial</code>, plateformes <code>.cl-platforms</code> + <code>.cl-social</code>, autres supports <code>.cl-more</code> (<a href="#cartes-de-renvoi">cartes de renvoi</a>), filet <code>.cl-rule</code>.</p>
-  <div class="sg-demo sg-demo--pad0">
-    <div class="cl-section-collection" style="padding:2rem 1.5rem">
-      <div class="cl-product">
-        <div class="cl-product__col">
-          <button type="button" class="cl-btn cl-btn--listen"><span class="cl-btn__disc"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-play"/></svg></span>J’écoute le conte intégral</button>
-          <ul class="cl-playlist cl-playlist--simple cl-invert" aria-label="Pistes (exemple)">
-            <li class="cl-row cl-row--active"><svg class="cl-ico cl-row__icon" aria-hidden="true"><use href="#cl-i-play"/></svg><span class="cl-row__title">1. Introduction</span></li>
-            <li class="cl-row"><svg class="cl-ico cl-row__icon" aria-hidden="true"><use href="#cl-i-play"/></svg><span class="cl-row__title">2. L’atelier de Madame Javel</span></li>
-            <li class="cl-row"><svg class="cl-ico cl-row__icon" aria-hidden="true"><use href="#cl-i-play"/></svg><span class="cl-row__title">3. L’atelier de Justin Chandelle</span></li>
-          </ul>
-        </div>
-        <div class="cl-product__col">
-          <div class="cl-product__head"><h3 class="cl-title-pro">Bienvenue au Conjugarium</h3><p class="cl-product__meta"><strong>Durée&nbsp;:</strong> 34&nbsp;min</p></div>
-          <figure class="cl-testimonial"><blockquote><p>Un outil qui sort des sentiers battus, et particulièrement efficace&nbsp;!</p></blockquote><figcaption>@une-enseignante</figcaption></figure>
-          <section class="cl-platforms"><h4 class="cl-platforms__title">Retrouve les chansons sur toutes les plateformes&nbsp;!</h4>
-            <ul class="cl-social cl-social--lg"><li><a class="cl-social__link" href="#site" aria-label="Spotify"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-spotify"/></svg></a></li><li><a class="cl-social__link" href="#site" aria-label="Deezer"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-deezer"/></svg></a></li><li><a class="cl-social__link" href="#site" aria-label="Apple Music"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-apple-music"/></svg></a></li><li><a class="cl-social__link" href="#site" aria-label="Amazon Music"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-amazon"/></svg></a></li><li><a class="cl-social__link" href="#site" aria-label="YouTube"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-youtube"/></svg></a></li></ul>
-          </section>
-        </div>
-      </div>
-      <hr class="cl-rule" />
-      <ul class="cl-more">
-        <li><a class="cl-more__card" href="#site"><img class="cl-more__img" src="./assets/planche-bd-1.svg" alt="" loading="lazy" /><span class="cl-more__label">Les extras à imprimer</span></a></li>
-        <li><a class="cl-more__card cl-more__card--outline" href="#site"><span class="cl-more__label">Découvre tous les supports de la collection</span><svg class="cl-ico cl-more__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a></li>
-      </ul>
+  <h3 class="sg-h3" id="diaporama">Diaporama <a class="sg-anchor" href="#diaporama" aria-label="Lien vers cette partie">#</a></h3>
+  <p class="sg-note"><code>.cl-carousel[data-cl-carousel]</code> en tête de la bande noire de l'accueil, bord à bord. Une diapo par série à la une : visuel fourni pleine largeur (texte dans le tiers gauche, <code>alt</code> = ce texte), bouton <code>.cl-btn--play.cl-btn--primary.cl-carousel__action</code> posé sous le texte (<code>data-cl-play</code> = piste du flux). Flèches <code>.cl-carousel__nav</code> en HTML, glisser au doigt, touches ← →, aucune lecture automatique. Sous 600px, le bouton passe sous le visuel : prévoir un visuel mobile (<code>&lt;picture&gt;</code>).</p>
+  <div class="sg-demo sg-demo--pad0" data-theme="defaut">
+    <div class="cl-section-invert" style="padding:2rem 1rem">
+      <section class="cl-carousel" data-cl-carousel aria-roledescription="carrousel" aria-label="Séries à la une (exemple)">
+        <ul class="cl-carousel__track">
+          <li class="cl-carousel__slide"><img class="cl-carousel__img" src="./assets/series/surhumains-diapo.png" alt="Surhumains — la fin du monde en comédie musicale&nbsp;!" width="1441" height="583" loading="lazy" /><button type="button" class="cl-btn cl-btn--primary cl-btn--play cl-carousel__action" aria-label="Écouter Surhumains"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-play"/></svg>Lecture</button></li>
+          <li class="cl-carousel__slide"><img class="cl-carousel__img" src="./assets/series/conjugarium-bandeau.png" alt="Bienvenue au Conjugarium — la conjugaison en musique&nbsp;!" width="1442" height="575" loading="lazy" /><button type="button" class="cl-btn cl-btn--primary cl-btn--play cl-carousel__action" aria-label="Écouter Bienvenue au Conjugarium"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-play"/></svg>Lecture</button></li>
+        </ul>
+        <button type="button" class="cl-carousel__nav cl-carousel__nav--prev" data-cl-carousel-prev aria-label="Série précédente"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-chevron-left"/></svg></button>
+        <button type="button" class="cl-carousel__nav cl-carousel__nav--next" data-cl-carousel-next aria-label="Série suivante"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-chevron-right"/></svg></button>
+      </section>
     </div>
   </div>
 
-  <h3 class="sg-h3" id="equipe-et-lecteur-ancre">Équipe et lecteur ancré <a class="sg-anchor" href="#equipe-et-lecteur-ancre" aria-label="Lien vers cette partie">#</a></h3>
-  <p class="sg-note">Équipe : <code>.cl-team</code> &gt; <code>.cl-portrait</code> (photo en noir et blanc, cadre d'accent, inclinaison alternée). Lecteur ancré <code>.cl-player--dock.cl-invert</code> : barre pleine largeur, progression sur le bord haut (trait fin, zone tactile haute), vignette et sous-titre (<code>data-cl-now="image|subtitle"</code>). Avec <code>data-cl-resume</code>, il reprend la piste et la position de la page précédente, en pause.</p>
-  <div class="sg-demo sg-demo--pad0">
-    <div class="cl-section-invert" style="padding:3rem 1.5rem">
+  <h3 class="sg-h3" id="bandeau-de-serie">Bandeau de série <a class="sg-anchor" href="#bandeau-de-serie" aria-label="Lien vers cette partie">#</a></h3>
+  <p class="sg-note"><code>.cl-serie-banner</code>, <strong>optionnel</strong>, en tête de page série. Visuel fourni pleine largeur dans le <code>&lt;h1&gt;</code> (<code>alt</code> = logo et accroche). Le haut du visuel est découpé à la forme de séparateur de la charte (masque sur <code>.cl-serie-banner__heading</code>) : le visuel se voit dans les arches, sans couleur à accorder. Le bas du bandeau touche la bande noire sans vague : le visuel fait la limite. Sans visuel : vague ordinaire vers <code>--serie</code>, puis <code>.cl-serie-banner__text</code> (titre et accroche en HTML).</p>
+  <div class="sg-demo sg-demo--pad0" data-theme="defaut">
+    <header class="cl-serie-banner">
+      <h3 class="cl-serie-banner__heading"><img class="cl-serie-banner__img" src="./assets/series/conjugarium-bandeau.png" alt="Bienvenue au Conjugarium — la conjugaison en musique&nbsp;!" width="1442" height="575" loading="lazy" /></h3>
+    </header>
+  </div>
+  <div class="sg-demo sg-demo--pad0" data-theme="bonbon">
+    <div class="cl-wave" style="--wave-from: var(--surface); --wave-to: var(--serie)"></div>
+    <header class="cl-serie-banner"><div class="cl-serie-banner__text"><h3 class="cl-serie-banner__title">Bienvenue au Conjugarium</h3><p class="cl-serie-banner__tagline">La conjugaison en musique&nbsp;!</p></div></header>
+  </div>
+  <div class="sg-code">&lt;header class="cl-serie-banner"&gt;
+    &lt;h1 class="cl-serie-banner__heading"&gt;&lt;img class="cl-serie-banner__img" src="…" alt="Bienvenue au Conjugarium — la conjugaison en musique !"&gt;&lt;/h1&gt;
+&lt;/header&gt;
+&lt;!-- sans visuel --&gt;
+&lt;div class="cl-wave" style="--wave-from: var(--surface); --wave-to: var(--serie)"&gt;&lt;/div&gt;
+&lt;header class="cl-serie-banner"&gt;&lt;div class="cl-serie-banner__text"&gt;
+  &lt;h1 class="cl-serie-banner__title"&gt;…&lt;/h1&gt;&lt;p class="cl-serie-banner__tagline"&gt;…&lt;/p&gt;
+&lt;/div&gt;&lt;/header&gt;</div>
+
+  <h3 class="sg-h3" id="page-serie"><span id="fiche-de-collection" aria-hidden="true"></span>Page série <a class="sg-anchor" href="#page-serie" aria-label="Lien vers cette partie">#</a></h3>
+  <p class="sg-note">Sous le bandeau, une bande noire <code>.cl-section-invert</code> &gt; <code>.cl-serie</code> (colonne large, blocs empilés) : rangée d'intro <code>.cl-serie-intro</code> (bouton <code>.cl-btn--play</code> d'accent, seul bouton d'accent plein de la zone, présentation, « n épisodes | durée »), liste d'épisodes <code>.cl-playlist--episodes</code> (vignette <code>.cl-row__media</code> avec <code>.cl-row__overlay</code> : ▶ au survol, égaliseur sur l'épisode en cours), plateformes <code>.cl-platforms</code> pleine largeur, « Prolonge l'aventure » en carte image <code>.cl-more__card--image</code>. Titre de section discret : <code>.cl-section-title--sm</code>.</p>
+  <div class="sg-demo sg-demo--pad0" data-theme="defaut">
+    <div class="cl-section-invert" style="padding:2rem 1.5rem">
+      <div class="cl-serie">
+        <div class="cl-serie-intro">
+          <button type="button" class="cl-btn cl-btn--play"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-play"/></svg>Lecture</button>
+          <div class="cl-serie-intro__text"><p>Guidés par l’excentrique Maximilien Renard, Bertille, Nono et Ali découvrent le Conjugarium, une mystérieuse usine aux ateliers chantants.</p><p class="cl-serie-intro__meta">4 épisodes | 34&nbsp;min</p></div>
+        </div>
+        <ul class="cl-playlist cl-playlist--episodes" aria-label="Épisodes (exemple)">
+          <li class="cl-row cl-row--active"><span class="cl-row__media"><img class="cl-row__thumb" src="./assets/conjugarium-cover.jpg" alt="" loading="lazy" /><span class="cl-row__overlay"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-play"/></svg><span class="cl-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span></span></span><div class="cl-row__info"><span class="cl-row__title">Ep. 1&nbsp;| Bienvenue au Conjugarium</span><p class="cl-row__desc">Trois amis sont penchés sur leur cahier de français, la veille du contrôle…</p></div></li>
+          <li class="cl-row"><span class="cl-row__media"><img class="cl-row__thumb" src="./assets/conjugarium-cover.jpg" alt="" loading="lazy" /><span class="cl-row__overlay"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-play"/></svg><span class="cl-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span></span></span><div class="cl-row__info"><span class="cl-row__title">Ep. 2&nbsp;| L’atelier des verbes en &#8209;ER</span><p class="cl-row__desc">Première visite&nbsp;: l’atelier très ordonné de Madame Javel.</p></div></li>
+        </ul>
+        <section class="cl-platforms"><h4 class="cl-platforms__title">Retrouvez les chansons du projet sur toutes les plateformes&nbsp;!</h4>
+          <ul class="cl-social cl-social--lg"><li><a class="cl-social__link" href="#site" aria-label="Spotify"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-spotify"/></svg></a></li><li><a class="cl-social__link" href="#site" aria-label="Deezer"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-deezer"/></svg></a></li><li><a class="cl-social__link" href="#site" aria-label="YouTube"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-youtube"/></svg></a></li></ul>
+        </section>
+        <div>
+          <h4 class="cl-section-title cl-section-title--sm">Prolonge l’aventure…</h4>
+          <ul class="cl-more"><li><a class="cl-more__card cl-more__card--image" href="#site"><img class="cl-more__img" src="./assets/series/conjugarium-prolonge.png" alt="Karaoké endiablé, fiches mémos à télécharger… Découvre tous les supports de la série sur clapeditions.fr" width="1299" height="243" loading="lazy" /></a></li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sg-code">&lt;li class="cl-row" data-cl-track="0"&gt;
+  &lt;span class="cl-row__media"&gt;&lt;img class="cl-row__thumb" src="…" alt=""&gt;
+    &lt;span class="cl-row__overlay"&gt;&lt;svg class="cl-ico"&gt;&lt;use href="#cl-i-play"/&gt;&lt;/svg&gt;&lt;span class="cl-eq"&gt;…&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;div class="cl-row__info"&gt;&lt;span class="cl-row__title"&gt;Ep. 1 | …&lt;/span&gt;&lt;p class="cl-row__desc"&gt;…&lt;/p&gt;&lt;/div&gt;
+&lt;/li&gt;</div>
+
+  <h3 class="sg-h3" id="equipe-et-lecteur-ancre">Équipe, pied de page et lecteur ancré <a class="sg-anchor" href="#equipe-et-lecteur-ancre" aria-label="Lien vers cette partie">#</a></h3>
+  <p class="sg-note">Équipe (page à propos) : <code>.cl-team</code> &gt; <code>.cl-portrait</code> (photo en noir et blanc, inclinaison alternée, nom et bio dans <code>.cl-portrait__body</code>), sur la bande de série <code>.cl-section-serie</code> : cadre et nom à l'encre de la bande. Pied de page <code>.cl-footer--site</code> : fond clair, réseaux puis e-mail en ligne (centré sous 600px). Lecteur ancré <code>.cl-player--dock.cl-invert</code> : piste en cours à gauche (<code>.cl-player__now</code>), commandes au centre (<code>.cl-player__controls</code> : précédente, lecture sur disque d'accent, suivante), temps à droite (<code>.cl-player__clock</code>), progression sur le bord haut. Sous 600px : piste et lecture seulement. Avec <code>data-cl-resume</code>, il reprend la piste et la position de la page précédente, en pause.</p>
+  <div class="sg-demo sg-demo--pad0" data-theme="defaut">
+    <div class="cl-section-serie" style="padding:3rem 1.5rem">
       <ul class="cl-team">
-        <li class="cl-portrait"><img class="cl-portrait__img" src="./assets/illustration-1.svg" alt="" loading="lazy" /><p class="cl-portrait__name">Prénom Nom</p><p class="cl-portrait__bio">rôle dans le studio</p></li>
-        <li class="cl-portrait"><img class="cl-portrait__img" src="./assets/illustration-1.svg" alt="" loading="lazy" /><p class="cl-portrait__name">Prénom Nom</p><p class="cl-portrait__bio">rôle dans le studio</p></li>
-        <li class="cl-portrait"><img class="cl-portrait__img" src="./assets/illustration-1.svg" alt="" loading="lazy" /><p class="cl-portrait__name">Prénom Nom</p><p class="cl-portrait__bio">rôle dans le studio</p></li>
+        <li class="cl-portrait"><img class="cl-portrait__img" src="./assets/illustration-1.svg" alt="" loading="lazy" /><div class="cl-portrait__body"><p class="cl-portrait__name">Prénom Nom</p><p class="cl-portrait__bio">rôle dans le studio</p></div></li>
+        <li class="cl-portrait"><img class="cl-portrait__img" src="./assets/illustration-1.svg" alt="" loading="lazy" /><div class="cl-portrait__body"><p class="cl-portrait__name">Prénom Nom</p><p class="cl-portrait__bio">rôle dans le studio</p></div></li>
+        <li class="cl-portrait"><img class="cl-portrait__img" src="./assets/illustration-1.svg" alt="" loading="lazy" /><div class="cl-portrait__body"><p class="cl-portrait__name">Prénom Nom</p><p class="cl-portrait__bio">rôle dans le studio</p></div></li>
       </ul>
     </div>
+    <div class="cl-wave cl-wave--overlap" style="--wave-from: var(--serie); --wave-to: var(--surface)"></div>
+    <footer class="cl-footer cl-footer--site">
+      <ul class="cl-social"><li><a class="cl-social__link" href="#site" aria-label="YouTube"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-youtube"/></svg></a></li><li><a class="cl-social__link" href="#site" aria-label="Instagram"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-instagram"/></svg></a></li></ul>
+      <a class="cl-footer__link" href="#site">clapeditions@gmail.com</a>
+    </footer>
     <div class="cl-player cl-player--dock cl-invert" style="position:relative">
       <div class="cl-player__inner">
-        <button type="button" class="cl-player__play" aria-label="Lecture"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-play"/></svg></button>
-        <img class="cl-player__thumb" src="./assets/conjugarium-cover.jpg" alt="" width="48" height="48" />
-        <div class="cl-player__meta"><div class="cl-player__titleline"><span class="cl-player__title">L’atelier de Mme Javel</span></div><span class="cl-player__subtitle">Bienvenue au Conjugarium</span>
-          <div class="cl-player__progress"><input class="cl-range" type="range" min="0" max="100" value="38" style="--cl-fill:38%" aria-label="Position (exemple)" /></div></div>
-        <button type="button" class="cl-player__iconbtn" aria-label="Piste suivante"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-next"/></svg></button>
+        <div class="cl-player__now"><img class="cl-player__thumb" src="./assets/conjugarium-cover.jpg" alt="" width="48" height="48" />
+          <div class="cl-player__meta"><div class="cl-player__titleline"><span class="cl-player__title">Bienvenue au Conjugarium</span></div><span class="cl-player__subtitle">Ep. 1 | Bienvenue au Conjugarium</span>
+            <div class="cl-player__progress"><input class="cl-range" type="range" min="0" max="100" value="38" style="--cl-fill:38%" aria-label="Position (exemple)" /></div></div></div>
+        <div class="cl-player__controls">
+          <button type="button" class="cl-player__iconbtn" aria-label="Piste précédente"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-prev"/></svg></button>
+          <button type="button" class="cl-player__play" aria-label="Lecture"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-play"/></svg></button>
+          <button type="button" class="cl-player__iconbtn" aria-label="Piste suivante"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-next"/></svg></button>
+        </div>
+        <p class="cl-player__clock">3:35/4:00</p>
       </div>
     </div>
   </div>
@@ -881,18 +931,18 @@
 <!-- ══════════ CARTES DE RENVOI ══════════ -->
 <section class="sg-sec" id="renvois">
   <h2 id="cartes-de-renvoi">Cartes de renvoi <a class="sg-anchor" href="#cartes-de-renvoi" aria-label="Lien vers cette section">#</a></h2>
-  <p class="sg-note">Renvoyer vers d'autres supports d'une œuvre (karaokés, extras à imprimer, application), une page projet ou un site externe : <code>ul.cl-more</code> &gt; <code>li</code> &gt; <code>a.cl-more__card</code>, avec un visuel <code>.cl-more__img</code> et un libellé <code>.cl-more__label</code>. <code>.cl-more__card--outline</code> (contour + flèche <code>.cl-more__arrow</code>) clôt la liste par un renvoi plus large, souvent externe. Le composant ne dépend d'aucun parent : grille de 1 à n cartes (<code>--more-min</code>, 300px), une colonne sous 600px, fond qui se détache seul de la page, d'une bande inversée ou d'une bande de collection.</p>
+  <p class="sg-note">Renvoyer vers d'autres supports d'une œuvre (karaokés, extras à imprimer, application), une page projet ou un site externe : <code>ul.cl-more</code> &gt; <code>li</code> &gt; <code>a.cl-more__card</code>, avec un visuel <code>.cl-more__img</code> et un libellé <code>.cl-more__label</code>. <code>.cl-more__card--outline</code> (contour + flèche <code>.cl-more__arrow</code>) clôt la liste par un renvoi plus large, souvent externe. Le composant ne dépend d'aucun parent : grille de 1 à n cartes (<code>--more-min</code>, 300px), une colonne sous 600px, fond qui se détache seul de la page, d'une bande inversée ou d’une bande de série. <code>.cl-more__card--image</code> : le visuel fourni est la carte entière (texte et flèche compris, <code>alt</code> = ce texte) et prend toute la rangée.</p>
 
   <h3 class="sg-h3" id="renvois-sur-la-page">Sur la page <a class="sg-anchor" href="#renvois-sur-la-page" aria-label="Lien vers cette partie">#</a></h3>
   <div class="sg-demo">
     <ul class="cl-more">
       <li><a class="cl-more__card" href="#renvois"><img class="cl-more__img" src="./assets/conjugarium-cover.jpg" alt="" loading="lazy" /><span class="cl-more__label">Les karaokés endiablés</span></a></li>
       <li><a class="cl-more__card" href="#renvois"><img class="cl-more__img" src="./assets/planche-bd-1.svg" alt="" loading="lazy" /><span class="cl-more__label">Les extras à imprimer</span></a></li>
-      <li><a class="cl-more__card cl-more__card--outline" href="#renvois"><span class="cl-more__label">Découvre tous les supports de la collection sur clapeditions.fr</span><svg class="cl-ico cl-more__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a></li>
+      <li><a class="cl-more__card cl-more__card--outline" href="#renvois"><span class="cl-more__label">Découvre tous les supports de la série sur clapeditions.fr</span><svg class="cl-ico cl-more__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a></li>
     </ul>
   </div>
 
-  <h3 class="sg-h3" id="renvois-en-bande">Dans une bande inversée ou de collection <a class="sg-anchor" href="#renvois-en-bande" aria-label="Lien vers cette partie">#</a></h3>
+  <h3 class="sg-h3" id="renvois-en-bande">Dans une bande inversée ou de série <a class="sg-anchor" href="#renvois-en-bande" aria-label="Lien vers cette partie">#</a></h3>
   <div class="sg-demo sg-demo--pad0">
     <div class="cl-section-invert" style="padding:2rem 1.5rem">
       <ul class="cl-more">
@@ -900,7 +950,7 @@
         <li><a class="cl-more__card cl-more__card--outline" href="#renvois"><span class="cl-more__label">Tous les supports sur clapeditions.fr</span><svg class="cl-ico cl-more__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a></li>
       </ul>
     </div>
-    <div class="cl-section-collection" style="padding:2rem 1.5rem">
+    <div class="cl-section-serie" style="padding:2rem 1.5rem">
       <ul class="cl-more">
         <li><a class="cl-more__card" href="#renvois"><img class="cl-more__img" src="./assets/conjugarium-cover.jpg" alt="" loading="lazy" /><span class="cl-more__label">Les karaokés endiablés</span></a></li>
       </ul>
@@ -927,14 +977,20 @@
     <div class="cl-card">
       <span class="cl-meta"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-home"/></svg> Site du studio</span>
       <h3 class="cl-banner__title">Catalogue</h3>
-      <p class="cl-desc">Accueil : tuiles en arche par collection, à propos, équipe, lecteur ancré.</p>
+      <p class="cl-desc">Accueil : diaporama des séries à la une, tuiles de série, lecteur ancré.</p>
       <a class="cl-btn" href="./layouts/catalogue.html">Ouvrir <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a>
     </div>
     <div class="cl-card">
       <span class="cl-meta"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-headphones"/></svg> Site du studio</span>
-      <h3 class="cl-banner__title">Fiche de collection</h3>
-      <p class="cl-desc">Fiche à la couleur de la charte, écoute, pistes, plateformes, autres supports.</p>
-      <a class="cl-btn" href="./layouts/collection.html">Ouvrir <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a>
+      <h3 class="cl-banner__title">Page série</h3>
+      <p class="cl-desc">Bandeau optionnel, lecture, épisodes, plateformes, autres supports.</p>
+      <a class="cl-btn" href="./layouts/serie.html">Ouvrir <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a>
+    </div>
+    <div class="cl-card">
+      <span class="cl-meta"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-sparkles"/></svg> Site du studio</span>
+      <h3 class="cl-banner__title">À propos</h3>
+      <p class="cl-desc">Le studio sur la bande noire, l’équipe en portraits sur la bande de couleur.</p>
+      <a class="cl-btn" href="./layouts/apropos.html">Ouvrir <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a>
     </div>
     <div class="cl-card">
       <span class="cl-meta"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-music"/></svg> Audio</span>

@@ -69,7 +69,9 @@
   var nav = document.createElement('nav');
   nav.className = 'sg-nav' + (page ? '' : ' sg-nav--layout');
   nav.setAttribute('aria-label', 'Design system');
-  nav.innerHTML = '<a class="sg-nav__brand" href="' + esc(guide) + '">Clap ! Design System</a>\n  ' + versionLink + where + '\n  <div class="sg-nav__links">' + sections + '</div>' +
+  var onNotes = /\/releases(\.html)?$/.test(location.pathname);
+  var notesLink = '<a class="sg-nav__notes" href="' + esc(root + (isFile ? 'releases.html' : 'releases')) + '"' + (onNotes ? ' aria-current="page"' : '') + '>Notes de version</a>\n  ';
+  nav.innerHTML = '<a class="sg-nav__brand" href="' + esc(guide) + '">Clap ! Design System</a>\n  ' + versionLink + notesLink + where + '\n  <div class="sg-nav__links">' + sections + '</div>' +
     '\n  <div class="sg-theme" role="group" aria-label="Charte">\n    ' + chartes + '\n  </div>';
   script.parentNode.insertBefore(nav, script);
   document.body.classList.add('sg-has-nav');

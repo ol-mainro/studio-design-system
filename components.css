@@ -130,6 +130,8 @@ img { max-width: 100%; display: block; }
 }
 
 .cl-section-title__accent { color: var(--accent-ink); }
+/* Titre de section discret : corps de texte, petite taille (page série, à propos) */
+.cl-section-title.cl-section-title--sm { font-family: var(--font-body); font-size: var(--fs-xl); font-weight: 600; letter-spacing: 0.01em; margin-bottom: var(--sp-5); }
 
 .cl-text { font-size: var(--fs-md); color: var(--text-1); line-height: var(--lh-loose); margin-bottom: var(--sp-5); }
 .cl-text:last-child { margin-bottom: 0; }
@@ -2630,34 +2632,46 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
 }
 
 /* ══════════════════════════════════════════════════════════════════════
-   SITE DU STUDIO — accueil (catalogue) et fiches de collection
-   Composants issus des maquettes 2026-12. Ils lisent les rôles de la
-   charte courante : dans une autre charte, ils prennent ses couleurs.
+   SITE DU STUDIO — accueil (catalogue), pages série, à propos
+   Composants issus des maquettes 2026-12 et 2026-12b. Ils lisent les rôles
+   de la charte courante : dans une autre charte, ils prennent ses couleurs.
    ══════════════════════════════════════════════════════════════════════ */
 
-/* ── Bande de collection : fond de fiche à la couleur de la collection ──
-   --collection (rôle de la charte, = --accent par défaut). Le texte passe
-   en --on-collection ; l'accent reste celui des actions. */
-.cl-section-collection {
-  --surface: var(--collection);
-  --text-1: var(--on-collection);
-  --text-2: var(--on-collection);
-  --text-3: var(--on-collection-muted);
-  --text-4: var(--on-collection-muted);
-  --border-subtle: var(--on-collection-track);
-  --border-hairline: var(--on-collection-track);
-  --border-strong: var(--on-collection-muted);
+/* ── Bande de série : fond à la couleur de la série ──
+   --serie (rôle de la charte, = --accent par défaut). Le texte passe
+   en --on-serie ; l'accent reste celui des actions. Sert au bandeau de
+   série sans image et à la bande de l'équipe (à propos). */
+.cl-section-serie {
+  --surface: var(--serie);
+  --text-1: var(--on-serie);
+  --text-2: var(--on-serie);
+  --text-3: var(--on-serie-muted);
+  --text-4: var(--on-serie-muted);
+  --border-subtle: var(--on-serie-track);
+  --border-hairline: var(--on-serie-track);
+  --border-strong: var(--on-serie-muted);
   background: var(--surface);
   color: var(--text-1);
   padding: var(--sp-12) var(--sp-6);
 }
 
-/* Pied de page dans la continuité d'une fiche : même couleur, sans vague */
-.cl-footer.cl-footer--collection {
-  --on-accent: var(--on-collection);
-  --on-accent-faint: var(--on-collection-muted);
-  background: var(--collection);
+/* ── Pied de page du site : fond clair, réseaux puis e-mail sur une ligne ──
+   <footer class="cl-footer cl-footer--site"> après une vague vers --surface.
+   Centré et e-mail au-dessus des réseaux sous 600px. */
+.cl-footer.cl-footer--site {
+  --on-accent: var(--text-1);
+  --on-accent-faint: var(--text-3);
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--sp-4) var(--sp-8);
+  padding: var(--sp-8) var(--sp-8) var(--sp-10);
+  background: var(--surface);
+  text-align: left;
 }
+.cl-footer--site > .cl-footer__link { font-size: var(--fs-lg); font-weight: 600; border-bottom: none; }
+.cl-footer--site > .cl-footer__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cl-footer--site .cl-footer__legal { flex-basis: 100%; margin-top: 0; }
 
 /* Filet de séparation, dans une même bande */
 .cl-rule {
@@ -2672,15 +2686,13 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
 .cl-logo { display: block; line-height: 0; }
 .cl-logo img { height: var(--logo-h); width: auto; }
 .cl-nav__list { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; list-style: none; padding: 0; }
+/* Séparateur « | » entre les liens (décoratif, hors de la lecture vocale) */
 .cl-nav__list > li + li::before {
-  content: '';
-  display: inline-block;
-  width: var(--sp-1);
-  height: var(--sp-1);
-  margin: 0 var(--sp-2);
-  border-radius: var(--r-round);
-  background: currentColor;
-  vertical-align: middle;
+  content: '|';
+  content: '|' / '';
+  margin: 0 var(--sp-3);
+  font-weight: 600;
+  color: var(--text-1);
 }
 .cl-nav__link { color: var(--text-1); font-weight: 600; font-size: var(--fs-md); text-decoration: none; }
 .cl-nav__link:hover,
@@ -2717,27 +2729,44 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
 .cl-menu__nav a { color: var(--text-1); font-size: var(--fs-xl); font-weight: 700; text-decoration: none; }
 .cl-menu__nav a:hover { color: var(--accent-ink); }
 
-/* ── Tuile en arche (catalogue) ──
-   Haut blanc en arche, visuel en retrait, matière et accroche dessous,
-   sur la couleur de la charte de la collection (data-theme sur la tuile). */
+/* ── Tuile de série (accueil) ──
+   Rectangle portrait à la couleur de la série. Le visuel fourni est la
+   tuile entière (logo, matière, accroche, illustration) : son alt reprend
+   tout le texte qu'il contient. Sans visuel, la tuile compose ce texte en
+   HTML, centré, sur --serie. data-theme (variante ou charte de la série,
+   chartes.json) donne la couleur de repli et l'encre. */
 .cl-tile-grid--catalog {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sp-10) var(--sp-12);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tile-min)), 1fr));
+  gap: var(--sp-12);
   max-width: var(--wide-max);
   margin: 0 auto;
 }
-.cl-tile.cl-tile--arch {
-  background: radial-gradient(69% 62% at 50% 0%, var(--tile-cap) 99.5%, var(--collection) 100%);
-  color: var(--tile-ink);
+.cl-tile.cl-tile--serie {
+  aspect-ratio: var(--tile-ratio);
+  justify-content: flex-start;
+  background: var(--serie);
+  color: var(--on-serie);
   box-shadow: none;
 }
-.cl-tile--arch .cl-tile__art { background: none; }
-.cl-tile--arch .cl-tile__img { box-shadow: none; }
-.cl-tile--arch .cl-tile__wave { display: none; }
-.cl-tile--arch .cl-tile__body { gap: var(--sp-2); padding: var(--sp-4) var(--sp-5) var(--sp-10); }
-/* Texte blanc sur couleur (maquettes) : gras et ≥ 19px, seuil « grand texte ». */
-.cl-tile--arch .cl-tile__meta { color: var(--tile-ink); font-size: var(--fs-lg); letter-spacing: 0.02em; }
-.cl-tile--arch .cl-tile__topic { color: var(--tile-ink); font-size: var(--fs-lg); font-weight: 700; line-height: var(--lh-tight); }
+.cl-tile--serie .cl-tile__img {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+.cl-tile--serie:hover .cl-tile__img { transform: none; }
+.cl-tile--serie .cl-tile__body {
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-8) var(--sp-5);
+  text-align: center;
+}
+.cl-tile--serie .cl-tile__title { color: var(--on-serie); }
+.cl-tile--serie .cl-tile__meta { color: var(--on-serie-muted); font-size: var(--fs-md); letter-spacing: 0.02em; }
+.cl-tile--serie .cl-tile__topic { color: var(--on-serie); font-size: var(--fs-md); font-weight: 600; line-height: var(--lh-tight); text-wrap: balance; }
 
 /* ── Équipe : portraits inclinés ── */
 .cl-team {
@@ -2752,16 +2781,19 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
 .cl-portrait { display: flex; flex-direction: column; gap: var(--sp-5); }
 .cl-portrait__img {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 5 / 6;
   object-fit: cover;
-  border: var(--sp-3) solid var(--accent);
+  border: var(--sp-3) solid var(--portrait-frame, var(--accent));
   filter: grayscale(1);
   transform: rotate(var(--tilt, -4deg));
 }
 .cl-portrait:nth-child(3n + 2) { --tilt: 3deg; }
 .cl-portrait:nth-child(3n) { --tilt: -5deg; }
-.cl-portrait__name { color: var(--accent-ink); font-size: var(--fs-lg); font-weight: 700; text-transform: uppercase; }
-.cl-portrait__bio { color: var(--text-1); font-size: var(--fs-lg); font-weight: 600; line-height: var(--lh-tight); }
+.cl-portrait__name { color: var(--portrait-name, var(--accent-ink)); font-size: var(--fs-lg); font-weight: 700; text-transform: uppercase; }
+.cl-portrait__bio { color: var(--text-1); font-size: var(--fs-md); font-weight: 400; line-height: var(--lh-normal); }
+/* Sur la bande de série (page à propos) : cadre et nom à l'encre de la bande */
+.cl-section-serie .cl-portrait { --portrait-frame: var(--text-1); --portrait-name: var(--text-1); }
+.cl-portrait__body { display: flex; flex-direction: column; gap: var(--sp-1); padding-inline: var(--sp-6); }
 
 /* ── Bouton d'écoute : grande pastille pleine, disque d'accent ── */
 .cl-btn.cl-btn--listen {
@@ -2862,10 +2894,187 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
 .cl-social--lg .cl-social__link .cl-ico { width: 30px; height: 30px; }
 
 
+/* ── Bouton de lecture en pastille : « ▶ Lecture » ──
+   Accent plein sur la page série ; ajouter .cl-btn--primary sur un visuel
+   (diaporama, dans une bande inversée : pastille blanche). */
+.cl-btn.cl-btn--play {
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-8) var(--sp-3) var(--sp-6);
+  font-size: var(--fs-lg);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  box-shadow: none;
+}
+.cl-btn--play .cl-ico { width: 26px; height: 26px; }
+
+/* ── Bandeau de série (optionnel) ──
+   Visuel fourni pleine largeur, logo et accroche compris : son alt les
+   reprend, dans le <h1>. Le haut du visuel est découpé à la forme de
+   séparateur de la charte (masque sur .cl-serie-banner__heading) : le visuel
+   se voit dans les arches, la page autour, sans couleur à accorder. Sans
+   visuel : titre et accroche en HTML sur --serie, précédés d'une vague
+   ordinaire. Le bas du bandeau touche la bande suivante sans vague : le
+   visuel fait la limite. */
+.cl-serie-banner { position: relative; margin: 0; background: var(--serie); color: var(--on-serie); }
+.cl-serie-banner:has(> .cl-serie-banner__heading) { background: none; }
+.cl-serie-banner__heading {
+  --_h: var(--wave-h);
+  margin: 0;
+  line-height: 0;
+  /* forme en haut (hauteur d'une vague, remontée d'1px : sa 1re rangée
+     semi-opaque sort du cadre) + aplat plein dessous, chevauchés de 2px */
+  -webkit-mask-image: var(--divider-shape), linear-gradient(#000 0 0);
+          mask-image: var(--divider-shape), linear-gradient(#000 0 0);
+  -webkit-mask-size: calc(var(--_h) * var(--divider-ratio)) calc(var(--_h) + 1px), 100% calc(100% - var(--_h) + 2px);
+          mask-size: calc(var(--_h) * var(--divider-ratio)) calc(var(--_h) + 1px), 100% calc(100% - var(--_h) + 2px);
+  -webkit-mask-repeat: repeat-x, no-repeat;
+          mask-repeat: repeat-x, no-repeat;
+  -webkit-mask-position: center -1px, 0 100%;
+          mask-position: center -1px, 0 100%;
+}
+.cl-serie-banner__img { display: block; width: 100%; height: auto; }
+.cl-serie-banner__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-10) var(--sp-6) var(--sp-12);
+  text-align: center;
+}
+.cl-serie-banner__title {
+  font-family: var(--font-display);
+  font-weight: var(--heading-weight);
+  font-size: var(--fs-title-fun);
+  line-height: var(--heading-lh);
+  letter-spacing: var(--heading-ls);
+  color: var(--on-serie);
+}
+.cl-serie-banner__tagline { font-size: var(--fs-xl); font-weight: 700; text-transform: uppercase; color: var(--on-serie); }
+
+/* ── Corps de la page série : une colonne large, blocs empilés ── */
+.cl-serie { display: flex; flex-direction: column; gap: var(--sp-12); max-width: var(--wide-max); margin: 0 auto; }
+.cl-serie .cl-platforms__title { font-size: var(--fs-xl); font-weight: 600; }
+
+/* Rangée d'intro : bouton de lecture, présentation, nombre d'épisodes et durée */
+.cl-serie-intro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sp-6) var(--sp-10);
+  align-items: start;
+  padding: 0 var(--sp-5) var(--sp-8);
+  border-bottom: 1px solid var(--border-strong);
+}
+.cl-serie-intro__text { display: flex; flex-direction: column; gap: var(--sp-3); font-size: var(--fs-base); line-height: var(--lh-normal); color: var(--text-2); }
+.cl-serie-intro__meta { font-size: var(--fs-sm); font-weight: 700; color: var(--text-2); }
+
+/* ── Liste d'épisodes : vignette, « Ep. n | titre », présentation ──
+   <ul class="cl-playlist cl-playlist--episodes"> > <li class="cl-row" data-cl-track>
+   Survol : rangée relevée, ▶ sur la vignette. En cours : titre d'accent,
+   égaliseur sur la vignette (animé pendant la lecture). */
+.cl-playlist.cl-playlist--episodes { margin: 0; border-radius: 0; overflow: visible; background: none; }
+.cl-playlist--episodes .cl-row { align-items: center; gap: var(--sp-8); padding: var(--sp-6) var(--sp-5); border-bottom: 1px solid var(--border-strong); }
+.cl-playlist--episodes .cl-row:last-child { border-bottom: none; }
+.cl-playlist--episodes .cl-row:hover,
+.cl-playlist--episodes .cl-row:focus-visible { background: var(--surface-raised); }
+.cl-playlist--episodes .cl-row:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.cl-playlist--episodes .cl-row--active { background: none; }
+.cl-playlist--episodes .cl-row__info { gap: var(--sp-2); }
+.cl-playlist--episodes .cl-row__title { font-size: var(--fs-lg); font-weight: 600; }
+.cl-playlist--episodes .cl-row__desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  max-width: 62ch;
+  white-space: normal;
+  color: var(--text-2);
+  line-height: var(--lh-normal);
+}
+.cl-row__media {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--episode-thumb);
+  aspect-ratio: 1 / 1;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface-sunken);
+}
+.cl-row__media .cl-row__thumb { width: 100%; height: 100%; border-radius: 0; }
+.cl-row__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--scrim);
+  color: var(--on-media);
+  opacity: 0;
+  transition: opacity var(--t-base);
+}
+.cl-row__overlay .cl-ico { width: 40%; height: 40%; }
+.cl-row__overlay .cl-eq { display: none; color: var(--accent); transform: scale(3); }
+.cl-row:hover .cl-row__overlay,
+.cl-row:focus-visible .cl-row__overlay,
+.cl-row--active .cl-row__overlay { opacity: 1; }
+.cl-row--active .cl-row__overlay .cl-ico { display: none; }
+.cl-row--active .cl-row__overlay .cl-eq { display: inline-flex; }
+
+/* ── Diaporama (accueil) : une diapo par série mise en avant ──
+   <section class="cl-carousel" data-cl-carousel aria-roledescription="carrousel">
+   Diapos en défilement à aimantation (glisser au doigt), flèches en HTML.
+   Visuel fourni pleine largeur (alt = son texte), texte dans le tiers
+   gauche : le bouton Lecture se pose sous ce texte. Sous 600px, le bouton
+   passe sous le visuel ; prévoir un visuel mobile (<picture>). */
+.cl-carousel { position: relative; }
+.cl-carousel__track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.cl-carousel__track::-webkit-scrollbar { display: none; }
+.cl-carousel__slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; }
+.cl-carousel__img { display: block; width: 100%; height: auto; }
+.cl-carousel__action {
+  position: absolute;
+  left: var(--slide-action-x, 28%);
+  top: var(--slide-action-y, 83%);
+  transform: translate(-50%, -50%);
+}
+.cl-carousel__nav {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-btn);
+  height: calc(var(--icon-btn) * 1.5);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--on-media);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: transform var(--t-fast);
+}
+.cl-carousel__nav .cl-ico { width: 48px; height: 48px; stroke-width: 1.5; }
+.cl-carousel__nav--prev { left: var(--sp-4); }
+.cl-carousel__nav--next { right: var(--sp-4); }
+.cl-carousel__nav:hover { transform: translateY(-50%) scale(1.1); }
+.cl-carousel__nav:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); }
+.cl-carousel__nav:disabled { visibility: hidden; }
+.cl-carousel--single .cl-carousel__nav { display: none; }
+/* Dans une bande inversée : pleine largeur, bord à bord */
+.cl-section-invert > .cl-carousel { margin: 0 calc(var(--sp-4) * -1) var(--sp-16); }
+
+
 /* ══════════════════════════════════════════════════════════════════════
    CARTES DE RENVOI — vers d'autres supports, une page, un site
    <ul class="cl-more"><li><a class="cl-more__card">…</a></li></ul>
-   Autonomes : sur la page, dans une bande inversée ou de collection, en
+   Autonomes : sur la page, dans une bande inversée ou de série, en
    grille de 1 à n cartes ; une carte seule vit aussi hors de la liste.
    ══════════════════════════════════════════════════════════════════════ */
 .cl-more {
@@ -2880,7 +3089,7 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
 }
 .cl-more__card {
   /* fond : surface relevée sur la page, haut blanc des tuiles sur une bande
-     de couleur (inversée, collection) — toujours détaché de son fond */
+     de couleur (inversée, série) — toujours détaché de son fond */
   --more-bg: var(--surface-raised);
   position: relative;
   height: 100%;
@@ -2897,7 +3106,7 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
   text-decoration: none;
   transition: transform var(--t-base);
 }
-:is(.cl-invert, .cl-section-invert, .cl-section-collection) .cl-more__card { --more-bg: var(--tile-cap); }
+:is(.cl-invert, .cl-section-invert, .cl-section-serie) .cl-more__card { --more-bg: var(--tile-cap); }
 .cl-more__card:hover { transform: scale(1.02); }
 .cl-more__card:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 :is(.cl-invert, .cl-section-invert) .cl-more__card:focus-visible { outline-color: var(--accent); }
@@ -2906,11 +3115,19 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
 .cl-more__card--outline { min-height: 12rem; background: none; border: 1px solid var(--border-strong); color: var(--text-1); padding-bottom: var(--sp-16); }
 .cl-more__arrow { position: absolute; right: var(--sp-6); bottom: var(--sp-6); width: 40px; height: 40px; transition: transform var(--t-fast); }
 .cl-more__card--outline:hover .cl-more__arrow { transform: translateX(4px); }
+/* Carte image : le visuel fourni est la carte entière (texte et flèche
+   compris, alt = ce texte). Elle prend toute la rangée. */
+.cl-more__card.cl-more__card--image { display: block; padding: 0; overflow: hidden; background: none; }
+.cl-more__card--image .cl-more__img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: cover; }
+.cl-more > li:has(> .cl-more__card--image) { grid-column: 1 / -1; }
 
 /* ── Lecteur ancré en bas de page ──
    <div class="cl-player cl-player--dock cl-invert"> : barre noire pleine
-   largeur, progression sur le bord haut (trait fin, zone tactile haute),
-   vignette, titre et sous-titre, lecture à gauche, suivante à droite.
+   largeur, progression sur le bord haut (trait fin, zone tactile haute).
+   Trois zones : piste en cours (.cl-player__now : vignette, titre,
+   sous-titre), commandes au centre (.cl-player__controls : précédente,
+   lecture sur disque d'accent, suivante), temps à droite
+   (.cl-player__clock). Sous 600px : piste et lecture seulement.
    Avec data-cl-resume, reprend la piste et la position de la page
    précédente (components.js). */
 .cl-player.cl-player--dock {
@@ -2927,17 +3144,26 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
   background: var(--surface-invert);
   box-shadow: var(--shadow-player);
 }
-.cl-player--dock .cl-player__inner { gap: var(--sp-4); min-height: calc(var(--dock-h) - var(--sp-4)); }
-.cl-player--dock .cl-player__play { width: var(--icon-btn); height: var(--icon-btn); background: none; color: var(--accent); }
-.cl-player--dock .cl-player__play .cl-ico { width: 36px; height: 36px; }
+.cl-player--dock .cl-player__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--sp-4);
+  min-height: calc(var(--dock-h) - var(--sp-4));
+}
+.cl-player__now { display: flex; align-items: center; gap: var(--sp-4); min-width: 0; }
+.cl-player__controls { display: flex; align-items: center; gap: var(--sp-2); }
+.cl-player--dock .cl-player__play { width: var(--dock-play); height: var(--dock-play); background: var(--accent); color: var(--surface-invert); }
+.cl-player--dock .cl-player__play .cl-ico { width: 28px; height: 28px; }
+.cl-player--dock .cl-player__controls .cl-player__iconbtn { color: var(--accent); opacity: 1; }
+.cl-player--dock .cl-player__controls .cl-player__iconbtn:disabled { opacity: 0.35; }
+.cl-player__clock { justify-self: end; font-size: var(--fs-md); font-variant-numeric: tabular-nums; color: var(--text-1); white-space: nowrap; }
 .cl-player__thumb { width: 48px; height: 48px; flex-shrink: 0; border-radius: var(--r-sm); object-fit: cover; }
 .cl-player__thumb:not([src]), .cl-player__thumb[src=""] { visibility: hidden; }
-.cl-player--dock .cl-player__meta { gap: 0; }
-.cl-player--dock .cl-player__title { font-size: var(--fs-ui); }
+.cl-player--dock .cl-player__meta { gap: 0; min-width: 0; }
+.cl-player--dock .cl-player__title { font-size: var(--fs-md); font-weight: 700; }
 .cl-player__subtitle { font-size: var(--fs-xs); color: var(--on-accent-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cl-player--dock > .cl-player__inner > .cl-player__iconbtn { color: var(--accent); opacity: 1; }
 .cl-player--dock .cl-player__progress { position: absolute; left: 0; right: 0; top: 0; transform: translateY(-50%); gap: 0; }
-.cl-player--dock .cl-player__time { display: none; }
+.cl-player--dock .cl-player__progress .cl-player__time { display: none; }
 .cl-player.cl-player--dock .cl-range { --_track: 6px; --_thumb: 16px; --_ring: 0px; height: var(--sp-8); }
 .cl-player.cl-player--dock .cl-range::-webkit-slider-runnable-track {
   border-radius: 0;
@@ -2958,7 +3184,27 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
   .cl-tile-grid--catalog,
   .cl-team { grid-template-columns: minmax(0, var(--tile-max)); justify-content: center; gap: var(--sp-12); }
 
-  .cl-section-collection { padding: var(--sp-10) var(--sp-4); }
+  .cl-section-serie { padding: var(--sp-10) var(--sp-4); }
+  .cl-serie-banner__text { padding: var(--sp-8) var(--sp-4) var(--sp-10); }
+  .cl-serie-banner__heading { --_h: var(--wave-h-mobile); }
+  .cl-serie { gap: var(--sp-10); }
+  .cl-serie .cl-platforms__title { font-size: var(--fs-md); }
+  .cl-serie-intro { grid-template-columns: minmax(0, 1fr); padding-inline: 0; }
+  .cl-playlist--episodes { margin-inline: calc(var(--sp-4) * -1); }
+  .cl-playlist--episodes .cl-row { gap: var(--sp-4); padding: var(--sp-4); }
+  .cl-playlist--episodes .cl-row__title { font-size: var(--fs-md); }
+  .cl-playlist--episodes .cl-row__desc { display: -webkit-box; -webkit-line-clamp: 2; font-size: var(--fs-xs); }
+  .cl-row__overlay .cl-eq { transform: scale(2); }
+  .cl-section-invert > .cl-carousel { margin-bottom: var(--sp-12); }
+  .cl-carousel__action { position: static; display: flex; width: fit-content; margin: var(--sp-6) auto 0; transform: none; }
+  .cl-carousel__nav { top: 0; height: var(--carousel-nav-h, 40vw); transform: none; width: var(--sp-10); }
+  .cl-carousel__nav:hover { transform: none; }
+  .cl-carousel__nav .cl-ico { width: 32px; height: 32px; }
+  .cl-carousel__nav--prev { left: 0; }
+  .cl-carousel__nav--next { right: 0; }
+  .cl-footer.cl-footer--site { flex-direction: column; justify-content: center; padding-inline: var(--sp-4); text-align: center; }
+  .cl-footer--site > .cl-footer__link { order: -1; }
+  .cl-portrait__body { padding-inline: var(--sp-2); }
   .cl-product { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
   .cl-product__col { display: contents; }
   .cl-product__cover { order: 1; }
@@ -2981,6 +3227,9 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
 
   .cl-more { grid-template-columns: minmax(0, var(--tile-max)); justify-content: center; gap: var(--sp-6); }
   .cl-player.cl-player--dock { padding: var(--sp-2) var(--sp-3); }
+  .cl-player--dock .cl-player__inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .cl-player--dock .cl-player__controls .cl-player__iconbtn,
+  .cl-player__clock { display: none; }
 }
 
 /* ── Responsive ── */

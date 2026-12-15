@@ -29,15 +29,15 @@ relie chaque projet ou contenu du flux à sa charte. Voir § 9.
 | `chartes.json` | Correspondance projet / contenu du flux → charte (§ 9) ; s'édite sur `chartes.html` |
 | `components.css` | Composants préfixés `.cl-`, dépend de `tokens.css` |
 | `components.js` | Comportements (audio, vidéo, mini-fenêtre, menu, modale, visionneuse, lightbox, QR, onglets…), zéro dépendance |
-| `layouts/` | Pages complètes prêtes à dupliquer : `catalogue.html`, `collection.html`, `podcast.html`, `minisite.html`, `musee.html`, `video.html`, `video-youtube.html`, `projet.html`, `embed.html` |
+| `layouts/` | Pages complètes prêtes à dupliquer : `catalogue.html`, `serie.html`, `apropos.html`, `podcast.html`, `minisite.html`, `musee.html`, `video.html`, `video-youtube.html`, `projet.html`, `embed.html` |
 | `package.json` · `styles.css` · `CHANGELOG.md` | Paquet `@clap-studio/design-system` : version, point d'entrée CSS, journal |
 | `scripts/` | Vérification du paquet (`npm test`) — **hors** design system |
 | `embed.js` | À charger sur le site hôte : ajuste la hauteur du lecteur intégré en iframe |
 | `index.html` | Styleguide de la charte par défaut — sert `/defaut` |
 | `bonbon.html` · `dragee.html` · `lagon.html` · `agrume.html` · `iris.html` | Styleguide de chaque charte (`/<charte>`), avec ses propres meta de partage |
-| `styleguide/` · `chartes.html` | Chrome des pages de styleguide, outil d'édition de `chartes.json` — **hors** design system |
+| `styleguide/` · `chartes.html` · `releases.html` | Chrome des pages de styleguide, outil d'édition de `chartes.json`, notes de version (lit `CHANGELOG.md`) — **hors** design system |
 | `assets/fonts/` | `avenir-heavy.woff2` |
-| `assets/` | `clap-logo-studio.png` (logo du site, découpé dans les maquettes en attendant un SVG), `clap-logo.png`, pochettes `conjugarium-cover.jpg` / `surhumains-cover.jpg` / `commentsaiton-cover.jpg`, planches SVG de démo |
+| `assets/` | `clap-logo-studio.png` (logo du site, découpé dans les maquettes en attendant un SVG), `clap-logo.png`, pochettes `conjugarium-cover.jpg` / `surhumains-cover.jpg` / `commentsaiton-cover.jpg`, planches SVG de démo ; `series/` : visuels fournis par le graphisme pour le site du studio (tuiles, bandeau, diapo, carte « Prolonge l'aventure », texte incrusté) |
 
 ## Démarrage
 
@@ -97,7 +97,8 @@ Les polices suivent : le bundler résout les chemins des `@font-face`, rien à c
 
 ### Publier une version
 
-1. Monter `version` dans `package.json` et ajouter l'entrée dans `CHANGELOG.md`.
+1. Monter `version` dans `package.json` et ajouter l'entrée dans `CHANGELOG.md` (`## X.Y.Z —
+   AAAA-MM-JJ` : elle devient l'ancre `#vX.Y.Z` de la page `/releases`).
 2. `npm test` (cohérence du paquet).
 3. Commit, puis étiquette annotée : `git tag -a vX.Y.Z` (paquet) et, pour publier le site,
    `git tag -a vX.Y` (une par version mineure ; le message de l'étiquette s'affiche sur la
@@ -141,8 +142,10 @@ les robots qui génèrent les aperçus de lien ne l'exécutent pas.
 | <https://clap-design-system.web.app/agrume> | `agrume.html` | `agrume` (Observatoire des Mots) |
 | <https://clap-design-system.web.app/iris> | `iris.html` | `iris` (Comment sait-on ?) |
 | <https://clap-design-system.web.app/layouts/catalogue> | `layouts/catalogue.html` | défaut (`?theme=` pour comparer) |
-| <https://clap-design-system.web.app/layouts/collection> | `layouts/collection.html` | défaut ; `?theme=bonbon` = maquette « produit » |
+| <https://clap-design-system.web.app/layouts/serie> | `layouts/serie.html` | défaut (`/layouts/collection` y redirige) |
+| <https://clap-design-system.web.app/layouts/apropos> | `layouts/apropos.html` | défaut |
 | <https://clap-design-system.web.app/chartes> | `chartes.html` | outil : correspondance projets → chartes |
+| <https://clap-design-system.web.app/releases> | `releases.html` | notes de version, ancre `#vX.Y.Z` (ou `#vX.Y`) par version |
 | <https://clap-design-system.web.app/layouts/podcast> | `layouts/podcast.html` | Surhumains (`?theme=` pour comparer) |
 | <https://clap-design-system.web.app/layouts/minisite> | `layouts/minisite.html` | Surhumains |
 | <https://clap-design-system.web.app/layouts/musee> | `layouts/musee.html` | Conjugarium |
@@ -174,7 +177,7 @@ rien d'autre.
 **Ancres.** Chaque section (`#site-du-studio`, `#bande-inversee`, `#separateurs-de-section`… ;
 les ancres courtes historiques `#site`, `#invert`, `#wave` restent valables) et chaque sous-partie
 (`h3.sg-h3` : `#galerie`, `#selecteur`, `#page-publique`, `#page-protegee`,
-`#fiche-de-collection`, `#cartes-de-renvoi`…) a un `id` stable, tiré de son titre, écrit en dur dans le HTML :
+`#page-serie`, `#tuiles-de-serie`, `#cartes-de-renvoi`… ; les anciennes `#fiche-de-collection` et `#tuiles-en-arche` y mènent encore) a un `id` stable, tiré de son titre, écrit en dur dans le HTML :
 `/lagon#page-protegee` ouvre directement la partie. **L'adresse suit la lecture** : en
 défilant, l'ancre devient la section ou sous-partie sous la barre (sans entrée d'historique),
 et le sélecteur de charte la garde : changer de charte rouvre la page au même endroit.
@@ -183,7 +186,7 @@ des tirets) et son lien `a.sg-anchor`, dans les six fichiers.
 
 **En local** : `npm run dev` (`scripts/serve.mjs`, sans dépendance) sert le dépôt sur
 <http://127.0.0.1:5000> avec les redirections et réécritures de `firebase.json` (URL propres
-`/defaut`, `/chartes`, `/layouts/collection`…) et sans cache.
+`/defaut`, `/chartes`, `/layouts/serie`…) et sans cache.
 
 Sans serveur, ouvrir `index.html` fonctionne aussi : en `file://`, le sélecteur de thème
 pointe vers les fichiers voisins. Les layouts, eux, chargent leurs médias depuis le réseau.
@@ -207,13 +210,14 @@ flottant, deux blocs courts et volontairement tranchés. En **texte** sur fond c
 pâle. `--primary` est une couleur de **contenu** (titres, texte, boutons pleins), pas un
 fond. La surface sombre n'apparaît que sur **une** bande par page, `.cl-section-invert`,
 pour le moment fort : la playlist, le parcours. Deux bandes sombres et la rupture ne rompt
-plus rien. **Seule exception : l'accueil du site du studio** (`layouts/catalogue.html`),
-qui alterne deux bandes noires (collections, équipe) séparées par une bande violette.
+plus rien. Le site du studio s'y tient aussi : à l'accueil, diaporama et tuiles partagent
+la même bande noire ; l'équipe vit sur la page à propos, sur la bande de couleur.
 
-**La couleur de collection n'est pas l'accent.** `--collection` colore une collection : sa
-tuile au catalogue, le fond de sa fiche (`.cl-section-collection`). L'accent reste réservé à
+**La couleur de série n'est pas l'accent.** `--serie` colore une série : sa tuile à
+l'accueil quand elle n'a pas de visuel, son bandeau sans visuel, la bande de l'équipe
+(`.cl-section-serie`). L'accent reste réservé à
 ce qui s'actionne (écoute, lecture, liens). Dans la charte par défaut les deux valent le
-même violet ; les variantes ne changent que `--collection`.
+même violet ; les variantes ne changent que `--serie`.
 
 **Une zone inversée ne duplique aucun composant.** `.cl-section-invert` (ou `.cl-invert`)
 redéclare la rampe de texte, les bordures et les voiles pour tout son sous-arbre : les
@@ -271,10 +275,11 @@ et aux sous-arbres `data-theme="defaut"` (alias `"clap"`) ou d'une de ses varian
 charte posée sur un sous-arbre (tuile, menu) repart donc du socle, jamais de la charte de la
 page.
 
-Rôles ajoutés pour le site du studio (valeur du socle entre parenthèses) : `--collection`
-(`--accent`), `--on-collection` (`--on-accent`), `--on-collection-muted`,
-`--on-collection-track`, `--tile-ink` texte des tuiles (`--on-collection` ; blanc dans la
-charte par défaut, comme les maquettes), `--tile-cap` haut blanc des tuiles,
+Rôles ajoutés pour le site du studio (valeur du socle entre parenthèses) : `--serie`
+(`--accent`), `--on-serie` (`--on-accent`), `--on-serie-muted`,
+`--on-serie-track`, `--tile-ink` texte des tuiles du menu de projet (`--on-serie` ;
+blanc dans la charte par défaut), `--tile-cap` fond clair des cartes de renvoi sur une bande
+de couleur,
 `--title-transform` casse des titres de section (`none` ; capitales dans la charte par
 défaut), `--accent-on-invert` accent en texte dans une zone inversée, `--on-primary-invert`,
 `--accent-ink-raised` (accent en texte sur une carte blanche, même posée dans une zone
@@ -304,7 +309,7 @@ séparateur divisée par sa hauteur : 9.6 ; défaut 4.47, dragee 7.11, lagon 13.
 | `--accent` | `#A08FF9` | `#F4B0CF` | `#F98FA5` | `#EA571B` | `#511F91` | Aplats : boutons, badges, état actif, lecteur |
 | `--accent-ink` | `#2309AA` | `#A62A60` | `#B0234A` | `#B53F0E` | `#511F91` | **Accent en texte, sur fond clair** |
 | `--on-accent` | `#1A1A1B` | `#0E172A` | `#14144B` | `#FFFFFF` | `#FFFFFF` | Texte et icônes posés SUR l'accent |
-| `--collection` | `#A08FF9` | = accent | = accent | = accent | = accent | Tuile, fond de fiche |
+| `--serie` | `#A08FF9` | = accent | = accent | = accent | = accent | Tuile sans visuel, bandeau sans visuel, bande de l'équipe |
 
 Dérivés : `--accent-soft` (fond de rangée active, suit aussi l'accent du thème en zone inversée), `--accent-ring` (halo de focus),
 `--accent-glow` (ombre portée), `--accent-faint` (bordure au survol), `--on-accent-muted` /
@@ -400,7 +405,9 @@ compact est en pill.
 pages vidéo) · `--prose-max` 620px (texte long) · `--card-max` 520px · `--player-max` 760px ·
 `--player-h` 132px, 116 sous 600px (spacer) · `--vplayer-big` / `--vplayer-play` (boutons du lecteur vidéo : 96 / 52px, 72 / 48 sous 600px) · `--dock-h` 76px (lecteur ancré) · `--logo-h` /
 `--logo-h-mobile` (logo de l'entête) · `--tile-max` 20rem (tuile, portrait, carte en colonne
-sous 600px) · `--player-btn` 72/64px · `--player-track`
+sous 600px) · `--tile-min` 14rem et `--tile-ratio` 7 / 11 (tuile de série : 4 par rangée
+sur 1100px, portrait des visuels 291 × 458) · `--episode-thumb` 9.5rem, 5.5 sous 600px
+(vignette d'épisode) · `--dock-play` 56/48px (lecture du lecteur ancré) · `--player-btn` 72/64px · `--player-track`
 14px · `--player-thumb` 34px · `--wave-h` / `--wave-h-mobile` (75/50px, montés par les
 thèmes à nuages et à flammes).
 
@@ -428,7 +435,8 @@ de rupture (`.cl-section-dark` : alias déprécié) · `.cl-section-light` secti
 `.cl-header` seul (logo rond + tagline, `.cl-tagline__accent`) et la barre d'application
 `.cl-topbar`. `.cl-topbar` (> `.cl-topbar__inner` > `.cl-topbar__brand` + actions)
 barre collante pour les pages d'application : retour, marque. `.cl-footer` bloc d'accent :
-`.cl-footer__tagline`, `.cl-footer__link`, `.cl-footer__legal`.
+`.cl-footer__tagline`, `.cl-footer__link`, `.cl-footer__legal` ; `.cl-footer--site` pied de
+page clair du site du studio (voir plus bas).
 
 ### Séparateurs — `.cl-wave`
 
@@ -452,7 +460,9 @@ séparateur plus bas (mobile `--wave-h-mobile`, tuile 34px, carte 44px) garde do
 proportions, à plus petite échelle ; l'espacement ne dépend pas de la largeur d'écran.
 `.cl-wave` ne se tasse pas dans une colonne flex (`flex-shrink: 0`). Le masque déborde d'1px pour éviter tout filet ;
 `.cl-wave--overlap` fait en plus chevaucher la section précédente (bloc de hauteur
-fractionnaire).
+fractionnaire : à poser sous une bande dont la hauteur dépend du texte).
+La même forme sert aussi de **masque** : le bandeau de série découpe le haut de son visuel
+en arches (voir « Site du studio »), sans élément `.cl-wave`.
 
 ### Titres et texte
 
@@ -642,7 +652,7 @@ Dans une `.cl-modal__dialog--wide.cl-viewer` : `.cl-viewer__split` = `.cl-viewer
 - `.cl-tile-grid` > `a.cl-tile[data-theme]` : `.cl-tile__art` (`.cl-tile__img`,
   `.cl-tile__live` « En écoute » + `.cl-eq`), `.cl-wave.cl-tile__wave`, `.cl-tile__body`
   (`__meta`, `__title`, `__topic`, `__arrow`). **Chaque tuile porte le thème de sa
-  collection** : charger tous les thèmes concernés. `.cl-tile--current` + `aria-current`.
+  série** : charger tous les thèmes concernés. `.cl-tile--current` + `aria-current`.
 - `button.cl-burger[data-cl-menu-toggle="#menu"]` (fixe, en haut à droite ; icônes et
   libellés `.cl-when-closed` / `.cl-when-open` ; libellé masqué sous 600px).
 - `.cl-menu.cl-invert[data-theme="clap"]` (`role="dialog"`, `aria-modal`, `inert` au
@@ -664,7 +674,7 @@ Dans une `.cl-modal__dialog--wide.cl-viewer` : `.cl-viewer__split` = `.cl-viewer
 ### Cartes de renvoi — `.cl-more`
 
 Renvoyer vers d'autres supports d'une œuvre (karaokés, extras à imprimer, application,
-livre), une page projet ou un site externe. Composant autonome : fiche de collection,
+livre), une page projet ou un site externe. Composant autonome : page série,
 page projet, fin de page de podcast ou de vidéo, bande inversée…
 
 ```html
@@ -672,7 +682,7 @@ page projet, fin de page de podcast ou de vidéo, bande inversée…
   <li><a class="cl-more__card" href="…"><img class="cl-more__img" src="…" alt="" />
     <span class="cl-more__label">Les extras à imprimer</span></a></li>
   <li><a class="cl-more__card cl-more__card--outline" href="https://clapeditions.fr">
-    <span class="cl-more__label">Découvre tous les supports de la collection</span>
+    <span class="cl-more__label">Découvre tous les supports de la série</span>
     <svg class="cl-ico cl-more__arrow" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a></li>
 </ul>
 ```
@@ -686,53 +696,91 @@ page projet, fin de page de podcast ou de vidéo, bande inversée…
   `.cl-container--wide`, 2 dans `.cl-container` (`--more-min` 300px, réglable par instance),
   une colonne sous 600px ; une carte seule garde sa largeur.
 - Fond : `--surface-raised` sur la page ; `--tile-cap` (blanc) dans `.cl-invert`,
-  `.cl-section-invert` et `.cl-section-collection`. Texte en `--accent-ink` (`--surface-invert` sur carte blanche en zone inversée). Une carte peut
+  `.cl-section-invert` et `.cl-section-serie`. Texte en `--accent-ink` (`--surface-invert` sur carte blanche en zone inversée). Une carte peut
   vivre seule hors de `ul.cl-more`.
+- `.cl-more__card--image` : le visuel fourni **est** la carte (texte et flèche incrustés) ;
+  son `alt` reprend ce texte et sert de nom au lien. Elle prend toute la rangée. Sous 600px
+  un visuel large devient illisible : prévoir un visuel mobile (`<picture>`).
 - Ce ne sont pas des boutons d'accent : elles cohabitent avec le `.cl-btn` de la zone.
 
-### Site du studio — accueil et fiches de collection
+### Site du studio — accueil, pages série, à propos
 
-D'après les maquettes 2026-12. Voir `layouts/catalogue.html` et `layouts/collection.html`.
+D'après les maquettes 2026-12 et 2026-12b. Voir `layouts/catalogue.html`, `layouts/serie.html`
+et `layouts/apropos.html`. **Visuels à texte incrusté** (tuile, bandeau, diapo, carte
+« Prolonge l'aventure ») : le graphisme les livre finis ; leur `alt` reprend **tout** leur
+texte (c'est le nom accessible du lien ou du titre). Le texte ne se corrige que dans le
+fichier graphique.
 
 - **Entête** `.cl-header--site` : `a.cl-logo` (> `img`), `nav.cl-nav` > `ul.cl-nav__list` >
-  `a.cl-nav__link` (`aria-current="page"`), séparés par des points. Sous 600px la navigation
-  disparaît au profit de `button.cl-burger.cl-burger--inline` (icône seule, dans l'entête),
-  qui ouvre une `.cl-menu` contenant `nav.cl-menu__nav`.
-- **Tuile en arche** `a.cl-tile.cl-tile--arch[data-theme]` dans `.cl-tile-grid--catalog`
-  (3 colonnes, 1 sous 600px) : `.cl-tile__art` > `.cl-tile__img`, `.cl-tile__body` >
-  `.cl-tile__meta` (matière), `.cl-tile__topic` (accroche), `.cl-tile__arrow`. Haut blanc
-  (`--tile-cap`) en arche, bas en `--collection`, texte en `--tile-ink` (blanc dans la charte
-  par défaut, en gras et ≥ 19px : seuil « grand texte » ; les tuiles jaune, turquoise et rose
-  restent sous AA, choix assumé des maquettes). Titre de l'œuvre en `.cl-sr-only` : la
-  pochette le porte déjà.
-- **Équipe** `ul.cl-team` > `li.cl-portrait` : `.cl-portrait__img` (noir et blanc, cadre
-  d'accent, inclinaison alternée), `.cl-portrait__name`, `.cl-portrait__bio`.
-- **Bande de collection** `.cl-section-collection` : fond `--collection`, texte
-  `--on-collection`. `hr.cl-rule` : filet dans une même bande. `.cl-footer--collection` :
-  pied de page dans la continuité de la fiche (même couleur, sans vague).
-- **Fiche** `article.cl-product` > deux `.cl-product__col`. Gauche : `.cl-product__cover`,
-  `.cl-btn--listen`, `.cl-playlist--simple`. Droite : `.cl-product__head` (titre
-  `.cl-title-pro`, `.cl-product__meta`), `.cl-product__story`, `.cl-platforms`. Sous 600px les
-  colonnes se fondent (`display: contents`) : pochette, écoute, titre, récit, pistes,
-  plateformes.
-- **Bouton d'écoute** `.cl-btn--listen` : pastille `--primary` pleine largeur, disque
-  d'accent `.cl-btn__disc` (icônes lecture / pause), libellés `.cl-when-paused` /
-  `.cl-when-playing`. Pas un bouton d'accent plein : il cohabite avec un `.cl-btn`.
-- **Playlist simple** `.cl-playlist--simple.cl-invert` : rangées `.cl-row` = `.cl-row__icon`
-  (triangle d'accent, lecture / pause) + `.cl-row__title` numéroté (« 1. Prologue »).
-  Pleine largeur sous 600px.
-- **Récit replié** `.cl-readmore[data-cl-readmore]` > `.cl-readmore__body` +
-  `button.cl-readmore__toggle` (« Lire plus », `aria-expanded`) : replié sous 600px
-  seulement. `figure.cl-testimonial` (blockquote + figcaption) : témoignage court.
+  `a.cl-nav__link` (`aria-current="page"`), séparés par « | » (décoratif, hors lecture
+  vocale). Liens : Nos séries, À propos, Clap ! Éditions (externe, `target="_blank"` +
+  « (nouvel onglet) » en `.cl-sr-only`). Sous 600px la navigation disparaît au profit de
+  `button.cl-burger.cl-burger--inline` (icône seule, dans l'entête), qui ouvre une
+  `.cl-menu` contenant `nav.cl-menu__nav`.
+- **Diaporama** `section.cl-carousel[data-cl-carousel]` (`aria-roledescription`, `aria-label`)
+  > `ul.cl-carousel__track` > `li.cl-carousel__slide` : `img.cl-carousel__img` (visuel fourni,
+  texte dans le tiers gauche) + `button.cl-btn.cl-btn--primary.cl-btn--play.cl-carousel__action`
+  (« Lecture », `data-cl-play` = piste du flux ; position `--slide-action-x` / `-y`, 28 % /
+  83 % par défaut). Flèches `button.cl-carousel__nav--prev|--next` (`data-cl-carousel-prev|next`),
+  cachées aux bouts et s'il n'y a qu'une diapo. En tête de la bande noire de l'accueil, bord
+  à bord. Pas de défilement automatique. Sous 600px le bouton passe sous le visuel :
+  prévoir un visuel mobile (`<picture>`).
+- **Tuile de série** `a.cl-tile.cl-tile--serie[data-theme]` dans `.cl-tile-grid--catalog`
+  (`auto-fill` de `--tile-min` : 4 par rangée sur 1100px ; 1 sous 600px). Rectangle portrait
+  (`--tile-ratio`) à la couleur de la série. Avec visuel : `img.cl-tile__img` couvre la tuile,
+  `alt` = nom, matière et accroche. Sans visuel : `.cl-tile__body` centré (`.cl-tile__title`,
+  `.cl-tile__meta`, `.cl-tile__topic`) à l'encre `--on-serie`, sur la couleur que donne
+  `data-theme` (`chartes.json`). Titre de section de l'accueil aligné à gauche.
+- **Bandeau de série** (optionnel) `header.cl-serie-banner` > `h1.cl-serie-banner__heading`
+  > `img.cl-serie-banner__img` (visuel pleine largeur, `alt` = logo et accroche). Le haut du
+  titre est masqué à la forme de séparateur de la charte (`--divider-shape`, hauteur
+  `--wave-h`) : le visuel apparaît dans les arches, la page autour, sans vague ni couleur à
+  accorder. Le bas touche la bande noire sans vague : le visuel fait la limite
+  (exception à la règle des vagues). Sans visuel : vague vers `--serie`, puis
+  `.cl-serie-banner__text` > `h1.cl-serie-banner__title` + `p.cl-serie-banner__tagline`.
+- **Page série** : sous le bandeau, `.cl-section-invert` > `.cl-serie` (colonne
+  `--wide-max`, blocs empilés) :
+  - `.cl-serie-intro` : `button.cl-btn.cl-btn--play[data-cl-play-all]` (pastille d'accent
+    « Lecture », seul bouton d'accent plein de la zone, libellés `.cl-when-paused` /
+    `.cl-when-playing`) + `.cl-serie-intro__text` (présentation, `p.cl-serie-intro__meta`
+    « 4 épisodes | 34 min ») ; filet dessous ;
+  - `ul.cl-playlist.cl-playlist--episodes` > `li.cl-row[data-cl-track]` :
+    `span.cl-row__media` (`img.cl-row__thumb` + `.cl-row__overlay` : icône lecture et `.cl-eq`),
+    `.cl-row__info` (`.cl-row__title` « Ep. 1 | … », `p.cl-row__desc` sur trois lignes, deux
+    sous 600px). Survol et focus : rangée relevée, ▶ sur la vignette. En cours : titre
+    d'accent, égaliseur sur la vignette (animé pendant la lecture). Traits d'union
+    insécables (`&#8209;`) dans « -ER », « -DRE »… ;
+  - `.cl-platforms` pleine largeur ;
+  - « Prolonge l'aventure… » : `h2.cl-section-title.cl-section-title--sm` + `.cl-more` avec
+    une `.cl-more__card--image`.
+- **Titre discret** `.cl-section-title--sm` : police de texte, `--fs-xl`, capitales de la
+  charte. Pour les titres de bloc d'une page dense (page série, à propos).
+- **Bouton de lecture** `.cl-btn--play` : pastille en capitales, icône lecture / pause.
+  Accent par défaut ; `+ .cl-btn--primary` sur un visuel (pastille blanche en zone inversée).
+- **Équipe** (page à propos) `ul.cl-team` > `li.cl-portrait` : `.cl-portrait__img` (noir et
+  blanc, portrait 5 / 6, cadre `--portrait-frame`, inclinaison alternée),
+  `.cl-portrait__body` > `.cl-portrait__name` + `.cl-portrait__bio`. Sur `.cl-section-serie`,
+  cadre et nom passent à l'encre de la bande (maquette : cadre noir sur violet).
+- **Bande de série** `.cl-section-serie` : fond `--serie`, texte `--on-serie`. Bande de
+  l'équipe, bandeau sans visuel. `hr.cl-rule` : filet dans une même bande.
+- **Pied de page** `.cl-footer.cl-footer--site`, après une vague vers `--surface` : fond
+  clair, `ul.cl-social` puis `a.cl-footer__link` (e-mail) en ligne, à gauche ; centré et
+  e-mail au-dessus sous 600px. `.cl-footer__legal` sur sa propre ligne.
 - **Plateformes** `.cl-platforms` (encadré, `.cl-platforms__title`) > `ul.cl-social`
   (`.cl-social--lg`) > `a.cl-social__link[aria-label]` : pastilles rondes `--primary`,
   icônes de marques du sprite. `.cl-social` sert aussi au pied de page.
-- **Autres supports** : « Prolonge l'aventure… » = cartes de renvoi `.cl-more` (ci-dessous).
 - **Lecteur ancré** `.cl-player.cl-player--dock.cl-invert` : barre noire pleine largeur collée
-  en bas, progression sur le bord haut (trait de 6px, zone tactile de 32px), `.cl-player__play`
-  à gauche, `img.cl-player__thumb[data-cl-now="image"]`, titre et
-  `.cl-player__subtitle[data-cl-now="subtitle"]`, `.cl-player__iconbtn` « suivante » à
-  droite. `.cl-player-spacer--dock` en fin de page. Avec `data-cl-resume` : reprise (§ 4).
+  en bas, progression sur le bord haut (trait de 6px, zone tactile de 32px). Trois zones :
+  `.cl-player__now` (`img.cl-player__thumb[data-cl-now="image"]`, titre de la série
+  `[data-cl-now="subtitle"]` en gras, épisode `.cl-player__subtitle[data-cl-now="title"]`),
+  `.cl-player__controls` au centre (précédente, `.cl-player__play` sur disque d'accent
+  `--dock-play`, suivante), `p.cl-player__clock` à droite
+  (`[data-cl-time="current"]/[data-cl-time="total"]`). Sous 600px : piste et lecture
+  seulement. `.cl-player-spacer--dock` en fin de page. Avec `data-cl-resume` : reprise (§ 4).
+- **Fiche produit** (toujours disponible, plus employée par les layouts) :
+  `article.cl-product` > deux `.cl-product__col` (pochette, `.cl-btn--listen`,
+  `.cl-playlist--simple` ; titre, `.cl-product__story` avec `.cl-readmore` et
+  `.cl-testimonial`, `.cl-platforms`), fondues sous 600px.
 
 ### Lecteur intégrable
 
@@ -763,6 +811,7 @@ pas au chargement.
 | `ClapQR` | — (charger QRious : `cdnjs…/qrious/4.0.2/qrious.min.js`) | `render(el, url)`, `downloadCard({url, title, subtitle, brand})`, `downloadRaw(url)`, `print(o)`, `share(o)`, `copy(url)` — couleurs lues dans les tokens |
 | `ClapToast` | `.cl-toast` (créé au besoin) | `show(message, ms)` |
 | `ClapReadMore` | `[data-cl-readmore]` > `.cl-readmore__toggle` (`data-label-open/closed` facultatifs) | `toggle(el, open?)` |
+| `ClapCarousel` | `[data-cl-carousel]` > `.cl-carousel__track` > `.cl-carousel__slide`, `[data-cl-carousel-prev\|next]` | `create(el)` ; `el.clCarousel.go(i)`, `.index` ; ← / → dans le diaporama ; diapos hors champ inertes ; pas de lecture automatique |
 | `ClapCharte` | `chartes.json` | `load(url)` → promesse de la correspondance ; `resolve(contenu \| projet \| slug, map)` → nom de charte ; `apply(el, nom)` pose `data-theme` (le retire pour `defaut` sur `<html>`) |
 | `ClapLightbox` | `.cl-board-gallery`, `.cl-board-list`, `[data-cl-gallery]`, `[data-cl-lightbox]`, `data-src` / `data-title` / `data-caption` / `data-credit` | `open(el \| {src, title…})`, `close()`, `next()`, `prev()` |
 
@@ -835,7 +884,7 @@ de ressources → contrôles → playlist. La porte d'accès affiche `.cl-card--
 
 ## 6. Layouts
 
-Neuf pages complètes dans `layouts/`, chacune issue d'un prototype ou d'une maquette réels et
+Dix pages complètes dans `layouts/`, chacune issue d'un prototype ou d'une maquette réels et
 réécrite avec les seuls composants du système. Elles chargent `../tokens.css`, les quatre
 chartes de `themes/`, `../components.css` et `../components.js` ; `?theme=<charte>` (nom
 abstrait ou ancien alias ; `defaut` retire l'attribut) les rejoue dans une autre charte. Les médias sont des URLs distantes (Firebase Storage).
@@ -843,29 +892,42 @@ abstrait ou ancien alias ; `defaut` retire l'attribut) les rejoue dans une autre
 **Pour créer un support : copier le layout le plus proche, remplacer le bloc JSON, les
 textes et les meta de partage, puis retirer ce qui ne sert pas.**
 
-Les styleguides les présentent en deux listes : les **layouts principaux** (Catalogue, Fiche
-de collection, Minisite d'œuvre, Page projet, dans cet ordre) puis les **layouts
+Les styleguides les présentent en deux listes : les **layouts principaux** (Catalogue, Page
+série, À propos, Minisite d'œuvre, Page projet, dans cet ordre) puis les **layouts
 secondaires** (tous les autres).
 
 ### `catalogue.html` — accueil du site du studio (charte par défaut)
 
-D'après la maquette « liste de collections ». Entête du site (logo, navigation, burger sous
-600px) → vague → bande noire « Nos collections » (`.cl-tile-grid--catalog`, une tuile en
-arche par collection, chacune dans la charte que lui donne `chartes.json`) → vague → « À
-propos » sur `.cl-section-light--alt` → vague → seconde bande noire, l'équipe (exception § 1)
-→ vague → pied de page (réseaux, e-mail). Lecteur ancré avec reprise. Les portraits sont des
-emplacements à remplacer.
+D'après la maquette « STQ Accueil » (2026-12b). Entête du site (logo, Nos séries | À propos |
+Clap ! Éditions, burger sous 600px) → vague → bande noire `#series` : diaporama
+`.cl-carousel` bord à bord (une diapo par série à la une, bouton Lecture `data-cl-play`),
+puis « Nos séries pour apprendre en famille » (`.cl-tile-grid--catalog`, une tuile de série
+par série, avec ou sans visuel, chacune dans la charte que lui donne `chartes.json`) → vague
+→ pied de page clair `.cl-footer--site`. Lecteur ancré avec reprise. Données : une piste par
+diapo (première piste de la série).
 
-### `collection.html` — fiche de collection (charte par défaut)
+### `serie.html` — page série (charte par défaut)
 
-D'après les maquettes « collection » et « produit » (`?theme=bonbon`). Entête du site → vague
-→ `.cl-section-collection` (`.cl-product`, filet, « Prolonge l'aventure » `.cl-more`, filet) →
-`.cl-footer--collection`. Lecteur ancré avec reprise. **Page produit** : retirer la section
-« Prolonge l'aventure ». Données : pistes du contenu `conjugarium-le-conte` du flux.
+D'après la maquette « STQ Série » (2026-12b) ; remplace `collection.html`
+(`/layouts/collection` redirige ici). Entête du site → bandeau de série **optionnel**
+(`.cl-serie-banner`, haut du visuel découpé en arches ; sans visuel : vague + titre et
+accroche) → bande
+noire `.cl-section-invert` > `.cl-serie` (intro + Lecture, épisodes `.cl-playlist--episodes`,
+plateformes, « Prolonge l'aventure » en `.cl-more__card--image`) → vague → `.cl-footer--site`.
+Lecteur ancré avec reprise. Données : une piste par épisode (`title` « Ep. n | … »,
+`subtitle` = nom de la série, `image` = vignette).
 
 ```json
-[{ "title": "Prologue", "subtitle": "Bienvenue au Conjugarium", "image": "https://…webp", "src": "https://…mp3" }]
+[{ "title": "Ep. 1 | Bienvenue au Conjugarium", "subtitle": "Bienvenue au Conjugarium", "image": "https://…webp", "src": "https://…mp3" }]
 ```
+
+### `apropos.html` — à propos du studio (charte par défaut)
+
+D'après la maquette « STQ À propos » (2026-12b). Entête du site → vague → bande noire :
+titre d'accent `.cl-section-title--sm` et présentation → vague → bande de série
+`.cl-section-serie` : l'équipe (`.cl-team`, portraits à cadre noir) → vague → pied de page
+clair. Lecteur ancré avec reprise. Les portraits sont des emplacements à remplacer par les
+photos.
 
 ### `podcast.html` — lecteur de podcast (thème Surhumains)
 
@@ -992,10 +1054,16 @@ dépend de la police.
   jour.
 - **Clavier.** Rangées de playlist focusables (Entrée / Espace) ; visionneuse ← / → ;
   vidéo Espace/K, F, M, ← / →.
-- **Mouvement.** `prefers-reduced-motion` fige l'égaliseur.
+- **Mouvement.** `prefers-reduced-motion` fige l'égaliseur et rend le défilement du diaporama immédiat.
 - **Cible tactile.** Boutons icône 40 à 44px (`--icon-btn`).
 - **État de lecture.** Triple signal (fond + numéro + titre) : ne dépend pas de la seule
   couleur.
+- **Visuels à texte incrusté** (tuile, bandeau, diapo, carte image) : l'`alt` reprend tout
+  le texte du visuel ; jamais `alt=""` sur un visuel qui porte le seul nom d'un lien ou le
+  `<h1>`. Ce texte, figé dans l'image, ne grossit pas avec le zoom du texte : réserver le
+  procédé aux blocs d'appel, garder présentations et épisodes en HTML.
+- **Diaporama.** Flèches en vrais boutons, ← / →, diapos hors champ inertes, aucune lecture
+  automatique.
 
 ---
 
@@ -1010,7 +1078,7 @@ anciennes URL redirigent).
 | Charte | Fichier | Alias historique | Créée pour |
 |---|---|---|---|
 | `defaut` | `tokens.css` § 2 bis | `clap` | le site du studio ; tout projet sans charte propre |
-| `ocean` `braise` `menthe` `bonbon` `soleil` | `tokens.css` § 2 bis | — | variantes de `defaut` : seule `--collection` change (bleu, rouge, turquoise, rose, jaune) ; `bonbon` = maquette « produit » |
+| `ocean` `braise` `menthe` `bonbon` `soleil` | `tokens.css` § 2 bis | — | variantes de `defaut` : seule `--serie` change (bleu, rouge, turquoise, rose, jaune) ; `bonbon` = maquette « produit » |
 | `dragee` | `themes/dragee.css` | `conjugarium` | Conjugarium |
 | `lagon` | `themes/lagon.css` | `surhumains` | Surhumains |
 | `agrume` | `themes/agrume.css` | `observatoire` | L'Observatoire des Mots |
@@ -1022,7 +1090,7 @@ Les alias restent valables partout (`data-theme`, `?theme=`, `themes/<ancien>.cs
 
 D'après les maquettes 2026-12 du site du studio. Fond blanc, noir `#1A1A1B` pour le contenu
 et les bandes de rupture, violet `#A08FF9` pour l'accent, la seconde bande claire et la
-couleur de collection ; `--accent-ink` `#2309AA` (12,4:1 sur blanc, 4,6:1 sur le violet) ;
+couleur de série ; `--accent-ink` `#2309AA` (12,4:1 sur blanc, 4,6:1 sur le violet) ;
 texte sur violet en noir (6,5:1). Lexend partout, titres de section en capitales
 (`--title-transform`). Séparateur **arches** (`--divider-ratio` 4.47, `--wave-h` 80px, `--wave-h-mobile` 42px).
 Logo `assets/clap-logo-studio.png`. Le texte blanc des tuiles (2,7:1 sur le violet) suit les
@@ -1109,9 +1177,9 @@ puis relier le ou les projets dans `chartes.json` :
 }
 ```
 
-Une charte qui ne change que la couleur de collection s'écrit plutôt comme variante de
+Une charte qui ne change que la couleur de série s'écrit plutôt comme variante de
 `defaut` dans `tokens.css` § 2 bis (ajouter son nom aux sélecteurs du bloc, puis
-`[data-theme="…"] { --collection: …; }`).
+`[data-theme="…"] { --serie: …; }`).
 
 Puis : la charte dans `chartes.json` (`chartes`), un styleguide `<nom>.html` servi en `/<nom>` (copie d'un existant, meta de partage statiques),
 ses routes dans `firebase.json`, un lien dans le sélecteur de thème des styleguides et des
@@ -1165,10 +1233,16 @@ Vérifications avant de le déclarer fini :
 - **2026-11-27** — Adaptations 2026-12 (v0.2.0) : charte par défaut refaite d'après les
   maquettes du site du studio (noir, violet, Lexend, arches) ; chartes renommées en noms
   abstraits (`defaut`, `dragee`, `lagon`, `agrume`, `iris`, alias conservés) + variantes ;
-  rôle `--collection` ; `chartes.json` et page `/chartes` ; composants du site (entête,
+  rôle `--serie` ; `chartes.json` et page `/chartes` ; composants du site (entête,
   tuile en arche, équipe, fiche, bouton d'écoute, playlist simple, plateformes, autres
   supports, lecteur ancré) ; reprise de position audio ; « Lire plus » ; icônes de marques ;
   layouts `catalogue.html` et `collection.html`.
+- **2026-12-15** — Adaptations 2026-12b (v0.3.0) : « collection » devient « série »
+  (`--serie`, `.cl-section-serie`, `layouts/serie.html`) ; visuels à texte incrusté
+  (`assets/series/`) ; tuile de série (remplace la tuile en arche), diaporama et
+  `ClapCarousel`, bandeau de série découpé en arches, page série (intro, épisodes,
+  carte image), page à propos, pied de page clair, navigation « | », lecteur ancré à trois
+  zones ; layouts `serie.html` et `apropos.html`.
 - **2026-11-27** — Retour des adaptations du minisite multi-collection : correctifs
   (`--accent-soft` en zone inversée, texte sur accent blanc, filet des vagues) ; lecteur à
   grandes cibles et `--inline` ; hero scène, tuiles, menu plein écran, cartes de contenu,
