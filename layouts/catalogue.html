@@ -126,9 +126,9 @@
 <div class="cl-player cl-player--dock cl-invert" data-cl-resume role="region" aria-label="Lecteur audio">
   <div class="cl-player__inner">
     <div class="cl-player__now">
-      <img class="cl-player__thumb" data-cl-now="image" alt="" width="48" height="48" />
+      <img class="cl-player__thumb" data-cl-now="image" alt="" width="64" height="64" />
       <div class="cl-player__meta">
-        <div class="cl-player__titleline"><span class="cl-player__title" data-cl-now="subtitle"></span><span class="cl-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span></div>
+        <div class="cl-player__titleline"><span class="cl-player__title" data-cl-now="subtitle"></span></div>
         <span class="cl-player__subtitle" data-cl-now="title"></span>
         <div class="cl-player__progress">
           <input class="cl-range" type="range" min="0" max="100" step="0.1" value="0" data-cl-seek aria-label="Position dans la piste" />
@@ -136,11 +136,11 @@
       </div>
     </div>
     <div class="cl-player__controls">
-      <button type="button" class="cl-player__iconbtn" data-cl-action="prev" aria-label="Piste précédente"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-prev"/></svg></button>
-      <button type="button" class="cl-player__play" data-cl-action="toggle" aria-label="Lecture"><svg class="cl-ico cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg></button>
-      <button type="button" class="cl-player__iconbtn" data-cl-action="next" aria-label="Piste suivante"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-next"/></svg></button>
+      <button type="button" class="cl-player__iconbtn" data-cl-action="prev" aria-label="Piste précédente"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-prev-solid"/></svg></button>
+      <button type="button" class="cl-player__play" data-cl-action="toggle" aria-label="Lecture"><svg class="cl-ico cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause-wide"/></svg></button>
+      <button type="button" class="cl-player__iconbtn" data-cl-action="next" aria-label="Piste suivante"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-next-solid"/></svg></button>
     </div>
-    <p class="cl-player__clock"><span data-cl-time="current">0:00</span>/<span data-cl-time="total">--:--</span></p>
+    <p class="cl-player__clock" data-cl-time-pad><span data-cl-time="current">00:00</span>/<span data-cl-time="total">--:--</span></p>
   </div>
 </div>
 

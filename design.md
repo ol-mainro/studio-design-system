@@ -403,11 +403,11 @@ compact est en pill.
 
 `--content-max` 820px (colonne principale) · `--wide-max` 1100px (grilles de chapitres,
 pages vidéo) · `--prose-max` 620px (texte long) · `--card-max` 520px · `--player-max` 760px ·
-`--player-h` 132px, 116 sous 600px (spacer) · `--vplayer-big` / `--vplayer-play` (boutons du lecteur vidéo : 96 / 52px, 72 / 48 sous 600px) · `--dock-h` 76px (lecteur ancré) · `--logo-h` /
+`--player-h` 132px, 116 sous 600px (spacer) · `--vplayer-big` / `--vplayer-play` (boutons du lecteur vidéo : 96 / 52px, 72 / 48 sous 600px) · `--dock-h` 104 / 72px (lecteur ancré), `--dock-bar` 10 / 8px (sa barre de progression), `--dock-thumb` 64 / 48px (sa vignette) · `--logo-h` /
 `--logo-h-mobile` (logo de l'entête) · `--tile-max` 20rem (tuile, portrait, carte en colonne
 sous 600px) · `--tile-min` 14rem et `--tile-ratio` 7 / 11 (tuile de série : 4 par rangée
 sur 1100px, portrait des visuels 291 × 458) · `--episode-thumb` 9.5rem, 5.5 sous 600px
-(vignette d'épisode) · `--dock-play` 56/48px (lecture du lecteur ancré) · `--player-btn` 72/64px · `--player-track`
+(vignette d'épisode) · `--dock-play` 60/48px (lecture du lecteur ancré) · `--player-btn` 72/64px · `--player-track`
 14px · `--player-thumb` 34px · `--wave-h` / `--wave-h-mobile` (75/50px, montés par les
 thèmes à nuages et à flammes).
 
@@ -769,14 +769,19 @@ fichier graphique.
 - **Plateformes** `.cl-platforms` (encadré, `.cl-platforms__title`) > `ul.cl-social`
   (`.cl-social--lg`) > `a.cl-social__link[aria-label]` : pastilles rondes `--primary`,
   icônes de marques du sprite. `.cl-social` sert aussi au pied de page.
-- **Lecteur ancré** `.cl-player.cl-player--dock.cl-invert` : barre noire pleine largeur collée
-  en bas, progression sur le bord haut (trait de 6px, zone tactile de 32px). Trois zones :
-  `.cl-player__now` (`img.cl-player__thumb[data-cl-now="image"]`, titre de la série
-  `[data-cl-now="subtitle"]` en gras, épisode `.cl-player__subtitle[data-cl-now="title"]`),
-  `.cl-player__controls` au centre (précédente, `.cl-player__play` sur disque d'accent
-  `--dock-play`, suivante), `p.cl-player__clock` à droite
-  (`[data-cl-time="current"]/[data-cl-time="total"]`). Sous 600px : piste et lecture
-  seulement. `.cl-player-spacer--dock` en fin de page. Avec `data-cl-resume` : reprise (§ 4).
+- **Lecteur ancré** `.cl-player.cl-player--dock.cl-invert` (maquette STQ) : barre noire
+  pleine largeur collée en bas (`--dock-h`). Progression : barre épaisse `--dock-bar` posée
+  sur le bord haut, partie lue à l'accent éclairci, rail à l'accent assombri, sans curseur
+  visible (il apparaît au focus clavier) ; zone tactile de 32px qui déborde au-dessus. Trois
+  zones : `.cl-player__now` (`img.cl-player__thumb[data-cl-now="image"]` `--dock-thumb`,
+  titre de la série `[data-cl-now="subtitle"]` en gras, épisode
+  `.cl-player__subtitle[data-cl-now="title"]`, tous deux en blanc ; pas d'égaliseur, la
+  rangée active de la liste le porte), `.cl-player__controls` au centre (précédente
+  `#cl-i-prev-solid`, `.cl-player__play` sur disque d'accent `--dock-play` avec
+  `#cl-i-play` / `#cl-i-pause-wide`, suivante `#cl-i-next-solid`), `p.cl-player__clock[data-cl-time-pad]`
+  à droite (`[data-cl-time="current"]/[data-cl-time="total"]`, minutes sur deux chiffres :
+  « 03:35/04:00 »). Sous 600px : piste et lecture seulement. `.cl-player-spacer--dock` en
+  fin de page. Avec `data-cl-resume` : reprise (§ 4).
 - **Fiche produit** (toujours disponible, plus employée par les layouts) :
   `article.cl-product` > deux `.cl-product__col` (pochette, `.cl-btn--listen`,
   `.cl-playlist--simple` ; titre, `.cl-product__story` avec `.cl-readmore` et
@@ -800,7 +805,7 @@ pas au chargement.
 | Module | Déclencheurs | API |
 |---|---|---|
 | Icônes | `<svg class="cl-ico"><use href="#cl-i-play"/></svg>` | sprite injecté ; `Clap.icons.names` |
-| `ClapAudio` | `<script type="application/json" data-cl-tracks>`, `[data-cl-track="i"]`, `[data-cl-play="i"]`, `[data-cl-play-all]`, `[data-cl-action="toggle\|prev\|next\|mute"]`, `[data-cl-seek]`, `[data-cl-volume]`, `[data-cl-time="current\|total"]`, `[data-cl-now="title"]` | `init({tracks})`, `play(i)`, `pause()`, `toggle(i)`, `next()`, `prev()`, `index`, `tracks`, `isPlaying()` ; événements `cl:trackchange`, `cl:play`, `cl:pause` |
+| `ClapAudio` | `<script type="application/json" data-cl-tracks>`, `[data-cl-track="i"]`, `[data-cl-play="i"]`, `[data-cl-play-all]`, `[data-cl-action="toggle\|prev\|next\|mute"]`, `[data-cl-seek]`, `[data-cl-volume]`, `[data-cl-time="current\|total"]` (minutes sur deux chiffres sous `[data-cl-time-pad]`), `[data-cl-now="title"]` | `init({tracks})`, `play(i)`, `pause()`, `toggle(i)`, `next()`, `prev()`, `index`, `tracks`, `isPlaying()` ; événements `cl:trackchange`, `cl:play`, `cl:pause` |
 | `ClapViewer` | `.cl-modal[data-cl-viewer]`, `[data-cl-viewer-open="i"]` (vide = piste courante), `[data-cl-viewer-img\|video\|title\|subtitle\|text\|badge\|prev\|next\|dots\|play]`, `data-cl-viewer-autoplay` | `open(i)` ; suit `ClapAudio` ; ← / →, balayage ≥ 50px |
 | `ClapModal` | `.cl-modal`, `[data-cl-modal-open="#id"]`, `[data-cl-modal-close]` | `open(el)`, `close(el)` ; Échap, focus piégé et rendu ; `cl:modalopen` / `cl:modalclose` |
 | `ClapTabs` | `[data-cl-tabs]` > `[data-cl-tab="#panneau"]` | `select(btn)` ; masque les autres panneaux (`hidden`) |
@@ -825,7 +830,7 @@ qui demanderait une application monopage). Une piste reprise qui n'est pas dans 
 la page s'y ajoute hors playlist : « suivante » et « tout écouter » ouvrent alors la première
 piste de la page. La fin de la dernière piste efface la reprise.
 
-Utilitaires : `Clap.util.formatTime(s)`, `Clap.util.richText(texte)` (paragraphes,
+Utilitaires : `Clap.util.formatTime(s, pad)`, `Clap.util.richText(texte)` (paragraphes,
 `**gras**`, `*italique*`, échappé), `Clap.util.readJSON(sélecteur)`.
 
 **Un seul son à la fois** : quand un `<audio>` ou une `<video>` audible démarre, les autres
@@ -1029,7 +1034,7 @@ Sprite SVG injecté par `components.js` (trait 2px, style Lucide), utilisable pa
 <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-play"/></svg>
 ```
 
-`play` `pause` `prev` `next` `volume` `mute` `book` `download` `close` `chevron-left`
+`play` `pause` `pause-wide` `prev` `next` `prev-solid` `next-solid` `volume` `mute` `book` `download` `close` `chevron-left`
 `chevron-right` `arrow-left` `arrow-right` `image` `expand` `list` `quote` `menu` `home`
 `sparkles` `check` `qr`
 `share` `copy` `printer` `music` `headphones` ; marques (glyphe seul, à poser dans une

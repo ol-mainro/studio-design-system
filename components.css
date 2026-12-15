@@ -3123,17 +3123,21 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
 
 /* ── Lecteur ancré en bas de page ──
    <div class="cl-player cl-player--dock cl-invert"> : barre noire pleine
-   largeur, progression sur le bord haut (trait fin, zone tactile haute).
+   largeur. Progression : barre épaisse (--dock-bar) posée sur le bord haut,
+   lue à l'accent clair sur un rail d'accent sombre, sans curseur visible
+   (il apparaît au focus clavier) ; la zone tactile déborde au-dessus.
    Trois zones : piste en cours (.cl-player__now : vignette, titre,
-   sous-titre), commandes au centre (.cl-player__controls : précédente,
-   lecture sur disque d'accent, suivante), temps à droite
-   (.cl-player__clock). Sous 600px : piste et lecture seulement.
-   Avec data-cl-resume, reprend la piste et la position de la page
-   précédente (components.js). */
+   sous-titre), commandes au centre (.cl-player__controls : précédente et
+   suivante pleines, lecture sur disque d'accent), temps à droite
+   (.cl-player__clock, data-cl-time-pad : « 03:35/04:00 »). Sous 600px :
+   piste et lecture seulement. Avec data-cl-resume, reprend la piste et la
+   position de la page précédente (components.js). */
 .cl-player.cl-player--dock {
   --on-accent: var(--text-1);
-  --on-accent-muted: var(--text-3);
+  --on-accent-muted: var(--text-2);
   --on-accent-track: var(--border-strong);
+  --_played: color-mix(in srgb, var(--accent) 60%, var(--text-1));
+  --_rail: color-mix(in srgb, var(--accent) 45%, var(--surface-invert));
   left: 0;
   right: 0;
   bottom: 0;
@@ -3142,7 +3146,7 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
   border-radius: 0;
   padding: var(--sp-2) var(--sp-5);
   background: var(--surface-invert);
-  box-shadow: var(--shadow-player);
+  box-shadow: none;
 }
 .cl-player--dock .cl-player__inner {
   display: grid;
@@ -3150,29 +3154,37 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
   gap: var(--sp-4);
   min-height: calc(var(--dock-h) - var(--sp-4));
 }
-.cl-player__now { display: flex; align-items: center; gap: var(--sp-4); min-width: 0; }
-.cl-player__controls { display: flex; align-items: center; gap: var(--sp-2); }
+.cl-player__now { display: flex; align-items: center; gap: var(--sp-6); min-width: 0; }
+.cl-player__controls { display: flex; align-items: center; gap: var(--sp-3); }
 .cl-player--dock .cl-player__play { width: var(--dock-play); height: var(--dock-play); background: var(--accent); color: var(--surface-invert); }
-.cl-player--dock .cl-player__play .cl-ico { width: 28px; height: 28px; }
+.cl-player--dock .cl-player__play .cl-ico { width: 34px; height: 34px; }
 .cl-player--dock .cl-player__controls .cl-player__iconbtn { color: var(--accent); opacity: 1; }
+.cl-player--dock .cl-player__controls .cl-player__iconbtn .cl-ico { width: 34px; height: 34px; }
 .cl-player--dock .cl-player__controls .cl-player__iconbtn:disabled { opacity: 0.35; }
-.cl-player__clock { justify-self: end; font-size: var(--fs-md); font-variant-numeric: tabular-nums; color: var(--text-1); white-space: nowrap; }
-.cl-player__thumb { width: 48px; height: 48px; flex-shrink: 0; border-radius: var(--r-sm); object-fit: cover; }
+.cl-player__clock { justify-self: end; font-size: var(--fs-lg); font-variant-numeric: tabular-nums; color: var(--text-1); white-space: nowrap; }
+.cl-player__thumb { width: var(--dock-thumb); height: var(--dock-thumb); flex-shrink: 0; border-radius: var(--r-sm); object-fit: cover; }
 .cl-player__thumb:not([src]), .cl-player__thumb[src=""] { visibility: hidden; }
-.cl-player--dock .cl-player__meta { gap: 0; min-width: 0; }
-.cl-player--dock .cl-player__title { font-size: var(--fs-md); font-weight: 700; }
+.cl-player--dock .cl-player__meta { gap: var(--sp-1); min-width: 0; }
+.cl-player--dock .cl-player__title { font-size: var(--fs-lg); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cl-player--dock .cl-eq { display: none; }   /* la rangée active de la liste porte déjà l'égaliseur */
 .cl-player__subtitle { font-size: var(--fs-xs); color: var(--on-accent-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cl-player--dock .cl-player__progress { position: absolute; left: 0; right: 0; top: 0; transform: translateY(-50%); gap: 0; }
+.cl-player--dock .cl-player__subtitle { font-size: var(--fs-md); color: var(--text-1); }
+/* Barre : le bas du rail touche le bord haut du lecteur ; la zone de saisie
+   (--sp-8) déborde au-dessus et sur le haut du lecteur. */
+.cl-player--dock .cl-player__progress { position: absolute; left: 0; right: 0; top: 0; transform: translateY(calc(-50% - var(--dock-bar) / 2)); gap: 0; }
 .cl-player--dock .cl-player__progress .cl-player__time { display: none; }
-.cl-player.cl-player--dock .cl-range { --_track: 6px; --_thumb: 16px; --_ring: 0px; height: var(--sp-8); }
+.cl-player.cl-player--dock .cl-range { --_track: var(--dock-bar); --_thumb: 0px; --_ring: 0px; height: var(--sp-8); background: none; }
 .cl-player.cl-player--dock .cl-range::-webkit-slider-runnable-track {
   border-radius: 0;
-  background: linear-gradient(to right, var(--accent) var(--cl-fill, 0%), var(--on-accent-track) var(--cl-fill, 0%));
+  background: linear-gradient(to right, var(--_played) var(--cl-fill, 0%), var(--_rail) var(--cl-fill, 0%));
 }
-.cl-player.cl-player--dock .cl-range::-moz-range-track { border-radius: 0; }
-.cl-player.cl-player--dock .cl-range::-moz-range-progress { border-radius: 0; background: var(--accent); }
-.cl-player.cl-player--dock .cl-range::-webkit-slider-thumb { background: var(--accent); box-shadow: none; }
-.cl-player.cl-player--dock .cl-range::-moz-range-thumb { background: var(--accent); box-shadow: none; }
+.cl-player.cl-player--dock .cl-range::-moz-range-track { border-radius: 0; background: var(--_rail); }
+.cl-player.cl-player--dock .cl-range::-moz-range-progress { border-radius: 0; background: var(--_played); }
+.cl-player.cl-player--dock .cl-range::-webkit-slider-thumb { background: var(--_played); box-shadow: none; }
+.cl-player.cl-player--dock .cl-range::-moz-range-thumb { background: var(--_played); box-shadow: none; border: 0; }
+.cl-player.cl-player--dock .cl-range:focus-visible { --_thumb: calc(var(--dock-bar) + var(--sp-2)); outline: none; }
+.cl-player.cl-player--dock .cl-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--accent-ring); }
+.cl-player.cl-player--dock .cl-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--accent-ring); }
 .cl-player-spacer--dock { height: var(--dock-h); }
 
 @media (max-width: 600px) {
@@ -3228,6 +3240,10 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
   .cl-more { grid-template-columns: minmax(0, var(--tile-max)); justify-content: center; gap: var(--sp-6); }
   .cl-player.cl-player--dock { padding: var(--sp-2) var(--sp-3); }
   .cl-player--dock .cl-player__inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .cl-player__now { gap: var(--sp-3); }
+  .cl-player--dock .cl-player__title { font-size: var(--fs-sm); }
+  .cl-player--dock .cl-player__subtitle { font-size: var(--fs-xs); }
+  .cl-player--dock .cl-player__meta { gap: 0; }
   .cl-player--dock .cl-player__controls .cl-player__iconbtn,
   .cl-player__clock { display: none; }
 }

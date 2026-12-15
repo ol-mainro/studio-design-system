@@ -35,11 +35,13 @@
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function resolve(elOrSel) { return typeof elOrSel === 'string' ? $(elOrSel) : elOrSel; }
 
-  function formatTime(s) {
-    if (!isFinite(s) || s < 0) return '0:00';
+  // pad : minutes sur deux chiffres (« 03:35 »), pour un affichage sous data-cl-time-pad.
+  function formatTime(s, pad) {
+    if (!isFinite(s) || s < 0) s = 0;
     var m = Math.floor(s / 60), r = Math.floor(s % 60);
-    return m + ':' + (r < 10 ? '0' : '') + r;
+    return (pad && m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
   }
+  function timeFor(el, s) { return formatTime(s, !!el.closest('[data-cl-time-pad]')); }
 
   function escapeHTML(str) {
     return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
@@ -116,6 +118,9 @@
       pause: [F, '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'],
       prev: [S, '<polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/>'],
       next: [S, '<polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>'],
+      'pause-wide': [F, '<rect x="5" y="3.5" width="5.5" height="17" rx="0.5"/><rect x="13.5" y="3.5" width="5.5" height="17" rx="0.5"/>'],
+      'prev-solid': [F, '<rect x="4" y="5" width="3" height="14" rx="0.5"/><path d="M20 5.6v12.8a.8.8 0 0 1-1.25.66L9.2 12.66a.8.8 0 0 1 0-1.32l9.55-6.4A.8.8 0 0 1 20 5.6z"/>'],
+      'next-solid': [F, '<rect x="17" y="5" width="3" height="14" rx="0.5"/><path d="M4 5.6v12.8a.8.8 0 0 0 1.25.66l9.55-6.4a.8.8 0 0 0 0-1.32L5.25 4.94A.8.8 0 0 0 4 5.6z"/>'],
       volume: [S, '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>'],
       mute: [S, '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>'],
       book: [S, '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'],
@@ -609,8 +614,8 @@
 
     function syncTime() {
       var cur = audio.currentTime || 0, dur = audio.duration || 0;
-      $$('[data-cl-time="current"]').forEach(function (el) { el.textContent = formatTime(cur); });
-      $$('[data-cl-time="total"]').forEach(function (el) { el.textContent = dur ? formatTime(dur) : '--:--'; });
+      $$('[data-cl-time="current"]').forEach(function (el) { el.textContent = timeFor(el, cur); });
+      $$('[data-cl-time="total"]').forEach(function (el) { el.textContent = dur ? timeFor(el, dur) : '--:--'; });
       if (!seeking) $$('[data-cl-seek]').forEach(function (el) { el.max = dur || 100; el.value = cur; fillRange(el); });
     }
 
@@ -654,7 +659,7 @@
       });
 
       $$('[data-cl-seek]').forEach(function (el) {
-        el.addEventListener('input', function () { seeking = true; fillRange(el); $$('[data-cl-time="current"]').forEach(function (t) { t.textContent = formatTime(+el.value); }); });
+        el.addEventListener('input', function () { seeking = true; fillRange(el); $$('[data-cl-time="current"]').forEach(function (t) { t.textContent = timeFor(t, +el.value); }); });
         el.addEventListener('change', function () { audio.currentTime = +el.value; seeking = false; });
       });
       $$('[data-cl-volume]').forEach(function (el) {

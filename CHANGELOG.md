@@ -8,6 +8,17 @@ Ce journal est publié tel quel sur la page [Notes de version](https://clap-desi
 `## X.Y.Z` (suivie, si on veut, de ` — AAAA-MM-JJ`) devient l'ancre `#vX.Y.Z` ; `#vX.Y`
 mène au dernier correctif de la version mineure.
 
+## 0.3.1 — 2026-12-15
+
+- **Lecteur ancré** `.cl-player--dock` aligné sur la maquette STQ : barre de progression
+  épaisse posée sur le bord haut (accent éclairci sur rail d'accent assombri, sans curseur
+  visible hors focus clavier), lecteur plus haut, vignette, titre, sous-titre et temps plus
+  grands, sous-titre en blanc, pas d'égaliseur. Temps sur deux chiffres (« 03:35/04:00 »)
+  avec `data-cl-time-pad`.
+- Tokens `--dock-bar`, `--dock-thumb` ; `--dock-h` 76 → 104px (72px sous 600px),
+  `--dock-play` 56 → 60px.
+- Icônes pleines `prev-solid`, `next-solid`, `pause-wide` (sprite).
+
 ## 0.3.0 — 2026-12-15
 
 Adaptations 2026-12b (maquettes STQ : accueil, série, à propos, visuels de blocs).

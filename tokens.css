@@ -338,7 +338,9 @@
   --vplayer-play: 52px;        /* lecture / pause dans la barre */
 
   /* ── Lecteur ancré en bas de page (.cl-player--dock) ── */
-  --dock-h: 76px;
+  --dock-h: 104px;            /* hauteur du lecteur ancré (maquette STQ) */
+  --dock-bar: 10px;           /* barre de progression posée sur son bord haut */
+  --dock-thumb: 64px;         /* vignette de la piste en cours */
 
   /* ── Site du studio ── */
   --logo-h: 4.5rem;            /* logo de l'entête */
@@ -347,12 +349,12 @@
   --tile-min: 14rem;           /* largeur mini d'une tuile de série : 4 par rangée à 1100px */
   --tile-ratio: 7 / 11;        /* tuile de série portrait (visuels 291 × 458) */
   --episode-thumb: 9.5rem;     /* vignette d'épisode (.cl-playlist--episodes) */
-  --dock-play: 56px;           /* lecture du lecteur ancré, disque d'accent */
+  --dock-play: 60px;           /* lecture du lecteur ancré, disque d'accent */
 
   /* Breakpoint unique : @media (max-width: 600px) */
 }
 
 @media (max-width: 600px) {
-  :root { --player-h: 116px; --player-btn: 64px; --fs-title-board: 1.6rem; --vplayer-big: 72px; --vplayer-play: 48px; --episode-thumb: 5.5rem; --dock-play: 48px; }
+  :root { --player-h: 116px; --player-btn: 64px; --fs-title-board: 1.6rem; --vplayer-big: 72px; --vplayer-play: 48px; --episode-thumb: 5.5rem; --dock-play: 48px; --dock-h: 72px; --dock-thumb: 48px; --dock-bar: 8px; }
 }
 
