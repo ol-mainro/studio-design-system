@@ -13,17 +13,17 @@
   })();
 </script>
 <title>Surhumains — Lecteur de podcast</title>
-<meta name="description" content="Layout « lecteur de podcast » du design system Clap ! : pochette, playlist, lecteur flottant et mode lecture." />
+<meta name="description" content="Layout « lecteur de podcast » du design system Clap ! : pochette, playlist, lecteur ancré et mode lecture." />
 <link rel="canonical" href="https://clap-design-system.web.app/layouts/podcast" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Clap ! Studio — Design System" />
 <meta property="og:title" content="Surhumains — Lecteur de podcast" />
-<meta property="og:description" content="Layout « lecteur de podcast » du design system Clap ! : pochette, playlist, lecteur flottant et mode lecture." />
+<meta property="og:description" content="Layout « lecteur de podcast » du design system Clap ! : pochette, playlist, lecteur ancré et mode lecture." />
 <meta property="og:url" content="https://clap-design-system.web.app/layouts/podcast" />
 <meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FG0y8u5aLKgTHdfMxxwQ7%2F6250812c-d697-4c74-b335-3dc4d80ebce9.jpeg?alt=media&amp;token=a75799d5-76e7-44ea-8b6f-81ccb932e77f" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Surhumains — Lecteur de podcast" />
-<meta name="twitter:description" content="Layout « lecteur de podcast » du design system Clap ! : pochette, playlist, lecteur flottant et mode lecture." />
+<meta name="twitter:description" content="Layout « lecteur de podcast » du design system Clap ! : pochette, playlist, lecteur ancré et mode lecture." />
 <meta name="twitter:image" content="https://firebasestorage.googleapis.com/v0/b/creative-assets-server.firebasestorage.app/o/media%2FG0y8u5aLKgTHdfMxxwQ7%2F6250812c-d697-4c74-b335-3dc4d80ebce9.jpeg?alt=media&amp;token=a75799d5-76e7-44ea-8b6f-81ccb932e77f" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -277,32 +277,28 @@
     <p class="cl-footer__legal">© Clap ! Éditions — Tous droits réservés.</p>
   </footer>
 
-  <div class="cl-player-spacer"></div>
+  <div class="cl-player-spacer cl-player-spacer--dock"></div>
 </div>
 
-<!-- ═══ Lecteur flottant ═══ -->
-<div class="cl-player" role="region" aria-label="Lecteur audio">
+<!-- ═══ Lecteur ancré ═══ -->
+<div class="cl-player cl-player--dock cl-invert" role="region" aria-label="Lecteur audio">
   <div class="cl-player__inner">
-    <button type="button" class="cl-player__play" data-cl-action="toggle" aria-label="Lecture"><svg class="cl-ico cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg></button>
-    <div class="cl-player__meta">
-      <div class="cl-player__titleline">
-        <span class="cl-player__title" data-cl-now="title"></span>
-        <span class="cl-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-        <button type="button" class="cl-player__link" data-cl-reader=""><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-book"/></svg> Texte</button>
-      </div>
-      <div class="cl-player__progress">
-        <span class="cl-player__time" data-cl-time="current">0:00</span>
-        <input class="cl-range" type="range" min="0" max="100" step="0.5" value="0" data-cl-seek aria-label="Progression de la piste" />
-        <span class="cl-player__time" data-cl-time="total">--:--</span>
+    <div class="cl-player__now">
+      <img class="cl-player__thumb" src="../assets/surhumains-cover.jpg" alt="" width="64" height="64" />
+      <div class="cl-player__meta">
+        <div class="cl-player__titleline"><span class="cl-player__title">Surhumains</span><button type="button" class="cl-player__link" data-cl-reader=""><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-book"/></svg> Texte</button></div>
+        <span class="cl-player__subtitle" data-cl-now="title"></span>
+        <div class="cl-player__progress">
+          <input class="cl-range" type="range" min="0" max="100" step="0.1" value="0" data-cl-seek aria-label="Progression de la piste" />
+        </div>
       </div>
     </div>
-    <div class="cl-player__side">
-      <button type="button" class="cl-player__iconbtn" data-cl-action="prev" aria-label="Piste précédente"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-prev"/></svg></button>
-      <button type="button" class="cl-player__iconbtn" data-cl-action="next" aria-label="Piste suivante"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-next"/></svg></button>
-      <span class="cl-player__sep" aria-hidden="true"></span>
-      <button type="button" class="cl-player__iconbtn" data-cl-action="mute" aria-label="Couper le son" aria-pressed="false"><svg class="cl-ico cl-when-unpressed" aria-hidden="true"><use href="#cl-i-volume"/></svg><svg class="cl-ico cl-when-pressed" aria-hidden="true"><use href="#cl-i-mute"/></svg></button>
-      <input class="cl-range cl-range--volume" type="range" min="0" max="1" step="0.05" value="1" data-cl-volume aria-label="Volume" />
+    <div class="cl-player__controls">
+      <button type="button" class="cl-player__iconbtn" data-cl-action="prev" aria-label="Piste précédente"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-prev-solid"/></svg></button>
+      <button type="button" class="cl-player__play" data-cl-action="toggle" aria-label="Lecture"><svg class="cl-ico cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause-wide"/></svg></button>
+      <button type="button" class="cl-player__iconbtn" data-cl-action="next" aria-label="Piste suivante"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-next-solid"/></svg></button>
     </div>
+    <p class="cl-player__clock" data-cl-time-pad><span data-cl-time="current">00:00</span>/<span data-cl-time="total">--:--</span></p>
   </div>
 </div>
 

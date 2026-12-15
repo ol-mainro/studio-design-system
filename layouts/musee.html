@@ -241,32 +241,28 @@
     <p class="cl-footer__legal">© Clap ! Éditions</p>
   </footer>
 
-  <div class="cl-player-spacer"></div>
+  <div class="cl-player-spacer cl-player-spacer--dock"></div>
 </div>
 
-<!-- ═══ Lecteur flottant ═══ -->
-<div class="cl-player" role="region" aria-label="Lecteur audio">
+<!-- ═══ Lecteur ancré ═══ -->
+<div class="cl-player cl-player--dock cl-invert" role="region" aria-label="Lecteur audio">
   <div class="cl-player__inner">
-    <button type="button" class="cl-player__play" data-cl-action="toggle" aria-label="Lecture"><svg class="cl-ico cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg></button>
-    <div class="cl-player__meta">
-      <div class="cl-player__titleline">
-        <span class="cl-player__title" data-cl-now="title"></span>
-        <span class="cl-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-        <button type="button" class="cl-player__link" data-cl-viewer-open=""><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-image"/></svg> Voir</button>
-      </div>
-      <div class="cl-player__progress">
-        <span class="cl-player__time" data-cl-time="current">0:00</span>
-        <input class="cl-range" type="range" min="0" max="100" step="0.5" value="0" data-cl-seek aria-label="Progression" />
-        <span class="cl-player__time" data-cl-time="total">--:--</span>
+    <div class="cl-player__now">
+      <img class="cl-player__thumb" data-cl-now="image" alt="" width="64" height="64" />
+      <div class="cl-player__meta">
+        <div class="cl-player__titleline"><span class="cl-player__title">Germain l&#x27;Auxerrois</span><button type="button" class="cl-player__link" data-cl-viewer-open=""><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-image"/></svg> Voir</button></div>
+        <span class="cl-player__subtitle" data-cl-now="title"></span>
+        <div class="cl-player__progress">
+          <input class="cl-range" type="range" min="0" max="100" step="0.1" value="0" data-cl-seek aria-label="Progression" />
+        </div>
       </div>
     </div>
-    <div class="cl-player__side">
-      <button type="button" class="cl-player__iconbtn" data-cl-action="prev" aria-label="Chapitre précédent"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-prev"/></svg></button>
-      <button type="button" class="cl-player__iconbtn" data-cl-action="next" aria-label="Chapitre suivant"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-next"/></svg></button>
-      <span class="cl-player__sep" aria-hidden="true"></span>
-      <button type="button" class="cl-player__iconbtn" data-cl-action="mute" aria-label="Couper le son" aria-pressed="false"><svg class="cl-ico cl-when-unpressed" aria-hidden="true"><use href="#cl-i-volume"/></svg><svg class="cl-ico cl-when-pressed" aria-hidden="true"><use href="#cl-i-mute"/></svg></button>
-      <input class="cl-range cl-range--volume" type="range" min="0" max="1" step="0.05" value="1" data-cl-volume aria-label="Volume" />
+    <div class="cl-player__controls">
+      <button type="button" class="cl-player__iconbtn" data-cl-action="prev" aria-label="Chapitre précédent"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-prev-solid"/></svg></button>
+      <button type="button" class="cl-player__play" data-cl-action="toggle" aria-label="Lecture"><svg class="cl-ico cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause-wide"/></svg></button>
+      <button type="button" class="cl-player__iconbtn" data-cl-action="next" aria-label="Chapitre suivant"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-next-solid"/></svg></button>
     </div>
+    <p class="cl-player__clock" data-cl-time-pad><span data-cl-time="current">00:00</span>/<span data-cl-time="total">--:--</span></p>
   </div>
 </div>
 

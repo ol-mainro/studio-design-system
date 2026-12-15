@@ -202,8 +202,8 @@ protégée abandonne l'alternance de fonds pour une surface inversée pleine.
 
 **L'accent est un signal, pas une décoration.** `--accent` marque ce qui est cliquable ou
 en cours de lecture. Une zone visible ne contient qu'un seul bouton d'accent plein.
-L'accent n'est jamais fond de texte long — exceptions : le pied de page et le lecteur
-flottant, deux blocs courts et volontairement tranchés. En **texte** sur fond clair, c'est
+L'accent n'est jamais fond de texte long — exception : le pied de page, bloc court et
+volontairement tranché. En **texte** sur fond clair, c'est
 `--accent-ink` qui prend le relais (§ 2).
 
 **Le système est clair ; le sombre est une rupture.** Le fond principal est blanc ou très
@@ -286,9 +286,7 @@ défaut), `--accent-on-invert` accent en texte dans une zone inversée, `--on-pr
 inversée : `.cl-more__card`).
 
 Réglages qu'un thème peut surcharger : `--heading-scale` (1, appliqué aux
-petits titres en police de titre), `--divider-ratio` (largeur d'un motif de
-séparateur divisée par sa hauteur : 9.6 ; défaut 4.47, dragee 7.11, lagon 13.71, iris 14.72),
-`--on-surface-alt` (texte sur la seconde bande claire, `--primary`).
+petits titres en police de titre), `--on-surface-alt` (texte sur la seconde bande claire, `--primary`).
 
 ### Couleur principale et surfaces
 
@@ -389,7 +387,7 @@ compact est en pill.
 ### Ombres
 
 `--shadow-card` cartes · `--shadow-modal` modales · `--shadow-cover` pochette ·
-`--shadow-player` lecteur flottant · `--shadow-float` bouton posé sur un média ·
+`--shadow-player` toast, lecteur posé sur un média · `--shadow-float` bouton posé sur un média ·
 `--shadow-media` vidéo, image agrandie · `--shadow-accent` halo sous les surfaces d'accent ·
 `--ring-focus` halo de focus.
 
@@ -402,14 +400,14 @@ compact est en pill.
 ### Layout
 
 `--content-max` 820px (colonne principale) · `--wide-max` 1100px (grilles de chapitres,
-pages vidéo) · `--prose-max` 620px (texte long) · `--card-max` 520px · `--player-max` 760px ·
-`--player-h` 132px, 116 sous 600px (spacer) · `--vplayer-big` / `--vplayer-play` (boutons du lecteur vidéo : 96 / 52px, 72 / 48 sous 600px) · `--dock-h` 104 / 72px (lecteur ancré), `--dock-bar` 10 / 8px (sa barre de progression), `--dock-thumb` 64 / 48px (sa vignette) · `--logo-h` /
+pages vidéo) · `--prose-max` 620px (texte long) · `--card-max` 520px ·
+`--player-h` = `--dock-h` (place réservée sous le lecteur ancré : spacer, toast) · `--vplayer-big` / `--vplayer-play` (boutons du lecteur vidéo : 96 / 52px, 72 / 48 sous 600px) · `--dock-h` 104 / 72px (lecteur ancré), `--dock-bar` 10 / 8px (sa barre de progression), `--dock-thumb` 64 / 48px (sa vignette) · `--logo-h` /
 `--logo-h-mobile` (logo de l'entête) · `--tile-max` 20rem (tuile, portrait, carte en colonne
 sous 600px) · `--tile-min` 14rem et `--tile-ratio` 7 / 11 (tuile de série : 4 par rangée
 sur 1100px, portrait des visuels 291 × 458) · `--episode-thumb` 9.5rem, 5.5 sous 600px
 (vignette d'épisode) · `--dock-play` 60/48px (lecture du lecteur ancré) · `--player-btn` 72/64px · `--player-track`
-14px · `--player-thumb` 34px · `--wave-h` / `--wave-h-mobile` (75/50px, montés par les
-thèmes à nuages et à flammes).
+14px · `--player-thumb` 34px · `--wave-h` / `--wave-h-mobile` (80/42px, communs à toutes les
+chartes).
 
 ---
 
@@ -425,7 +423,7 @@ montrent en situation réelle.
 de rupture (`.cl-section-dark` : alias déprécié) · `.cl-section-light` section de texte ·
 `.cl-section-light--alt` seconde bande claire (`--surface-alt`) · `.cl-container` colonne
 820px · `.cl-container--wide` colonne 1100px · `.cl-prose` colonne 620px centrée ·
-`.cl-player-spacer` en fin de page dès qu'un lecteur flottant est monté.
+`.cl-player-spacer.cl-player-spacer--dock` en fin de page dès qu'un lecteur ancré est monté.
 
 ### Entête, barre supérieure, pied de page
 
@@ -440,7 +438,8 @@ page clair du site du studio (voir plus bas).
 
 ### Séparateurs — `.cl-wave`
 
-La **forme** vient du thème (`--divider-shape`, appliquée en `mask-image`) ; les
+La **forme** est unique : des **arches**, communes à toutes les chartes (`--divider-shape`,
+appliquée en `mask-image`) ; les
 **couleurs** se posent par instance :
 
 ```html
@@ -448,14 +447,14 @@ La **forme** vient du thème (`--divider-shape`, appliquée en `mask-image`) ; l
 <div class="cl-wave" style="--wave-from: var(--surface); --wave-to: var(--surface-invert)"></div>
 ```
 
-Formes livrées : `--shape-arches` (arches ovales à hauteurs et creux variables, charte par
-défaut ; un motif = quatre arches, SVG de 670 unités), `--shape-drips` (coulures, agrume),
-`--shape-clouds` (nuages, dragee), `--shape-flames` (flammes, lagon), `--shape-blobs`
-(gouttes, iris). Convention : un SVG de 1920 unités de large (sauf les arches), calé sur
+Seule forme livrée : `--shape-arches` (arches ovales à hauteurs et creux variables ; un
+motif = quatre arches, SVG de 670 unités). Les anciennes formes (coulures, nuages, flammes,
+gouttes) sont retirées depuis 0.4.0 ; **une charte ne redéclare ni `--divider-shape`, ni
+`--divider-ratio`, ni `--wave-h`**. Le SVG est calé sur
 son bord bas, sans couleur propre, avec une **marge vide au-dessus de son point le plus haut**
 (~2 % de la hauteur : le masque déborde d'1px vers le haut, un sommet collé au bord serait
 aplati). **La forme n'est jamais étirée** : la largeur d'*un*
-motif vaut la hauteur réelle du séparateur × `--divider-ratio` (propre à chaque forme). Un
+motif vaut la hauteur réelle du séparateur × `--divider-ratio` (4.47). Un
 séparateur plus bas (mobile `--wave-h-mobile`, tuile 34px, carte 44px) garde donc les mêmes
 proportions, à plus petite échelle ; l'espacement ne dépend pas de la largeur d'écran.
 `.cl-wave` ne se tasse pas dans une colonne flex (`flex-shrink: 0`). Le masque déborde d'1px pour éviter tout filet ;
@@ -546,21 +545,29 @@ Au-dessus de 600px, titres en `--fs-lg`.
 Icône, `.cl-empty__title` (« Les épisodes arrivent bientôt »), `.cl-empty__text`. Dans une
 `.cl-playlist` ou une section, pour tout contenu pas encore publié.
 
-### Lecteur flottant
+### Lecteur audio
 
-`.cl-player` fixe en bas, centré, accent plein, pill. `.cl-player__inner` >
-`.cl-player__play` (rond `--player-btn`) · `.cl-player__meta` (> `.cl-player__titleline` =
-`.cl-player__title` + `.cl-eq` + `.cl-player__link` facultatif ; puis
-`.cl-player__progress` = temps / `.cl-range` / temps) · `.cl-player__side`
-(`.cl-player__iconbtn` précédent / suivant / muet, `.cl-player__sep`,
-`.cl-range--volume`). Sous 600px : rayon `--r-2xl`, côté masqué.
+Deux formes, sur un socle `.cl-player` commun :
 
-**Pensé pour des enfants** : piste épaisse, grosse tête de lecture, zone tactile plus haute
-que la piste. Le remplissage suit `--cl-fill` (posé par `ClapAudio` ; sans lui, le poser à
-la main). Le lecteur vidéo garde ses curseurs fins.
+- **Lecteur ancré** `.cl-player.cl-player--dock.cl-invert` : le lecteur de **toutes les
+  pages**, collé en bas, pleine largeur (détail dans « Site du studio », § 3). Une page
+  qui n'a pas d'image par piste pose une vignette fixe (`img.cl-player__thumb` avec `src`)
+  et le nom de l'œuvre en `.cl-player__title` ; `.cl-player__subtitle[data-cl-now="title"]`
+  reçoit la piste. Un `.cl-player__link` (« Texte », « Voir ») suit le titre, masqué sous
+  600px. Pas de volume : celui de l'appareil fait foi.
+- **Lecteur dans le flux** `.cl-player.cl-player--inline` : pilule d'accent posée dans la
+  page (encart, lecteur intégrable `embed.html`). `.cl-player__inner` > `.cl-player__play`
+  (rond `--player-btn`) · `.cl-player__meta` (> `.cl-player__titleline` = `.cl-player__title`
+  + `.cl-eq` ; puis `.cl-player__progress` = temps / `.cl-range` / temps) ·
+  `.cl-player__side` (`.cl-player__iconbtn` précédent / suivant). Sous 600px : rayon
+  `--r-2xl`, précédent / suivant compacts.
 
-`.cl-player--inline` : lecteur dans le flux (page, encart, lecteur intégrable) ; sous
-600px, précédent / suivant restent visibles, le volume disparaît.
+Le **lecteur flottant** (pilule d'accent fixe au-dessus du contenu) est **supprimé** depuis
+la 0.4.0 : un `.cl-player` sans variante est désormais une pilule dans le flux.
+
+**Pensé pour des enfants** : grandes cibles, zone tactile plus haute que la piste. Le
+remplissage suit `--cl-fill` (posé par `ClapAudio` ; sans lui, le poser à la main). Le
+lecteur vidéo garde ses curseurs fins.
 
 ### États de lecture
 
@@ -632,7 +639,7 @@ Dans une `.cl-modal__dialog--wide.cl-viewer` : `.cl-viewer__split` = `.cl-viewer
   blanc) + `.cl-qr__info` (`__url`, `__actions`).
 - `.cl-breadcrumb` (liens, `[aria-current]`) · `.cl-pagehead` (> `__row`, `__sub`) en-tête de
   page média.
-- `.cl-toast` notification éphémère (`--show`), au-dessus du lecteur flottant.
+- `.cl-toast` notification éphémère (`--show`), au-dessus du lecteur ancré.
 
 ### Planches de BD & illustrations
 
@@ -733,7 +740,7 @@ fichier graphique.
   `data-theme` (`chartes.json`). Titre de section de l'accueil aligné à gauche.
 - **Bandeau de série** (optionnel) `header.cl-serie-banner` > `h1.cl-serie-banner__heading`
   > `img.cl-serie-banner__img` (visuel pleine largeur, `alt` = logo et accroche). Le haut du
-  titre est masqué à la forme de séparateur de la charte (`--divider-shape`, hauteur
+  titre est masqué à la forme de séparateur (`--divider-shape`, hauteur
   `--wave-h`) : le visuel apparaît dans les arches, la page autour, sans vague ni couleur à
   accorder. Le bas touche la bande noire sans vague : le visuel fait la limite
   (exception à la règle des vagues). Sans visuel : vague vers `--serie`, puis
@@ -861,9 +868,9 @@ Clavier global : **Espace** lecture / pause audio (hors champ, bouton et lecteur
   <section class="cl-section-light"><div class="cl-prose">…</div></section>
   <div class="cl-wave" style="--wave-from: var(--surface); --wave-to: var(--accent)"></div>
   <footer class="cl-footer">…</footer>
-  <div class="cl-player-spacer"></div>
+  <div class="cl-player-spacer cl-player-spacer--dock"></div>
 </div>
-<div class="cl-player">…</div>
+<div class="cl-player cl-player--dock cl-invert">…</div>
 ```
 
 ### Page protégée (pack, ressources)
@@ -939,7 +946,7 @@ photos.
 Header → vague → bande inversée (`.cl-hero` avec « Tout écouter » / « Mode lecture »,
 `.cl-playlist` dont chaque rangée a lecture, texte, téléchargement) → vague → prose
 « À propos » → vague → citation `.cl-section-light--alt` → vague → footer. Lecteur
-flottant complet. Modale « Mode lecture » : texte de la piste, écoute, précédente /
+ancré avec lien « Texte ». Modale « Mode lecture » : texte de la piste, écoute, précédente /
 suivante (petit script de page).
 
 ```json
@@ -952,7 +959,7 @@ D'après le minisite Surhumains (`surhumains-projet.web.app`). Version épurée 
 podcast, pour présenter une œuvre plutôt que la parcourir : header → vague → bande inversée
 (`.cl-hero--stage` avec accroche, un seul bouton « Tout écouter » et `.cl-hero__note`, `.cl-playlist` réduite
 au numéro, au titre et à la lecture) → vague → prose « À propos » → vague → récit
-`.cl-quote--story` sur `.cl-section-light--alt` → vague → footer. Lecteur flottant sans lien
+`.cl-quote--story` sur `.cl-section-light--alt` → vague → footer. Lecteur ancré sans lien
 texte. Aucun script de page.
 
 ```json
@@ -963,7 +970,7 @@ texte. Aucun script de page.
 
 Header → vague → bande inversée large (bannière « Écouter tout le parcours », onglets
 Galerie / Liste + bouton « Mode borne », `.cl-chapters` ou `.cl-playlist` avec vignettes) →
-vague → prose → vague → footer. Lecteur flottant avec lien « Voir ». Visionneuse de chapitre
+vague → prose → vague → footer. Lecteur ancré avec lien « Voir » et l'image de chaque chapitre. Visionneuse de chapitre
 (`data-cl-viewer-autoplay` : ouvrir un chapitre le fait jouer). Aucun script de page.
 
 ```json
@@ -1121,34 +1128,32 @@ vérifie que chaque charte citée existe.
 ### Conjugarium — charte `dragee`
 
 Dérivé de `clapeditions.fr/bienvenueauconjugarium-audio`. Respiration lavande
-(`#EFEEFA`), registre du conte illustré : **nuages**, titres en Avenir Heavy (Simply Olive, police de
+(`#EFEEFA`), registre du conte illustré, titres en Avenir Heavy (Simply Olive, police de
 démonstration non licenciée, a été retirée en 0.2.0), rose pochette `#F4B0CF` en accent,
-`--accent-ink` `#A62A60`, pervenche `#C9C8FB` en `--surface-alt`, `--wave-h` 90px.
+`--accent-ink` `#A62A60`, pervenche `#C9C8FB` en `--surface-alt`.
 
 ### Surhumains — charte `lagon`
 
 Dérivé de `clapeditions.fr/surhumains`. Registre documentaire : titres et corps sans
 écriture manuscrite (Avenir Heavy), bleu électrique `#3333CB` en `--primary` (8,1:1 sur le
 fond), bleu profond `#2626A8` pour la bande inversée, rose corail `#F98FA5` en accent
-(`--accent-ink` `#B0234A`, 6,3:1), menthe `#9EEFDF` en `--surface-alt`. Séparateur
-**flammes** relevé sur le site (`--divider-ratio` 13.71, `--wave-h` 105px).
+(`--accent-ink` `#B0234A`, 6,3:1), menthe `#9EEFDF` en `--surface-alt`.
 
 ### L'Observatoire des Mots — charte `agrume`
 
 Podcast de grammaire en docu-fiction. Violet foncé `#33236B` pour l'autorité, orange vif
 `#EA571B` pour les interactions (`--on-accent` blanc, `--accent-ink` `#B53F0E`, 5,8:1), rose
-`#F4B0CF` en `--surface-alt`. Coulures, Avenir Heavy.
+`#F4B0CF` en `--surface-alt`. Avenir Heavy.
 
 ### Comment sait-on ? — charte `iris`
 
 Dérivé de `clapeditions.fr/commentsaiton` : série de podcasts documentaires pour les 8-11
 ans. Deux couleurs : pervenche `#C9C8FB` en `--surface-alt`, violet `#511F91` en accent
 (blanc dessus, 10,7:1 ; assez sombre pour servir aussi de `--accent-ink`, 10,3:1 sur le fond
-et 6,7:1 sur la pervenche). Encre violette `#1E0E36` en `--primary`, fond `#FAFAFA`, Avenir Heavy. Séparateur **gouttes** relevé sur le site
-(`--shape-blobs`, `--divider-ratio` 14.72, `--wave-h` 100px).
+et 6,7:1 sur la pervenche). Encre violette `#1E0E36` en `--primary`, fond `#FAFAFA`, Avenir Heavy.
 
 **Bande forte claire** : sur le site, le moment fort est une bande pervenche à texte foncé,
-bordée de gouttes pervenche. `--surface-invert` vaut donc `#C9C8FB`, et le thème redéclare,
+bordée de séparateurs pervenche. `--surface-invert` vaut donc `#C9C8FB`, et le thème redéclare,
 sous `[data-theme="commentsaiton"] .cl-section-invert`, les rôles que § 2 bis passe en blanc :
 rampe de texte en encre (paliers 0,78 / 0,68 / 0,55, recalés sur la pervenche), bordures,
 voiles, `--primary`, `--accent-ink`, couleurs d'état. Cartes blanches dans la bande, accent
@@ -1178,7 +1183,7 @@ puis relier le ou les projets dans `chartes.json` :
   --font-heading: '…';  --font-display: '…';  --heading-weight: 800;
   --heading-lh: 1;  --heading-ls: normal;
 
-  --divider-shape: var(--shape-drips);  --divider-ratio: 9.6;   /* largeur du motif ÷ hauteur */
+  /* séparateur : arches communes, rien à déclarer */
 }
 ```
 

@@ -36,25 +36,25 @@
     "dragee": {
       "label": "Dragée",
       "fichier": "themes/dragee.css",
-      "description": "Lavande, rose, nuages, titres en Avenir Heavy.",
+      "description": "Lavande, rose, titres en Avenir Heavy.",
       "alias": "conjugarium"
     },
     "lagon": {
       "label": "Lagon",
       "fichier": "themes/lagon.css",
-      "description": "Bleu électrique, corail, menthe, flammes.",
+      "description": "Bleu électrique, corail, menthe.",
       "alias": "surhumains"
     },
     "agrume": {
       "label": "Agrume",
       "fichier": "themes/agrume.css",
-      "description": "Violet foncé, orange, rose, coulures.",
+      "description": "Violet foncé, orange, rose.",
       "alias": "observatoire"
     },
     "iris": {
       "label": "Iris",
       "fichier": "themes/iris.css",
-      "description": "Encre violette, pervenche, gouttes.",
+      "description": "Encre violette, pervenche.",
       "alias": "commentsaiton"
     }
   },

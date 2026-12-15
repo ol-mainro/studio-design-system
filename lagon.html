@@ -275,27 +275,42 @@
 
 <!-- ══════════ LECTEUR ══════════ -->
 <section class="sg-sec" id="player">
-  <h2 id="lecteur-flottant">Lecteur flottant <a class="sg-anchor" href="#lecteur-flottant" aria-label="Lien vers cette section">#</a></h2>
-  <p class="sg-note">Seule zone d'accent pleine du produit, posée en <code>position:fixed</code> au-dessus du contenu. Sur mobile il perd sa forme pill (rayon <code>--r-2xl</code>) et ses contrôles secondaires. Prévoir <code>.cl-player-spacer</code> en fin de page pour que le dernier élément ne passe pas dessous.</p>
-  <div class="sg-demo sg-demo--light">
-    <div class="cl-player" style="position:static;transform:none;width:100%">
+  <span id="lecteur-flottant" aria-hidden="true"></span>
+  <h2 id="lecteur-ancre">Lecteur ancré <a class="sg-anchor" href="#lecteur-ancre" aria-label="Lien vers cette section">#</a></h2>
+  <p class="sg-note">Le lecteur de toutes les pages : barre noire collée en bas, pleine largeur (maquette STQ). Progression épaisse posée sur le bord haut, sans curseur visible hors focus clavier ; piste en cours à gauche (vignette, nom de l'œuvre, piste), précédente / lecture / suivante au centre, temps à droite sur deux chiffres. Sous 600px : piste et lecture seulement. Prévoir <code>.cl-player-spacer.cl-player-spacer--dock</code> en fin de page. Le lecteur flottant (pilule fixe) est supprimé depuis la 0.4.0 ; dans le flux, voir <code>.cl-player--inline</code> (Catalogue).</p>
+  <div class="sg-demo sg-demo--light" style="padding-top:var(--sp-10)">
+    <div class="cl-player cl-player--dock cl-invert" style="position:relative" data-playing="true">
       <div class="cl-player__inner">
-        <button class="cl-player__play" aria-label="Pause" data-playing="true"><svg class="cl-ico cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg></button>
-        <div class="cl-player__meta">
-          <div class="cl-player__title">Billy Dragon — Surhumains</div>
-          <div class="cl-player__progress">
-            <span class="cl-player__time">1:36</span>
-            <input class="cl-range" type="range" value="38" aria-label="Progression" />
-            <span class="cl-player__time">4:12</span>
-          </div>
+        <div class="cl-player__now"><img class="cl-player__thumb" src="./assets/conjugarium-cover.jpg" alt="" width="64" height="64" />
+          <div class="cl-player__meta"><div class="cl-player__titleline"><span class="cl-player__title">Bienvenue au Conjugarium</span></div><span class="cl-player__subtitle">Ep. 1 | Bienvenue au Conjugarium</span>
+            <div class="cl-player__progress"><input class="cl-range" type="range" min="0" max="100" value="65" style="--cl-fill:65%" aria-label="Position (exemple)" /></div></div></div>
+        <div class="cl-player__controls">
+          <button type="button" class="cl-player__iconbtn" aria-label="Piste précédente"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-prev-solid"/></svg></button>
+          <button type="button" class="cl-player__play" aria-label="Pause"><svg class="cl-ico cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause-wide"/></svg></button>
+          <button type="button" class="cl-player__iconbtn" aria-label="Piste suivante"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-next-solid"/></svg></button>
         </div>
-        <div class="cl-player__side">
-          <button class="cl-player__iconbtn" aria-label="Couper le son"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-volume"/></svg></button>
-          <input class="cl-range cl-range--volume" type="range" value="70" aria-label="Volume" />
-        </div>
+        <p class="cl-player__clock" data-cl-time-pad>03:35/04:00</p>
       </div>
     </div>
   </div>
+  <div class="sg-code">&lt;div class="cl-player cl-player--dock cl-invert" role="region" aria-label="Lecteur audio"&gt;
+  &lt;div class="cl-player__inner"&gt;
+    &lt;div class="cl-player__now"&gt;
+      &lt;img class="cl-player__thumb" data-cl-now="image" alt=""&gt;
+      &lt;div class="cl-player__meta"&gt;
+        &lt;div class="cl-player__titleline"&gt;&lt;span class="cl-player__title"&gt;Nom de l'œuvre&lt;/span&gt;&lt;/div&gt;
+        &lt;span class="cl-player__subtitle" data-cl-now="title"&gt;&lt;/span&gt;
+        &lt;div class="cl-player__progress"&gt;&lt;input class="cl-range" type="range" data-cl-seek aria-label="Progression"&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="cl-player__controls"&gt;
+      &lt;button class="cl-player__iconbtn" data-cl-action="prev"&gt;…#cl-i-prev-solid…&lt;/button&gt;
+      &lt;button class="cl-player__play" data-cl-action="toggle"&gt;…#cl-i-play / #cl-i-pause-wide…&lt;/button&gt;
+      &lt;button class="cl-player__iconbtn" data-cl-action="next"&gt;…#cl-i-next-solid…&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class="cl-player__clock" data-cl-time-pad&gt;&lt;span data-cl-time="current"&gt;00:00&lt;/span&gt;/&lt;span data-cl-time="total"&gt;--:--&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div>
 </section>
 
 <!-- ══════════ VIDÉO ══════════ -->
@@ -562,7 +577,7 @@
 <!-- ══════════ COULURES ══════════ -->
 <section class="sg-sec" id="wave">
   <h2 id="separateurs-de-section">Séparateurs de section <a class="sg-anchor" href="#separateurs-de-section" aria-label="Lien vers cette section">#</a></h2>
-  <p class="sg-note">La signature visuelle : jamais de bord droit entre deux sections de couleurs différentes. La <strong>forme</strong> vient du thème (<code>--divider-shape</code>) — coulures de peinture chez Clap ! Studio, nuages au Conjugarium, gouttes chez Comment sait-on ?, <strong>flammes</strong> ici — relevées telles quelles sur le séparateur de section de <code>clapeditions.fr/surhumains</code>. Elle est appliquée en <code>mask-image</code>, donc les <strong>couleurs</strong> se posent par instance, en CSS pur.</p>
+  <p class="sg-note">La signature visuelle : jamais de bord droit entre deux sections de couleurs différentes. La <strong>forme</strong> est la même pour toutes les chartes : des <strong>arches</strong> (<code>--divider-shape</code>, seule forme du design system). Elle est appliquée en <code>mask-image</code>, donc les <strong>couleurs</strong> se posent par instance, en CSS pur.</p>
   <div class="sg-demo sg-demo--pad0 sg-demo--light">
     <div style="background:var(--surface);height:48px"></div>
     <div class="cl-wave" style="--wave-from:var(--surface); --wave-to:var(--surface-invert)"></div>
@@ -573,13 +588,9 @@
   <div class="sg-code">&lt;!-- --wave-from = section qui précède, --wave-to = section qui suit --&gt;
 &lt;div class="cl-wave" style="--wave-from:var(--surface); --wave-to:var(--surface-invert)"&gt;&lt;/div&gt;
 
-/* La forme est portée par le thème, jamais par le composant */
-:root                 { --divider-shape: var(--shape-arches); }  /* defaut */
-[data-theme="dragee"] { --divider-shape: var(--shape-clouds); }
-[data-theme="lagon"]  { --divider-shape: var(--shape-flames); }
-[data-theme="agrume"] { --divider-shape: var(--shape-drips); }
-[data-theme="iris"]   { --divider-shape: var(--shape-blobs); }</div>
-  <p class="sg-note">La densité du motif est réglable par charte, via <code>--divider-ratio</code> : la largeur d'<em>un</em> motif vaut la hauteur réelle du séparateur multipliée par ce rapport. La forme n'est donc <strong>jamais étirée</strong> : sur mobile, dans une tuile ou une carte, elle garde ses proportions à plus petite échelle. Toutes les formes partagent la même convention : un SVG sans couleur propre, calé sur son bord bas (1920 unités de large ; les arches : 670 unités pour un motif de quatre arches).</p>
+/* Une seule forme, commune à toutes les chartes : les arches (tokens.css) */
+:root { --divider-shape: var(--shape-arches); --divider-ratio: 4.47; }</div>
+  <p class="sg-note">La densité du motif est fixée par <code>--divider-ratio</code> (4.47) : la largeur d'<em>un</em> motif vaut la hauteur réelle du séparateur multipliée par ce rapport. La forme n'est donc <strong>jamais étirée</strong> : sur mobile, dans une tuile ou une carte, elle garde ses proportions à plus petite échelle. Le SVG n'a pas de couleur propre et se cale sur son bord bas (670 unités pour un motif de quatre arches). Une charte ne redéclare ni la forme, ni sa densité, ni sa hauteur.</p>
 </section>
 
 <!-- ══════════ PAGES ══════════ -->
@@ -1001,7 +1012,7 @@
     <div class="cl-card">
       <span class="cl-meta"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-headphones"/></svg> Audio</span>
       <h3 class="cl-banner__title">Lecteur de podcast</h3>
-      <p class="cl-desc">Pochette, playlist, lecteur flottant, mode lecture des textes.</p>
+      <p class="cl-desc">Pochette, playlist, lecteur ancré, mode lecture des textes.</p>
       <a class="cl-btn" href="./layouts/podcast.html?theme=surhumains">Ouvrir <svg class="cl-ico" aria-hidden="true"><use href="#cl-i-arrow-right"/></svg></a>
     </div>
     <div class="cl-card">
@@ -1048,7 +1059,7 @@
         <tr><td><code>--accent-ink</code></td><td><code>#2309AA</code></td><td><code>#A62A60</code></td><td><code>#B0234A</code></td><td><code>#B53F0E</code></td><td><code>#511F91</code></td></tr>
         <tr><td><code>--on-accent</code></td><td><code>#1A1A1B</code></td><td><code>#0E172A</code></td><td><code>#14144B</code></td><td><code>#FFFFFF</code></td><td><code>#FFFFFF</code></td></tr>
         <tr><td><code>--font-heading</code></td><td>Lexend</td><td>Avenir Heavy</td><td>Avenir Heavy</td><td>Avenir Heavy</td><td>Avenir Heavy</td></tr>
-        <tr><td><code>--divider-shape</code></td><td>arches</td><td>nuages</td><td>flammes</td><td>coulures</td><td>gouttes</td></tr>
+        <tr><td><code>--divider-shape</code></td><td>arches</td><td>arches</td><td>arches</td><td>arches</td><td>arches</td></tr>
       </tbody>
     </table>
   </div>
@@ -1094,7 +1105,7 @@
   --surface-invert: #…;  --surface-invert-raised: #…;
   --accent: #…;   --accent-hover: #…;   --accent-ink: #…;  --on-accent: #…;
   --font-heading: '…';  --font-display: '…';  --heading-weight: 800;
-  --divider-shape: var(--shape-clouds);  --divider-ratio: 7.11;   /* largeur du motif ÷ hauteur */
+  /* séparateur : arches, communes à toutes les chartes, rien à déclarer */
 }</div>
 </section>
 

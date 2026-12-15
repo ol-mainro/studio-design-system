@@ -41,7 +41,7 @@ img { max-width: 100%; display: block; }
 
 .cl-container { max-width: var(--content-max); margin: 0 auto; }
 .cl-prose { max-width: var(--prose-max); margin: 0 auto; text-align: center; }
-.cl-player-spacer { height: var(--player-h); }
+.cl-player-spacer { height: var(--player-h); }   /* = --dock-h */
 
 /* ── Header ── */
 .cl-header {
@@ -62,8 +62,8 @@ img { max-width: 100%; display: block; }
 
 .cl-tagline__accent { color: var(--accent-ink); font-weight: 700; }
 
-/* ── Séparateur de section (coulures / nuages) ──
-   La FORME vient du thème (--divider-shape), appliquée en mask. Sa largeur
+/* ── Séparateur de section (arches, seule forme) ──
+   La FORME (--divider-shape, tokens.css) est appliquée en mask. Sa largeur
    de motif se déduit TOUJOURS de la hauteur réelle (--_h × --divider-ratio) :
    la forme garde ses proportions partout (mobile, tuile, carte), seule son
    échelle change.
@@ -531,21 +531,21 @@ img { max-width: 100%; display: block; }
 .cl-empty__text { font-size: var(--fs-sm); color: var(--text-2); }
 
 
-/* ── Lecteur audio flottant ──
-   Grandes cibles : tête de lecture épaisse et facile à attraper, gros
-   bouton lecture, boutons précédent / suivant. Variante .cl-player--inline
-   pour le poser dans le flux. components.js alimente --cl-fill. */
+/* ── Lecteur audio ──
+   Socle commun. Deux formes :
+   - .cl-player--dock : lecteur ancré en bas de page (voir plus bas), le
+     lecteur des pages ;
+   - .cl-player--inline : lecteur dans le flux (page, encart, lecteur
+     intégrable), pilule d'accent.
+   Le lecteur flottant (pilule fixe au-dessus du contenu) est supprimé.
+   Grandes cibles : tête de lecture épaisse, gros bouton lecture.
+   components.js alimente --cl-fill. */
 .cl-player {
-  position: fixed;
-  bottom: var(--sp-6);
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(var(--player-max), calc(100vw - 32px));
+  position: relative;
+  width: 100%;
   background: var(--accent);
   border-radius: var(--r-pill);
   padding: var(--sp-3) var(--sp-5) var(--sp-3) var(--sp-3);
-  box-shadow: var(--shadow-player);
-  z-index: var(--z-player);
 }
 
 .cl-player__inner { display: flex; align-items: center; gap: var(--sp-4); }
@@ -3133,6 +3133,8 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
    piste et lecture seulement. Avec data-cl-resume, reprend la piste et la
    position de la page précédente (components.js). */
 .cl-player.cl-player--dock {
+  position: fixed;
+  z-index: var(--z-player);
   --on-accent: var(--text-1);
   --on-accent-muted: var(--text-2);
   --on-accent-track: var(--border-strong);
@@ -3166,6 +3168,8 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
 .cl-player__thumb:not([src]), .cl-player__thumb[src=""] { visibility: hidden; }
 .cl-player--dock .cl-player__meta { gap: var(--sp-1); min-width: 0; }
 .cl-player--dock .cl-player__title { font-size: var(--fs-lg); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cl-player--dock .cl-player__link { margin-left: var(--sp-2); padding: var(--sp-1) var(--sp-2); border-radius: var(--r-pill); background: var(--chip-bg); color: var(--text-1); font-size: var(--fs-xs); opacity: 1; }
+.cl-player--dock .cl-player__link:hover { background: var(--accent); color: var(--surface-invert); text-decoration: none; }
 .cl-player--dock .cl-eq { display: none; }   /* la rangée active de la liste porte déjà l'égaliseur */
 .cl-player__subtitle { font-size: var(--fs-xs); color: var(--on-accent-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cl-player--dock .cl-player__subtitle { font-size: var(--fs-md); color: var(--text-1); }
@@ -3270,7 +3274,7 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
 
   .cl-row__desc { display: none; }
 
-  .cl-player { border-radius: var(--r-2xl); padding: var(--sp-2) var(--sp-3); bottom: var(--sp-3); }
+  .cl-player { border-radius: var(--r-2xl); padding: var(--sp-2) var(--sp-3); }
   .cl-player__inner { gap: var(--sp-3); }
   .cl-player__play .cl-ico { width: 30px; height: 30px; }
   .cl-player__time { min-width: 0; font-size: var(--fs-xs); }

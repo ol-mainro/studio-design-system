@@ -66,11 +66,6 @@
   --heading-lh: 1.05;
   --heading-ls: -0.01em;
 
-  /* ── Séparateur ── */
-  --divider-shape: var(--shape-flames);
-  --divider-ratio: 13.71;   /* 1440px pour 105px, relevé sur le site ; même forme sur mobile et sur carte */
-  --wave-h: 105px;
-  --wave-h-mobile: 64px;
 }
 
 /* ══════════════════════════════════════════════════════════════════════

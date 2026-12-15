@@ -70,11 +70,6 @@
   --heading-lh: 1.05;
   --heading-ls: -0.01em;
 
-  /* ── Séparateur : coulures par défaut ── */
-  --divider-shape: var(--shape-drips);
-  --divider-ratio: 9.6;   /* 720px pour 75px ; même forme sur mobile et sur carte */
-  --wave-h: 75px;
-  --wave-h-mobile: 50px;
 }
 
 /* ══════════════════════════════════════════════════════════════════════

@@ -11,7 +11,7 @@
 
    Registre : série de podcasts documentaires pour les 8-11 ans (sciences,
    histoire, philosophie). Deux couleurs seulement : la pervenche #C9C8FB
-   pour la bande forte et ses gouttes, le violet #511F91 pour tout ce qui
+   pour la bande forte et ses arches, le violet #511F91 pour tout ce qui
    s'actionne (le lecteur du site est violet). Texte en encre violette quasi noire, titres
    en Avenir Heavy comme sur le site. Aucune police supplémentaire.
    ========================================================================== */
@@ -68,17 +68,12 @@
   --heading-lh: 1.05;
   --heading-ls: -0.01em;
 
-  /* ── Séparateur : gouttes relevées sur le site ── */
-  --divider-shape: var(--shape-blobs);
-  --divider-ratio: 14.72;   /* 1472px pour 100px, relevé sur le site ; même forme sur mobile et sur carte */
-  --wave-h: 100px;
-  --wave-h-mobile: 60px;
 }
 
 /* ══════════════════════════════════════════════════════════════════════
    3. ZONE INVERSÉE — bande pervenche, comme sur le site
    Sur clapeditions.fr/commentsaiton, le moment fort est une bande
-   pervenche à texte foncé, bordée de gouttes pervenche. Le thème garde
+   pervenche à texte foncé, bordée de séparateurs pervenche. Le thème garde
    donc une bande claire là où les autres en posent une sombre : il
    redéclare ici les rôles que tokens.css § 2 bis passe en blanc. Aucun
    composant n'est touché ; l'accent violet reste celui du fond clair.

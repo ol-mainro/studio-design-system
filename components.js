@@ -8,7 +8,7 @@
  *   ClapModal     modale générique (focus piégé, Échap, retour du focus)
  *   ClapToast     notification éphémère
  *   ClapTabs      bascule de vues (pastilles d'onglets)
- *   ClapAudio     playlist audio + lecteur flottant
+ *   ClapAudio     playlist audio + lecteur ancré
  *   ClapViewer    visionneuse de chapitre (média + récit), liée à ClapAudio
  *   ClapFullscreen plein écran / mode borne
  *   ClapVideo     lecteur vidéo à contrôles intégrés

@@ -8,6 +8,24 @@ Ce journal est publié tel quel sur la page [Notes de version](https://clap-desi
 `## X.Y.Z` (suivie, si on veut, de ` — AAAA-MM-JJ`) devient l'ancre `#vX.Y.Z` ; `#vX.Y`
 mène au dernier correctif de la version mineure.
 
+## 0.4.0 — 2026-12-15
+
+- **Lecteur flottant supprimé** (changement incompatible) : la pilule d'accent fixe
+  au-dessus du contenu disparaît. Le lecteur ancré `.cl-player--dock` devient le lecteur de
+  toutes les pages : `podcast.html`, `minisite.html` et `musee.html` y passent (vignette,
+  nom de l'œuvre, piste, lien « Texte » / « Voir » ; plus de volume). Un `.cl-player` sans
+  variante est désormais une pilule dans le flux (comme `.cl-player--inline`, conservé pour
+  `embed.html`).
+- Token `--player-max` supprimé ; `--player-h` vaut `--dock-h` (spacer, toast, mini-vidéo).
+- **Un seul séparateur : les arches** (changement incompatible). `--shape-drips`,
+  `--shape-clouds`, `--shape-flames` et `--shape-blobs` sont supprimés ; toutes les chartes
+  (dragee, lagon, agrume, iris comprises) prennent `--shape-arches`, `--divider-ratio` 4.47,
+  `--wave-h` 80px / `--wave-h-mobile` 42px, posés dans le socle de `tokens.css`. Les thèmes
+  ne déclarent plus de séparateur. Une charte maison qui référençait une forme supprimée
+  doit retirer sa déclaration.
+- Styleguides : la section « Lecteur » (`#player`, `#lecteur-ancre` ; `#lecteur-flottant`
+  y mène encore) montre le lecteur ancré.
+
 ## 0.3.1 — 2026-12-15
 
 - **Lecteur ancré** `.cl-player--dock` aligné sur la maquette STQ : barre de progression
