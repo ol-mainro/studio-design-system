@@ -3042,7 +3042,9 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
   position: absolute;
   left: var(--slide-action-x, 28%);
   top: var(--slide-action-y, 83%);
-  transform: translate(-50%, -50%);
+  /* translate (et non transform) : le scale du survol de .cl-btn ne
+     remplace plus le centrage, le bouton grossit sur place sans sauter */
+  translate: -50% -50%;
 }
 .cl-carousel__nav {
   position: absolute;
@@ -3212,7 +3214,7 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
   .cl-playlist--episodes .cl-row__desc { display: -webkit-box; -webkit-line-clamp: 2; font-size: var(--fs-xs); }
   .cl-row__overlay .cl-eq { transform: scale(2); }
   .cl-section-invert > .cl-carousel { margin-bottom: var(--sp-12); }
-  .cl-carousel__action { position: static; display: flex; width: fit-content; margin: var(--sp-6) auto 0; transform: none; }
+  .cl-carousel__action { position: static; display: flex; width: fit-content; margin: var(--sp-6) auto 0; translate: none; }
   .cl-carousel__nav { top: 0; height: var(--carousel-nav-h, 40vw); transform: none; width: var(--sp-10); }
   .cl-carousel__nav:hover { transform: none; }
   .cl-carousel__nav .cl-ico { width: 32px; height: 32px; }

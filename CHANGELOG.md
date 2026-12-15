@@ -8,6 +8,12 @@ Ce journal est publié tel quel sur la page [Notes de version](https://clap-desi
 `## X.Y.Z` (suivie, si on veut, de ` — AAAA-MM-JJ`) devient l'ancre `#vX.Y.Z` ; `#vX.Y`
 mène au dernier correctif de la version mineure.
 
+## 0.4.1 — 2026-12-15
+
+- **Diaporama** : le bouton Lecture `.cl-carousel__action` ne saute plus au survol. Il est
+  centré par la propriété `translate`, que le `scale` du survol de `.cl-btn` ne remplace
+  plus : le bouton grossit sur place.
+
 ## 0.4.0 — 2026-12-15
 
 - **Lecteur flottant supprimé** (changement incompatible) : la pilule d'accent fixe
