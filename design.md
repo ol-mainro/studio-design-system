@@ -404,7 +404,7 @@ pages vidéo) · `--prose-max` 620px (texte long) · `--card-max` 520px ·
 `--player-h` = `--dock-h` (place réservée sous le lecteur ancré : spacer, toast) · `--vplayer-big` / `--vplayer-play` (boutons du lecteur vidéo : 96 / 52px, 72 / 48 sous 600px) · `--dock-h` 104 / 72px (lecteur ancré), `--dock-bar` 10 / 8px (sa barre de progression), `--dock-thumb` 64 / 48px (sa vignette) · `--logo-h` /
 `--logo-h-mobile` (logo de l'entête) · `--tile-max` 20rem (tuile, portrait, carte en colonne
 sous 600px) · `--tile-min` 14rem et `--tile-ratio` 7 / 11 (tuile de série : 4 par rangée
-sur 1100px, portrait des visuels 291 × 458) · `--episode-thumb` 9.5rem, 5.5 sous 600px
+sur 1100px, portrait des visuels 291 × 458) · `--episode-thumb` 9.5rem, 3.5 sous 600px
 (vignette d'épisode) · `--dock-play` 60/48px (lecture du lecteur ancré) · `--player-btn` 72/64px · `--player-track`
 14px · `--player-thumb` 34px · `--wave-h` / `--wave-h-mobile` (80/42px, communs à toutes les
 chartes).
@@ -743,23 +743,27 @@ fichier graphique.
   titre est masqué à la forme de séparateur (`--divider-shape`, hauteur
   `--wave-h`) : le visuel apparaît dans les arches, la page autour, sans vague ni couleur à
   accorder. Le bas touche la bande noire sans vague : le visuel fait la limite
-  (exception à la règle des vagues). Sans visuel : vague vers `--serie`, puis
+  (exception à la règle des vagues). Sous 600px, un visuel mobile composé en hauteur
+  (logo, accroche, personnage) via `<picture><source media="(max-width: 600px)">`. Sans visuel : vague vers `--serie`, puis
   `.cl-serie-banner__text` > `h1.cl-serie-banner__title` + `p.cl-serie-banner__tagline`.
 - **Page série** : sous le bandeau, `.cl-section-invert` > `.cl-serie` (colonne
   `--wide-max`, blocs empilés) :
   - `.cl-serie-intro` : `button.cl-btn.cl-btn--play[data-cl-play-all]` (pastille d'accent
     « Lecture », seul bouton d'accent plein de la zone, libellés `.cl-when-paused` /
     `.cl-when-playing`) + `.cl-serie-intro__text` (présentation, `p.cl-serie-intro__meta`
-    « 4 épisodes | 34 min ») ; filet dessous ;
+    « 4 épisodes | 34 min ») ; filet dessous. Présentation dans un `.cl-readmore`
+    (`data-label-closed="Lire la suite"`) : sous 600px, Lecture centré, texte replié sur
+    deux lignes, « Lire la suite » au bout de la seconde ;
   - `ul.cl-playlist.cl-playlist--episodes` > `li.cl-row[data-cl-track]` :
     `span.cl-row__media` (`img.cl-row__thumb` + `.cl-row__overlay` : icône lecture et `.cl-eq`),
     `.cl-row__info` (`.cl-row__title` « Ep. 1 | … », `p.cl-row__desc` sur trois lignes, deux
     sous 600px). Survol et focus : rangée relevée, ▶ sur la vignette. En cours : titre
     d'accent, égaliseur sur la vignette (animé pendant la lecture). Traits d'union
     insécables (`&#8209;`) dans « -ER », « -DRE »… ;
-  - `.cl-platforms` pleine largeur ;
+  - `.cl-platforms` pleine largeur (pastilles `.cl-social--lg` ramenées à `--icon-btn`
+    sous 600px : les cinq tiennent sur une ligne) ;
   - « Prolonge l'aventure… » : `h2.cl-section-title.cl-section-title--sm` + `.cl-more` avec
-    une `.cl-more__card--image`.
+    une `.cl-more__card--image` (visuel mobile en hauteur sous 600px, pleine largeur).
 - **Titre discret** `.cl-section-title--sm` : police de texte, `--fs-xl`, capitales de la
   charte. Pour les titres de bloc d'une page dense (page série, à propos).
 - **Bouton de lecture** `.cl-btn--play` : pastille en capitales, icône lecture / pause.
@@ -920,7 +924,7 @@ diapo (première piste de la série).
 
 ### `serie.html` — page série (charte par défaut)
 
-D'après la maquette « STQ Série » (2026-12b) ; remplace `collection.html`
+D'après les maquettes « STQ Série » et « STQ Série Mobile » (2026-12b) ; remplace `collection.html`
 (`/layouts/collection` redirige ici). Entête du site → bandeau de série **optionnel**
 (`.cl-serie-banner`, haut du visuel découpé en arches ; sans visuel : vague + titre et
 accroche) → bande

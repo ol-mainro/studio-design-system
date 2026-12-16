@@ -3208,6 +3208,15 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
   .cl-serie { gap: var(--sp-10); }
   .cl-serie .cl-platforms__title { font-size: var(--fs-md); }
   .cl-serie-intro { grid-template-columns: minmax(0, 1fr); padding-inline: 0; }
+  .cl-serie-intro > .cl-btn--play { justify-self: center; }
+  /* présentation repliée sur 2 lignes, « Lire la suite » au bout de la 2e */
+  .cl-serie-intro .cl-readmore:not(.cl-readmore--open) { display: flex; align-items: flex-end; gap: var(--sp-3); }
+  .cl-serie-intro .cl-readmore:not(.cl-readmore--open) > .cl-readmore__body { flex: 1; min-width: 0; -webkit-line-clamp: 2; }
+  .cl-serie-intro .cl-readmore__toggle { flex-shrink: 0; align-self: auto; color: var(--text-1); font-size: var(--fs-base); font-weight: 600; line-height: var(--lh-normal); text-decoration: none; }
+  .cl-serie-intro .cl-readmore__toggle:hover { text-decoration: underline; }
+  .cl-serie-intro__meta { color: var(--text-1); }
+  .cl-serie .cl-social--lg .cl-social__link { width: var(--icon-btn); height: var(--icon-btn); }
+  .cl-serie .cl-social--lg .cl-social__link .cl-ico { width: 24px; height: 24px; }
   .cl-playlist--episodes { margin-inline: calc(var(--sp-4) * -1); }
   .cl-playlist--episodes .cl-row { gap: var(--sp-4); padding: var(--sp-4); }
   .cl-playlist--episodes .cl-row__title { font-size: var(--fs-md); }
@@ -3244,6 +3253,7 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
   .cl-readmore__toggle { display: inline; }
 
   .cl-more { grid-template-columns: minmax(0, var(--tile-max)); justify-content: center; gap: var(--sp-6); }
+  .cl-more:has(> li > .cl-more__card--image) { grid-template-columns: minmax(0, 1fr); }
   .cl-player.cl-player--dock { padding: var(--sp-2) var(--sp-3); }
   .cl-player--dock .cl-player__inner { grid-template-columns: minmax(0, 1fr) auto; }
   .cl-player__now { gap: var(--sp-3); }

@@ -329,6 +329,6 @@
 }
 
 @media (max-width: 600px) {
-  :root { --player-btn: 64px; --fs-title-board: 1.6rem; --vplayer-big: 72px; --vplayer-play: 48px; --episode-thumb: 5.5rem; --dock-play: 48px; --dock-h: 72px; --dock-thumb: 48px; --dock-bar: 8px; }
+  :root { --player-btn: 64px; --fs-title-board: 1.6rem; --vplayer-big: 72px; --vplayer-play: 48px; --episode-thumb: 3.5rem; --dock-play: 48px; --dock-h: 72px; --dock-thumb: 48px; --dock-bar: 8px; }
 }
 

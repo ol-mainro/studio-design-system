@@ -53,10 +53,11 @@
   </div>
 
   <!-- ═══ Bandeau de la série (optionnel) : visuel fourni, texte dans l'alt ; son haut est découpé en arches (masque).
+       Visuel mobile : <picture><source media="(max-width: 600px)" srcset="…" width height><img …></picture>.
        Sans visuel : <div class="cl-wave" style="--wave-from: var(--surface); --wave-to: var(--serie)"></div>
        puis <header class="cl-serie-banner"><div class="cl-serie-banner__text"><h1 class="cl-serie-banner__title">…</h1><p class="cl-serie-banner__tagline">…</p></div></header> ═══ -->
   <header class="cl-serie-banner">
-    <h1 class="cl-serie-banner__heading"><img class="cl-serie-banner__img" src="../assets/series/conjugarium-bandeau.png" alt="Bienvenue au Conjugarium — la conjugaison en musique&nbsp;!" width="1442" height="575" /></h1>
+    <h1 class="cl-serie-banner__heading"><picture><source media="(max-width: 600px)" srcset="../assets/series/conjugarium-bandeau-mobile.png" width="391" height="487" /><img class="cl-serie-banner__img" src="../assets/series/conjugarium-bandeau.png" alt="Bienvenue au Conjugarium — la conjugaison en musique&nbsp;!" width="1442" height="575" /></picture></h1>
   </header>
 
   <!-- ═══ Bande noire : lecture, épisodes, plateformes, autres supports ═══ -->
@@ -65,7 +66,7 @@
       <div class="cl-serie-intro">
         <button type="button" class="cl-btn cl-btn--play" data-cl-play-all><svg class="cl-ico cl-ico--play" aria-hidden="true"><use href="#cl-i-play"/></svg><svg class="cl-ico cl-ico--pause" aria-hidden="true"><use href="#cl-i-pause"/></svg><span class="cl-when-paused">Lecture</span><span class="cl-when-playing">Pause</span></button>
         <div class="cl-serie-intro__text">
-          <p>Guidés par l’excentrique Maximilien Renard, Bertille, Nono et Ali découvrent le Conjugarium, une mystérieuse usine&nbsp;: ils explorent un univers insolite peuplé de personnages farfelus, où chaque atelier leur dévoile en chansons les secrets de la conjugaison.</p>
+          <div class="cl-readmore" data-cl-readmore><div class="cl-readmore__body"><p>Guidés par l’excentrique Maximilien Renard, Bertille, Nono et Ali découvrent le Conjugarium, une mystérieuse usine&nbsp;: ils explorent un univers insolite peuplé de personnages farfelus, où chaque atelier leur dévoile en chansons les secrets de la conjugaison.</p></div><button type="button" class="cl-readmore__toggle" aria-expanded="false" data-label-closed="Lire la suite" data-label-open="Lire moins">Lire la suite</button></div>
           <p class="cl-serie-intro__meta">4 épisodes | 34&nbsp;min</p>
         </div>
       </div>
@@ -94,11 +95,11 @@
         <ul class="cl-social cl-social--lg"><li><a class="cl-social__link" href="#" aria-label="Spotify"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-spotify"/></svg></a></li><li><a class="cl-social__link" href="#" aria-label="Deezer"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-deezer"/></svg></a></li><li><a class="cl-social__link" href="#" aria-label="Apple Music"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-apple-music"/></svg></a></li><li><a class="cl-social__link" href="#" aria-label="Amazon Music"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-amazon"/></svg></a></li><li><a class="cl-social__link" href="#" aria-label="YouTube"><svg class="cl-ico" aria-hidden="true"><use href="#cl-i-youtube"/></svg></a></li></ul>
       </section>
 
-      <!-- ═══ Autres supports : carte image entière (alt = son texte) ; retirer la section si rien à prolonger ═══ -->
+      <!-- ═══ Autres supports : carte image entière (alt = son texte ; visuel mobile en <picture>) ; retirer la section si rien à prolonger ═══ -->
       <section aria-labelledby="prolonge">
         <h2 class="cl-section-title cl-section-title--sm" id="prolonge">Prolonge l’aventure…</h2>
         <ul class="cl-more">
-          <li><a class="cl-more__card cl-more__card--image" href="https://clapeditions.fr" target="_blank" rel="noopener"><img class="cl-more__img" src="../assets/series/conjugarium-prolonge.png" alt="Karaoké endiablé, fiches mémos à télécharger… Découvre tous les supports de la série sur clapeditions.fr (nouvel onglet)" width="1299" height="243" loading="lazy" /></a></li>
+          <li><a class="cl-more__card cl-more__card--image" href="https://clapeditions.fr" target="_blank" rel="noopener"><picture><source media="(max-width: 600px)" srcset="../assets/series/conjugarium-prolonge-mobile.png" width="351" height="454" /><img class="cl-more__img" src="../assets/series/conjugarium-prolonge.png" alt="Karaoké endiablé, fiches mémos à télécharger… Découvre tous les supports de la série sur clapeditions.fr (nouvel onglet)" width="1299" height="243" loading="lazy" /></picture></a></li>
         </ul>
       </section>
     </div>

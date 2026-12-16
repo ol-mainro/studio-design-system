@@ -8,6 +8,18 @@ Ce journal est publié tel quel sur la page [Notes de version](https://clap-desi
 `## X.Y.Z` (suivie, si on veut, de ` — AAAA-MM-JJ`) devient l'ancre `#vX.Y.Z` ; `#vX.Y`
 mène au dernier correctif de la version mineure.
 
+## 0.4.2 — 2026-12-16
+
+- **Page série sur mobile**, d'après la maquette « STQ Série Mobile » (sous 600px) :
+  bandeau et carte « Prolonge l'aventure » en visuels mobiles composés en hauteur
+  (`<picture>`) ; bouton Lecture centré ; présentation repliée sur deux lignes avec
+  « Lire la suite » (`.cl-readmore`) ; « 4 épisodes | 34 min » en `--text-1` ; vignettes
+  d'épisode plus petites (`--episode-thumb` 5.5 → 3.5rem sous 600px) ; pastilles des
+  plateformes à `--icon-btn`, sur une ligne ; carte image `.cl-more__card--image` pleine
+  largeur.
+- Visuels démo `assets/series/conjugarium-bandeau-mobile.png` et
+  `conjugarium-prolonge-mobile.png` (découpés dans la maquette, 1x).
+
 ## 0.4.1 — 2026-12-15
 
 - **Diaporama** : le bouton Lecture `.cl-carousel__action` ne saute plus au survol. Il est
