@@ -17,8 +17,13 @@ mène au dernier correctif de la version mineure.
   d'épisode plus petites (`--episode-thumb` 5.5 → 3.5rem sous 600px) ; pastilles des
   plateformes à `--icon-btn`, sur une ligne ; carte image `.cl-more__card--image` pleine
   largeur.
-- Visuels démo `assets/series/conjugarium-bandeau-mobile.png` et
-  `conjugarium-prolonge-mobile.png` (découpés dans la maquette, 1x).
+- **Diaporama sur mobile**, d'après la maquette « STQ Accueil Mobile » (sous 600px) :
+  visuel mobile en hauteur (`<picture>`) et bouton Lecture posé dessus, entre accroche et
+  illustration (`--slide-action-x-mobile` / `-y-mobile`, 50 % / 45 % par défaut, réglables
+  par diapo) ; flèches centrées sur le visuel.
+- Visuels démo `assets/series/conjugarium-bandeau-mobile.png`,
+  `conjugarium-prolonge-mobile.png` et `surhumains-diapo-mobile.png` (découpés dans la
+  maquette, 1x).
 
 ## 0.4.1 — 2026-12-15
 

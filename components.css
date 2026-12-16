@@ -3022,8 +3022,9 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
    <section class="cl-carousel" data-cl-carousel aria-roledescription="carrousel">
    Diapos en défilement à aimantation (glisser au doigt), flèches en HTML.
    Visuel fourni pleine largeur (alt = son texte), texte dans le tiers
-   gauche : le bouton Lecture se pose sous ce texte. Sous 600px, le bouton
-   passe sous le visuel ; prévoir un visuel mobile (<picture>). */
+   gauche : le bouton Lecture se pose sous ce texte. Sous 600px : visuel
+   mobile en hauteur (<picture>), bouton posé dessus entre accroche et
+   illustration (--slide-action-x-mobile / -y-mobile, 50 % / 45 %). */
 .cl-carousel { position: relative; }
 .cl-carousel__track {
   display: flex;
@@ -3037,6 +3038,7 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
 }
 .cl-carousel__track::-webkit-scrollbar { display: none; }
 .cl-carousel__slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; }
+.cl-carousel__slide > picture { display: contents; }
 .cl-carousel__img { display: block; width: 100%; height: auto; }
 .cl-carousel__action {
   position: absolute;
@@ -3223,9 +3225,9 @@ html:has(.cl-embed-body), .cl-embed-body { background: transparent; }
   .cl-playlist--episodes .cl-row__desc { display: -webkit-box; -webkit-line-clamp: 2; font-size: var(--fs-xs); }
   .cl-row__overlay .cl-eq { transform: scale(2); }
   .cl-section-invert > .cl-carousel { margin-bottom: var(--sp-12); }
-  .cl-carousel__action { position: static; display: flex; width: fit-content; margin: var(--sp-6) auto 0; translate: none; }
-  .cl-carousel__nav { top: 0; height: var(--carousel-nav-h, 40vw); transform: none; width: var(--sp-10); }
-  .cl-carousel__nav:hover { transform: none; }
+  .cl-carousel__action { left: var(--slide-action-x-mobile, 50%); top: var(--slide-action-y-mobile, 45%); }
+  .cl-carousel__nav { width: var(--sp-10); }
+  .cl-carousel__nav:hover { transform: translateY(-50%); }
   .cl-carousel__nav .cl-ico { width: 32px; height: 32px; }
   .cl-carousel__nav--prev { left: 0; }
   .cl-carousel__nav--next { right: 0; }

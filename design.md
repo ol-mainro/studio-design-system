@@ -730,8 +730,9 @@ fichier graphique.
   (« Lecture », `data-cl-play` = piste du flux ; position `--slide-action-x` / `-y`, 28 % /
   83 % par défaut). Flèches `button.cl-carousel__nav--prev|--next` (`data-cl-carousel-prev|next`),
   cachées aux bouts et s'il n'y a qu'une diapo. En tête de la bande noire de l'accueil, bord
-  à bord. Pas de défilement automatique. Sous 600px le bouton passe sous le visuel :
-  prévoir un visuel mobile (`<picture>`).
+  à bord. Pas de défilement automatique. Sous 600px : visuel mobile en hauteur
+  (`<picture>` + `<source media="(max-width: 600px)">`), bouton posé dessus entre accroche et
+  illustration (`--slide-action-x-mobile` / `-y-mobile`, 50 % / 45 % par défaut).
 - **Tuile de série** `a.cl-tile.cl-tile--serie[data-theme]` dans `.cl-tile-grid--catalog`
   (`auto-fill` de `--tile-min` : 4 par rangée sur 1100px ; 1 sous 600px). Rectangle portrait
   (`--tile-ratio`) à la couleur de la série. Avec visuel : `img.cl-tile__img` couvre la tuile,
